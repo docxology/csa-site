@@ -7,4 +7,4 @@
 | Render the manuscript | [Manuscript rendering](manuscript-render.md) |
 | Maintain the documentation | [Documentation guide](AGENTS.md) |
 
-The landing page is authored in [index.html](../index.html), styled by [styles.css](../styles.css), and loads the [orbit illustration](../assets/orbit.webp) from the repository.
+The [Overview](../index.html), [Software](../software/index.html), [Hardware](../hardware/index.html), [Contact](../contact/index.html), and [Provenance](../provenance/index.html) pages share [styles.css](../styles.css). Hardware and Provenance use [marks-ui.js](../assets/marks-ui.js) for printing and file verification.
