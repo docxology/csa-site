@@ -269,12 +269,13 @@ h2 {
 }
 
 .mark { margin: 0; }
+.mark picture { display: block; }
 
 .mark img {
   display: block;
   width: min(100%, 10rem);
   aspect-ratio: 1;
-  background: #fff;
+  background: var(--black);
 }
 
 .mark:not(.mark--linear) img { image-rendering: pixelated; }
@@ -295,6 +296,15 @@ h2 {
   color: var(--muted);
   font-size: 0.9rem;
 }
+
+.standard-marks {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.standard-marks p { color: var(--muted); }
+.standard-marks summary { cursor: pointer; }
 
 .resource-list {
   margin: 1.4rem 0 0;
@@ -387,4 +397,5 @@ h2 {
   .field-page #field-marks { width: 100%; border: 0; padding: 0; }
   .field-page .work__intro, .field-page .mark figcaption span { color: #222; }
   .field-page .mark { break-inside: avoid; }
+  .field-page .mark img { background: #fff; }
 }

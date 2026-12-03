@@ -39,7 +39,10 @@
         </div>
       </div>
           <figure class="mark">
-            <img src="../assets/marks/provenance.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/provenance.png">
+              <img src="../assets/marks/provenance-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../provenance/">Provenance</a><span>QR · release record</span></figcaption>
           </figure>
     </section>
@@ -67,7 +70,9 @@
           <select id="artifact" name="artifact">
             <option value="assets/orbit.webp">Original orbital artwork</option>
             <option value="assets/marks/orbit-identity.png">Artwork with identity metadata</option>
-            <option value="assets/marks/edition.svg">Edition barcode</option>
+            <option value="assets/marks/edition.svg">Edition barcode, standard</option>
+            <option value="assets/marks/edition-inverse.svg">Edition barcode, white on black</option>
+            <option value="assets/marks/integrity-inverse.png">Artwork integrity QR, white on black</option>
           </select>
         </div>
         <button class="button" type="submit">Compute SHA-256</button>
@@ -77,33 +82,64 @@
 
     <section class="shell section-inner divided" aria-labelledby="payloads-title">
       <h2 id="payloads-title">Encoded marks</h2>
-      <p class="work__intro">Each destination is available as a text link. The JSON manifest lists the exact scan payloads.</p>
+      <p class="work__intro">The JSON manifest lists each payload and the hashes of both polarities.</p>
       <div class="mark-grid">
           <figure class="mark">
-            <img src="../assets/marks/site.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/site.png">
+              <img src="../assets/marks/site-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../">Overview</a><span>QR · website URL</span></figcaption>
           </figure>
           <figure class="mark">
-            <img src="../assets/marks/software.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/software.png">
+              <img src="../assets/marks/software-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../software/">Software</a><span>QR · software tab</span></figcaption>
           </figure>
           <figure class="mark">
-            <img src="../assets/marks/hardware.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/hardware.png">
+              <img src="../assets/marks/hardware-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../hardware/">Hardware</a><span>QR · hardware tab</span></figcaption>
           </figure>
           <figure class="mark">
-            <img src="../assets/marks/contact.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/contact.png">
+              <img src="../assets/marks/contact-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../contact/">Contact</a><span>QR · contact tab</span></figcaption>
           </figure>
           <figure class="mark">
-            <img src="../assets/marks/integrity.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/integrity.png">
+              <img src="../assets/marks/integrity-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../assets/orbit.webp">Image integrity</a><span>QR · original artwork SHA-256</span></figcaption>
           </figure>
           <figure class="mark mark--linear">
-            <img src="../assets/marks/edition.svg" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/edition.svg">
+              <img src="../assets/marks/edition-inverse.svg" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../assets/marks/manifest.json">CSA-SITE-01</a><span>Code 128 · edition</span></figcaption>
           </figure>
       </div>
+      <details class="standard-marks" id="standard-marks">
+        <summary>Standard black-on-white marks</summary>
+        <p>Use these files with readers that expect black marks on white.</p>
+        <div class="actions">
+          <a class="inline-link" href="../assets/marks/site.png">Website QR</a>
+          <a class="inline-link" href="../assets/marks/software.png">Software QR</a>
+          <a class="inline-link" href="../assets/marks/hardware.png">Hardware QR</a>
+          <a class="inline-link" href="../assets/marks/contact.png">Contact QR</a>
+          <a class="inline-link" href="../assets/marks/provenance.png">Provenance QR</a>
+          <a class="inline-link" href="../assets/marks/integrity.png">Artwork integrity QR</a>
+          <a class="inline-link" href="../assets/marks/edition.svg">Edition barcode</a>
+        </div>
+      </details>
     </section>
   </main>
 

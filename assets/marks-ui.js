@@ -25,7 +25,8 @@ if (form && window.crypto?.subtle) {
       if (!manifestResponse.ok) throw new Error('The manifest is unavailable.');
 
       const manifest = await manifestResponse.json();
-      const entries = [manifest.artwork.source, manifest.artwork.identity_copy, ...manifest.marks];
+      const marks = manifest.marks.flatMap((mark) => mark.inverse ? [mark, mark.inverse] : [mark]);
+      const entries = [manifest.artwork.source, manifest.artwork.identity_copy, ...marks];
       const entry = entries.find((item) => item.path === path);
       const artifact = entry && new URL(entry.path, root);
       if (!artifact || !artifact.href.startsWith(new URL('assets/', root).href)

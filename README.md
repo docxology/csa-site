@@ -14,7 +14,7 @@ GitHub Pages serves the root of `main`. Assets use relative paths so the same so
 
 ## Public marks
 
-The [manifest](assets/marks/manifest.json) lists QR and Code 128 payloads, artifact SHA-256 digests, and the exact upstream versions. The marked artwork PNG contains the public identity JSON and the same record in an unsigned STG3 packet, both in labeled PNG text metadata. GitHub Pages serves the generated files directly.
+The [manifest](assets/marks/manifest.json) lists QR and Code 128 payloads, SHA-256 digests for both polarities, and the exact upstream versions. Pages display white-on-black marks. The Hardware print view and the standard files on Provenance use black-on-white marks for scanners that expect that polarity. The marked artwork PNG contains the public identity JSON and the same record in an unsigned STG3 packet, both in labeled PNG text metadata. GitHub Pages serves the generated files directly.
 
 To regenerate the files, use the pinned `docxology/template` checkout and the Node WASM release archive from `docxology/steganographer`. Run from the site root with Git, `uv`, Node.js, and `curl` installed.
 
