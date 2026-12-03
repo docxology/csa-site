@@ -1,6 +1,6 @@
 # Cognitive Security Agency public site
 
-The public landing page introduces CSA and its research scope across past, present, and future. [GitHub Pages](https://docxology.github.io/csa-site/)
+The public landing page introduces CSA and its work across past, present, and future. [GitHub Pages](https://docxology.github.io/csa-site/)
 
 The site uses static HTML and CSS. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000/`.
 
