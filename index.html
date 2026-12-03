@@ -5,9 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Cognitive Security Agency develops methods for independent judgment and coordinated action. CSA is an invitation-only volunteer network.">
   <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cognitive Security Agency">
+  <meta property="og:description" content="We build methods for independent judgment and coordinated action.">
+  <meta property="og:url" content="https://docxology.github.io/csa-site/">
   <title>Cognitive Security Agency</title>
   <link rel="canonical" href="https://docxology.github.io/csa-site/">
+  <link rel="alternate" type="application/json" href="assets/marks/manifest.json" title="CSA public provenance">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Cognitive Security Agency",
+      "url": "https://docxology.github.io/csa-site/",
+      "description": "We build methods for independent judgment and coordinated action.",
+      "inLanguage": "en",
+      "hasPart": [
+        { "@type": "WebPage", "name": "Software", "url": "https://docxology.github.io/csa-site/software/" },
+        { "@type": "WebPage", "name": "Hardware", "url": "https://docxology.github.io/csa-site/hardware/" },
+        { "@type": "ContactPage", "name": "Contact", "url": "https://docxology.github.io/csa-site/contact/" },
+        { "@type": "WebPage", "name": "Provenance", "url": "https://docxology.github.io/csa-site/provenance/" }
+      ]
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -16,8 +37,10 @@
     <div class="shell site-header__inner">
       <a class="site-identity" href="#top">Cognitive Security Agency</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work">The work</a>
-        <a href="#participation">Participation</a>
+        <a href="./" aria-current="page">Overview</a>
+        <a href="software/">Software</a>
+        <a href="hardware/">Hardware</a>
+        <a href="contact/">Contact</a>
       </nav>
     </div>
   </header>
@@ -31,7 +54,10 @@
             <span>Agency</span>
           </h1>
           <p>We build methods for independent judgment and coordinated action.</p>
-          <a class="button" href="#work">Explore the work</a>
+          <div class="actions">
+            <a class="button" href="#work">Explore the work</a>
+            <a class="inline-link" href="provenance/">Scan and verify</a>
+          </div>
         </div>
 
         <figure class="hero__art">
@@ -64,6 +90,27 @@
       </div>
     </section>
 
+    <section id="marks" aria-labelledby="marks-title">
+      <div class="shell section-inner divided">
+        <h2 id="marks-title">Public marks</h2>
+        <p class="work__intro">Scan to open the site or inspect its release record. The linear barcode encodes the edition.</p>
+        <div class="mark-grid">
+          <figure class="mark">
+            <img src="assets/marks/site.png" alt="" loading="lazy">
+            <figcaption><a href="./">Public site</a><span>QR · website URL</span></figcaption>
+          </figure>
+          <figure class="mark">
+            <img src="assets/marks/provenance.png" alt="" loading="lazy">
+            <figcaption><a href="provenance/">Provenance</a><span>QR · release record</span></figcaption>
+          </figure>
+          <figure class="mark mark--linear">
+            <img src="assets/marks/edition.svg" alt="" loading="lazy">
+            <figcaption><a href="provenance/#edition">CSA-SITE-01</a><span>Code 128 · edition</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="participation" id="participation" aria-labelledby="participation-title">
       <div class="shell section-inner participation__inner">
         <h2 id="participation-title">Participation</h2>
@@ -75,7 +122,11 @@
   <footer class="site-footer">
     <div class="shell site-footer__inner">
       <a class="site-identity" href="#top">Cognitive Security Agency</a>
-      <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
+      <div class="footer-links">
+        <a class="source-link" href="#participation">Participation</a>
+        <a class="source-link" href="provenance/">Provenance</a>
+        <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
+      </div>
     </div>
   </footer>
 </body>

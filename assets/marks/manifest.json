@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "edition": "CSA-SITE-01",
+  "dependencies": {
+    "template": {
+      "repository": "https://github.com/docxology/template",
+      "commit": "886f31292a1a19383455a371bac2c91af3cc23ed"
+    },
+    "steganographer": {
+      "repository": "https://github.com/docxology/steganographer",
+      "commit": "923f2a98f32ce82cdb6923c3ed57a532044ce46b",
+      "release": "v0.9.1",
+      "artifact": "steganographer-0.9.1-wasm.tar.gz",
+      "sha256": "243f2d07d395567a4102b90d5e893830ba4a274aa5cd4be6633ffca7975bbe19"
+    }
+  },
+  "artwork": {
+    "source": {
+      "path": "assets/orbit.webp",
+      "url": "https://docxology.github.io/csa-site/assets/orbit.webp",
+      "sha256": "f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819"
+    },
+    "identity_copy": {
+      "path": "assets/marks/orbit-identity.png",
+      "sha256": "3c655e0a3009fc026c3292d019665c246d7ba3fc1fafffa7fb4d0e1b35ebcdb5",
+      "public_payload": {
+        "edition": "CSA-SITE-01",
+        "path": "assets/orbit.webp",
+        "url": "https://docxology.github.io/csa-site/assets/orbit.webp",
+        "sha256": "f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819"
+      },
+      "png_text_key": "CSA Artwork Identity",
+      "packet": {
+        "format": "STG3 v1",
+        "signed": false,
+        "encoding": "base64",
+        "png_text_key": "CSA STG3 Packet (base64)",
+        "sha256": "0af7faafcadb5bb2be85b5ee586a9e4b50f20593698a434bb83b0abeb1aa2c56"
+      }
+    }
+  },
+  "marks": [
+    {
+      "id": "site",
+      "format": "QR Code",
+      "path": "assets/marks/site.png",
+      "payload": "https://docxology.github.io/csa-site/",
+      "sha256": "ade3aeaceb400907731cedaa4c3dd6426ef017bf2afeda0b8819cf4f83dd56ff"
+    },
+    {
+      "id": "software",
+      "format": "QR Code",
+      "path": "assets/marks/software.png",
+      "payload": "https://docxology.github.io/csa-site/software/",
+      "sha256": "125f96c88e5bcfff88998dcdc394dcf5d67857c338ccc655c602b0d432f43206"
+    },
+    {
+      "id": "hardware",
+      "format": "QR Code",
+      "path": "assets/marks/hardware.png",
+      "payload": "https://docxology.github.io/csa-site/hardware/",
+      "sha256": "b1d13c67debfac80c00849aa992838f71bd5ec16aab6e38f5055b01517ea2d1b"
+    },
+    {
+      "id": "contact",
+      "format": "QR Code",
+      "path": "assets/marks/contact.png",
+      "payload": "https://docxology.github.io/csa-site/contact/",
+      "sha256": "2c66932f1cba3ca673f303a19742debac636ae1db308f177277c85a38bb03c72"
+    },
+    {
+      "id": "provenance",
+      "format": "QR Code",
+      "path": "assets/marks/provenance.png",
+      "payload": "https://docxology.github.io/csa-site/provenance/",
+      "sha256": "90a1f5e150131ab87ed23c6144d9d2bb941fd2330c723098b35fef861502e628"
+    },
+    {
+      "id": "integrity",
+      "format": "QR Code",
+      "path": "assets/marks/integrity.png",
+      "payload": "SHA-256 f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819\nassets/orbit.webp",
+      "sha256": "e1fdb833a9841fce34f0f76f0320575ed191fc22c84ba62a30d5bb35fafc5a4b"
+    },
+    {
+      "id": "edition",
+      "format": "Code 128",
+      "path": "assets/marks/edition.svg",
+      "payload": "CSA-SITE-01",
+      "sha256": "2df8886d234e82bbf6c1e103d746034ecfa7dd7bf0b4bc1969a57a5538fc93b6"
+    }
+  ]
+}
