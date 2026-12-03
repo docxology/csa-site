@@ -13,7 +13,7 @@ Open `http://127.0.0.1:8000/`. The page should load `styles.css`, `assets/orbit.
 ## Review navigation and layout
 
 - Start a keyboard-only pass at the top of the page. Tab to **Skip to content**, activate it, and confirm that the focus moves to the main landmark. Tab onward and check that the focused control is visible.
-- Follow **Overview**, **Software**, **Hardware**, and **Contact**. Each link opens its page directly, and the current page is marked in the navigation. **Explore the work** jumps to `#work`. The footer links to Participation, Provenance, and this repository.
+- Follow **Overview**, **Software**, **Hardware**, and **Contact**. Each link opens its page directly, and the current page is marked in the navigation. **Across time** jumps to `#work`, and **Scan and verify** opens Provenance. The Software page has links to its four repository groups. The footer links to Participation, Provenance, and this repository.
 - Test a narrow viewport and a desktop viewport. Check that the heading, navigation, content cards and links stay readable and that the page has no horizontal overflow.
 - Keep the single page heading and the section headings. The orbit illustration is decorative and has an empty alternative text attribute. Revisit that choice if a replacement conveys information.
 - On Provenance, run a file check and compare the result with the manifest. On Hardware, open the print view and check that a single sheet contains the field marks.
