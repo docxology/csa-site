@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public tools for publishing, encoding, and verifying CSA materials.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Software | Cognitive Security Agency">
+  <meta property="og:description" content="Public tools for publishing, encoding, and verifying CSA materials.">
+  <meta property="og:url" content="https://docxology.github.io/csa-site/software/">
+  <title>Software | Cognitive Security Agency</title>
+  <link rel="canonical" href="https://docxology.github.io/csa-site/software/">
+  <link rel="alternate" type="application/json" href="../assets/marks/manifest.json" title="CSA public provenance">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="site-identity" href="../">Cognitive Security Agency</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../">Overview</a>
+        <a href="../software/" aria-current="page">Software</a>
+        <a href="../hardware/">Hardware</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="shell page-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Software</h1>
+        <p>Tools for publishing artifacts people can inspect and verify.</p>
+      </div>
+          <figure class="mark">
+            <img src="../assets/marks/software.png" alt="" loading="lazy">
+            <figcaption><a href="../software/">Software</a><span>QR · software tab</span></figcaption>
+          </figure>
+    </section>
+    <section class="shell section-inner divided" aria-labelledby="tools-title">
+      <h2 id="tools-title">Source repositories</h2>
+      <ul class="resource-list">
+        <li>
+          <h3><a href="https://github.com/docxology/template">Template</a></h3>
+          <p>A publishing pipeline that generates the QR and Code 128 marks used on this site.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/steganographer">Steganographer</a></h3>
+          <p>A Rust toolkit for encoding and verifying data. Its packet encoder packages the public identity record in the marked artwork PNG.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/csa-site">Website source</a></h3>
+          <p>Source, revision history, and the build instructions for the public marks.</p>
+        </li>
+      </ul>
+      <div class="actions"><a class="button" href="../provenance/">Inspect the release record</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <a class="site-identity" href="#top">Cognitive Security Agency</a>
+      <div class="footer-links">
+        <a class="source-link" href="../#participation">Participation</a>
+        <a class="source-link" href="../provenance/">Provenance</a>
+        <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

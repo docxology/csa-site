@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Public QR payloads, edition code, artwork identity, and SHA-256 checks for the CSA site.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Provenance | Cognitive Security Agency">
+  <meta property="og:description" content="Public QR payloads, edition code, artwork identity, and SHA-256 checks for the CSA site.">
+  <meta property="og:url" content="https://docxology.github.io/csa-site/provenance/">
+  <title>Provenance | Cognitive Security Agency</title>
+  <link rel="canonical" href="https://docxology.github.io/csa-site/provenance/">
+  <link rel="alternate" type="application/json" href="../assets/marks/manifest.json" title="CSA public provenance">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../assets/marks-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="site-identity" href="../">Cognitive Security Agency</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../">Overview</a>
+        <a href="../software/">Software</a>
+        <a href="../hardware/">Hardware</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="shell page-intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">Provenance</h1>
+        <p>Read the public payloads, inspect the artwork identity record, and verify files against their published SHA-256 digests.</p>
+        <div class="actions">
+          <a class="button" href="../assets/marks/manifest.json">Read the JSON manifest</a>
+        </div>
+      </div>
+          <figure class="mark">
+            <img src="../assets/marks/provenance.png" alt="" loading="lazy">
+            <figcaption><a href="../provenance/">Provenance</a><span>QR · release record</span></figcaption>
+          </figure>
+    </section>
+
+    <section class="shell section-inner divided" id="edition" aria-labelledby="edition-title">
+      <h2 id="edition-title">Edition record</h2>
+      <dl class="metadata">
+        <div><dt>Edition</dt><dd><code>CSA-SITE-01</code></dd></div>
+        <div><dt>Canonical site</dt><dd><a href="../">https://docxology.github.io/csa-site/</a></dd></div>
+        <div><dt>Artifact integrity</dt><dd>SHA-256 digests in the <a href="../assets/marks/manifest.json">public manifest</a></dd></div>
+        <div><dt>Artwork identity</dt><dd>Public JSON and an unsigned Steganographer packet in <a href="../assets/marks/orbit-identity.png" download>PNG text metadata</a></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="inline-link" href="../assets/orbit.webp" download>Download original artwork</a>
+        <a class="inline-link" href="../assets/marks/orbit-identity.png" download>Download marked PNG</a>
+      </div>
+    </section>
+
+    <section class="shell section-inner divided" id="verify" aria-labelledby="verify-title">
+      <h2 id="verify-title">Verify a public file</h2>
+      <p class="work__intro">A matching digest confirms the file matches the published manifest.</p>
+      <form id="verify-artifact" class="verify-form" hidden>
+        <div class="verify-input">
+          <label for="artifact">File to check</label>
+          <select id="artifact" name="artifact">
+            <option value="assets/orbit.webp">Original orbital artwork</option>
+            <option value="assets/marks/orbit-identity.png">Artwork with identity metadata</option>
+            <option value="assets/marks/edition.svg">Edition barcode</option>
+          </select>
+        </div>
+        <button class="button" type="submit">Compute SHA-256</button>
+      </form>
+      <output id="verify-result" aria-live="polite"></output>
+    </section>
+
+    <section class="shell section-inner divided" aria-labelledby="payloads-title">
+      <h2 id="payloads-title">Encoded marks</h2>
+      <p class="work__intro">Each destination is available as a text link. The JSON manifest lists the exact scan payloads.</p>
+      <div class="mark-grid">
+          <figure class="mark">
+            <img src="../assets/marks/site.png" alt="" loading="lazy">
+            <figcaption><a href="../">Overview</a><span>QR · website URL</span></figcaption>
+          </figure>
+          <figure class="mark">
+            <img src="../assets/marks/software.png" alt="" loading="lazy">
+            <figcaption><a href="../software/">Software</a><span>QR · software tab</span></figcaption>
+          </figure>
+          <figure class="mark">
+            <img src="../assets/marks/hardware.png" alt="" loading="lazy">
+            <figcaption><a href="../hardware/">Hardware</a><span>QR · hardware tab</span></figcaption>
+          </figure>
+          <figure class="mark">
+            <img src="../assets/marks/contact.png" alt="" loading="lazy">
+            <figcaption><a href="../contact/">Contact</a><span>QR · contact tab</span></figcaption>
+          </figure>
+          <figure class="mark">
+            <img src="../assets/marks/integrity.png" alt="" loading="lazy">
+            <figcaption><a href="../assets/orbit.webp">Image integrity</a><span>QR · original artwork SHA-256</span></figcaption>
+          </figure>
+          <figure class="mark mark--linear">
+            <img src="../assets/marks/edition.svg" alt="" loading="lazy">
+            <figcaption><a href="../assets/marks/manifest.json">CSA-SITE-01</a><span>Code 128 · edition</span></figcaption>
+          </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <a class="site-identity" href="#top">Cognitive Security Agency</a>
+      <div class="footer-links">
+        <a class="source-link" href="../#participation">Participation</a>
+        <a class="source-link" href="../provenance/" aria-current="page">Provenance</a>
+        <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
