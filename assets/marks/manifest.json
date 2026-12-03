@@ -45,49 +45,77 @@
       "format": "QR Code",
       "path": "assets/marks/site.png",
       "payload": "https://docxology.github.io/csa-site/",
-      "sha256": "ade3aeaceb400907731cedaa4c3dd6426ef017bf2afeda0b8819cf4f83dd56ff"
+      "sha256": "ade3aeaceb400907731cedaa4c3dd6426ef017bf2afeda0b8819cf4f83dd56ff",
+      "inverse": {
+        "path": "assets/marks/site-inverse.png",
+        "sha256": "fb47bb2f0fa76456751db3864fb638b54ff8821cb6105c4698117d31eb70c17f"
+      }
     },
     {
       "id": "software",
       "format": "QR Code",
       "path": "assets/marks/software.png",
       "payload": "https://docxology.github.io/csa-site/software/",
-      "sha256": "125f96c88e5bcfff88998dcdc394dcf5d67857c338ccc655c602b0d432f43206"
+      "sha256": "125f96c88e5bcfff88998dcdc394dcf5d67857c338ccc655c602b0d432f43206",
+      "inverse": {
+        "path": "assets/marks/software-inverse.png",
+        "sha256": "98c4987581d53a59d9121ff5acf5ecb9069fdd14f83e79269d7dc200bcdfef72"
+      }
     },
     {
       "id": "hardware",
       "format": "QR Code",
       "path": "assets/marks/hardware.png",
       "payload": "https://docxology.github.io/csa-site/hardware/",
-      "sha256": "b1d13c67debfac80c00849aa992838f71bd5ec16aab6e38f5055b01517ea2d1b"
+      "sha256": "b1d13c67debfac80c00849aa992838f71bd5ec16aab6e38f5055b01517ea2d1b",
+      "inverse": {
+        "path": "assets/marks/hardware-inverse.png",
+        "sha256": "85ec1010805713f3f499fc2cff7f37810c3e99e298dafd630b3f7e3259b2eaf1"
+      }
     },
     {
       "id": "contact",
       "format": "QR Code",
       "path": "assets/marks/contact.png",
       "payload": "https://docxology.github.io/csa-site/contact/",
-      "sha256": "2c66932f1cba3ca673f303a19742debac636ae1db308f177277c85a38bb03c72"
+      "sha256": "2c66932f1cba3ca673f303a19742debac636ae1db308f177277c85a38bb03c72",
+      "inverse": {
+        "path": "assets/marks/contact-inverse.png",
+        "sha256": "2a05239169a13e0c15d9dbd4b7248b0a66b66b124ae85d1a9b236d8743b90d46"
+      }
     },
     {
       "id": "provenance",
       "format": "QR Code",
       "path": "assets/marks/provenance.png",
       "payload": "https://docxology.github.io/csa-site/provenance/",
-      "sha256": "90a1f5e150131ab87ed23c6144d9d2bb941fd2330c723098b35fef861502e628"
+      "sha256": "90a1f5e150131ab87ed23c6144d9d2bb941fd2330c723098b35fef861502e628",
+      "inverse": {
+        "path": "assets/marks/provenance-inverse.png",
+        "sha256": "2466b857a5b4e5f4352937ca9a8b8ba2e73a0768dec8ab2045abb685f63664f9"
+      }
     },
     {
       "id": "integrity",
       "format": "QR Code",
       "path": "assets/marks/integrity.png",
       "payload": "SHA-256 f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819\nassets/orbit.webp",
-      "sha256": "e1fdb833a9841fce34f0f76f0320575ed191fc22c84ba62a30d5bb35fafc5a4b"
+      "sha256": "e1fdb833a9841fce34f0f76f0320575ed191fc22c84ba62a30d5bb35fafc5a4b",
+      "inverse": {
+        "path": "assets/marks/integrity-inverse.png",
+        "sha256": "3e543895c43a70de59d39a4efd7cbd440f89cdc0fa56bc3345157e4241f78ce0"
+      }
     },
     {
       "id": "edition",
       "format": "Code 128",
       "path": "assets/marks/edition.svg",
       "payload": "CSA-SITE-01",
-      "sha256": "2df8886d234e82bbf6c1e103d746034ecfa7dd7bf0b4bc1969a57a5538fc93b6"
+      "sha256": "2df8886d234e82bbf6c1e103d746034ecfa7dd7bf0b4bc1969a57a5538fc93b6",
+      "inverse": {
+        "path": "assets/marks/edition-inverse.svg",
+        "sha256": "d3242e4eaa06dfb5553b857c69bd66fce54273630c9c7e3c82d84c95afe0e819"
+      }
     }
   ]
 }

@@ -36,30 +36,42 @@
         <p>A printable set of field marks for testing phone cameras and barcode readers.</p>
       </div>
           <figure class="mark">
-            <img src="../assets/marks/hardware.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/hardware.png">
+              <img src="../assets/marks/hardware-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../hardware/">Hardware</a><span>QR · hardware tab</span></figcaption>
           </figure>
     </section>
     <section class="shell section-inner divided" id="field-marks" aria-labelledby="field-marks-title">
       <h2 id="field-marks-title">Field marks</h2>
-      <p class="work__intro">Scan the site QR with a camera, read the artwork digest with a QR reader, or read the edition with a Code 128 scanner.</p>
+      <p class="work__intro">These marks display white on black. The print sheet uses black on white for standard QR and Code 128 readers.</p>
       <div class="mark-grid">
           <figure class="mark">
-            <img src="../assets/marks/site.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/site.png">
+              <img src="../assets/marks/site-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../">Overview</a><span>QR · website URL</span></figcaption>
           </figure>
           <figure class="mark">
-            <img src="../assets/marks/integrity.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/integrity.png">
+              <img src="../assets/marks/integrity-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../assets/orbit.webp">Image integrity</a><span>QR · original artwork SHA-256</span></figcaption>
           </figure>
           <figure class="mark mark--linear">
-            <img src="../assets/marks/edition.svg" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="../assets/marks/edition.svg">
+              <img src="../assets/marks/edition-inverse.svg" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="../assets/marks/manifest.json">CSA-SITE-01</a><span>Code 128 · edition</span></figcaption>
           </figure>
       </div>
       <div class="actions">
         <button class="button" id="print-field-marks" type="button" hidden>Print field marks</button>
-        <a class="inline-link" href="../assets/marks/edition.svg" download>Download edition barcode</a>
+        <a class="inline-link" href="../assets/marks/edition.svg" download>Download standard barcode</a>
       </div>
     </section>
   </main>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Independent judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network.">
+  <meta name="description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Cognitive Security Agency">
-  <meta property="og:description" content="Independent judgment under pressure.">
+  <meta property="og:description" content="Judgment under pressure.">
   <meta property="og:url" content="https://docxology.github.io/csa-site/">
   <title>Cognitive Security Agency</title>
   <link rel="canonical" href="https://docxology.github.io/csa-site/">
@@ -19,7 +19,7 @@
       "@type": "WebSite",
       "name": "Cognitive Security Agency",
       "url": "https://docxology.github.io/csa-site/",
-      "description": "Independent judgment under pressure.",
+      "description": "Judgment under pressure.",
       "inLanguage": "en",
       "hasPart": [
         { "@type": "WebPage", "name": "Software", "url": "https://docxology.github.io/csa-site/software/" },
@@ -53,7 +53,7 @@
             <span>Cognitive Security</span>
             <span>Agency</span>
           </h1>
-          <p>Independent judgment under pressure.</p>
+          <p>Judgment under pressure.</p>
           <div class="actions">
             <a class="button" href="provenance/">Scan and verify</a>
             <a class="inline-link" href="#work">Across time</a>
@@ -95,15 +95,24 @@
         <p class="work__intro">Scan to open the site or inspect its release record. The linear barcode encodes the edition.</p>
         <div class="mark-grid">
           <figure class="mark">
-            <img src="assets/marks/site.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="assets/marks/site.png">
+              <img src="assets/marks/site-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="./">Public site</a><span>QR · website URL</span></figcaption>
           </figure>
           <figure class="mark">
-            <img src="assets/marks/provenance.png" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="assets/marks/provenance.png">
+              <img src="assets/marks/provenance-inverse.png" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="provenance/">Provenance</a><span>QR · release record</span></figcaption>
           </figure>
           <figure class="mark mark--linear">
-            <img src="assets/marks/edition.svg" alt="" loading="lazy">
+            <picture>
+              <source media="print" srcset="assets/marks/edition.svg">
+              <img src="assets/marks/edition-inverse.svg" alt="" loading="lazy">
+            </picture>
             <figcaption><a href="provenance/#edition">CSA-SITE-01</a><span>Code 128 · edition</span></figcaption>
           </figure>
         </div>

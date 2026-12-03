@@ -12,7 +12,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
-from PIL import Image
+from PIL import Image, ImageOps
 from PIL.PngImagePlugin import PngInfo
 
 SITE_URL = "https://docxology.github.io/csa-site/"
@@ -28,6 +28,13 @@ PACKET_KEY = "CSA STG3 Packet (base64)"
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def invert_qr(png: bytes) -> bytes:
+    output = BytesIO()
+    with Image.open(BytesIO(png)) as qr:
+        ImageOps.invert(qr.convert("L")).save(output, format="PNG", optimize=True)
+    return output.getvalue()
 
 
 def artwork_packet(payload: bytes, archive: Path, scratch: Path) -> bytes:
@@ -102,6 +109,7 @@ def build_marks(site: Path, template: Path, steganographer_archive: Path) -> Non
     for name, text in qr_payloads.items():
         filename = f"{name}.png"
         artifacts[filename] = generate_qr_code(text, box_size=8, border=4)
+        artifacts[f"{name}-inverse.png"] = invert_qr(artifacts[filename])
         marks.append({"id": name, "format": "QR Code", "path": f"assets/marks/{filename}",
                       "payload": text, "sha256": sha256(artifacts[filename])})
 
@@ -112,6 +120,22 @@ def build_marks(site: Path, template: Path, steganographer_archive: Path) -> Non
     artifacts["edition.svg"] = ElementTree.tostring(svg, encoding="utf-8", xml_declaration=True)
     marks.append({"id": "edition", "format": "Code 128", "path": "assets/marks/edition.svg",
                   "payload": EDITION, "sha256": sha256(artifacts["edition.svg"])})
+
+    # Invert the native SVG fills without changing the bars or their quiet zones.
+    inverse_fills = {"fill:black": "fill:white", "fill:white": "fill:black"}
+    for element in svg.iter():
+        style = element.get("style")
+        if style:
+            rules = style.split(";")
+            element.set("style", ";".join(inverse_fills.get(rule, rule) for rule in rules))
+    artifacts["edition-inverse.svg"] = ElementTree.tostring(svg, encoding="utf-8", xml_declaration=True)
+
+    for mark in marks:
+        path = Path(mark["path"])
+        inverse_path = path.with_stem(f"{path.stem}-inverse")
+        mark["inverse"] = {
+            "path": inverse_path.as_posix(), "sha256": sha256(artifacts[inverse_path.name]),
+        }
 
     manifest = {
         "schema_version": 1,
