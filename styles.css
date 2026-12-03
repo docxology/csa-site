@@ -195,6 +195,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.4rem, 3.65vw, 3.5rem);
+  margin-top: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .topic__era {

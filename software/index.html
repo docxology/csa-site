@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Public tools for publishing, encoding, and verifying CSA materials.">
+  <meta name="description" content="CSA software for encoding, modeling, analysis, and reproducible methods.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Software | Cognitive Security Agency">
-  <meta property="og:description" content="Public tools for publishing, encoding, and verifying CSA materials.">
+  <meta property="og:description" content="CSA software for encoding, modeling, analysis, and reproducible methods.">
   <meta property="og:url" content="https://docxology.github.io/csa-site/software/">
   <title>Software | Cognitive Security Agency</title>
   <link rel="canonical" href="https://docxology.github.io/csa-site/software/">
@@ -32,30 +32,81 @@
     <section class="shell page-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Software</h1>
-        <p>Tools for publishing artifacts people can inspect and verify.</p>
+        <nav class="actions" aria-label="Repository categories">
+          <a class="inline-link" href="#syntactic">Syntactic</a>
+          <a class="inline-link" href="#semantic">Semantic</a>
+          <a class="inline-link" href="#analytical">Analytical</a>
+          <a class="inline-link" href="#methodological">Methodological</a>
+        </nav>
       </div>
           <figure class="mark">
             <img src="../assets/marks/software.png" alt="" loading="lazy">
             <figcaption><a href="../software/">Software</a><span>QR · software tab</span></figcaption>
           </figure>
     </section>
-    <section class="shell section-inner divided" aria-labelledby="tools-title">
-      <h2 id="tools-title">Source repositories</h2>
+    <section class="shell section-inner divided" id="syntactic" aria-labelledby="syntactic-title">
+      <h2 id="syntactic-title">Syntactic</h2>
       <ul class="resource-list">
         <li>
-          <h3><a href="https://github.com/docxology/template">Template</a></h3>
-          <p>A publishing pipeline that generates the QR and Code 128 marks used on this site.</p>
+          <h3><a href="https://github.com/docxology/docxplus">docxplus</a></h3>
+          <p>Document containers with signed manifests and verifiable payloads.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/mdkv">mdkv</a></h3>
+          <p>A container for layered Markdown, including translations, commentary, and revisions.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/qr_live_protocol">QR Live Protocol</a></h3>
+          <p>Verifiable time and provenance markers for live video.</p>
         </li>
         <li>
           <h3><a href="https://github.com/docxology/steganographer">Steganographer</a></h3>
-          <p>A Rust toolkit for encoding and verifying data. Its packet encoder packages the public identity record in the marked artwork PNG.</p>
-        </li>
-        <li>
-          <h3><a href="https://github.com/docxology/csa-site">Website source</a></h3>
-          <p>Source, revision history, and the build instructions for the public marks.</p>
+          <p>Tools for encoding and verifying data. Its packet encoder packages the identity record in the marked artwork.</p>
         </li>
       </ul>
-      <div class="actions"><a class="button" href="../provenance/">Inspect the release record</a></div>
+    </section>
+    <section class="shell section-inner divided" id="semantic" aria-labelledby="semantic-title">
+      <h2 id="semantic-title">Semantic</h2>
+      <ul class="resource-list">
+        <li>
+          <h3><a href="https://github.com/docxology/p3if">P3IF</a></h3>
+          <p>A framework for modeling requirements through properties, processes, and perspectives.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="shell section-inner divided" id="analytical" aria-labelledby="analytical-title">
+      <h2 id="analytical-title">Analytical</h2>
+      <ul class="resource-list">
+        <li>
+          <h3><a href="https://github.com/docxology/itrace">iTrace</a></h3>
+          <p>Eye-tracking analysis for gaze, saccades, and pupil measurements.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/region-intel">Region Intel</a></h3>
+          <p>Tools for collecting, verifying, and analyzing regional civic records.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="shell section-inner divided" id="methodological" aria-labelledby="methodological-title">
+      <h2 id="methodological-title">Methodological</h2>
+      <ul class="resource-list">
+        <li>
+          <h3><a href="https://github.com/docxology/codomyrmex">Codomyrmex</a></h3>
+          <p>Modular Python tools for software engineering and agent workflows.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/CogSecSkills">CogSecSkills</a></h3>
+          <p>Reusable analytic methods for evaluating evidence and information environments.</p>
+        </li>
+        <li>
+          <h3><a href="https://github.com/docxology/template">Template</a></h3>
+          <p>A reproducible publishing pipeline that generates this site’s QR and Code 128 marks.</p>
+        </li>
+      </ul>
+      <div class="actions">
+        <a class="button" href="../provenance/">Inspect the release record</a>
+        <a class="inline-link" href="https://github.com/docxology/csa-site">Website source</a>
+      </div>
     </section>
   </main>
 
