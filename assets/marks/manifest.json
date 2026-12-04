@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "edition": "CSA-SITE-01",
+  "edition": "CSA-SITE-02",
   "dependencies": {
     "template": {
       "repository": "https://github.com/docxology/template",
@@ -16,18 +16,18 @@
   },
   "artwork": {
     "source": {
-      "path": "assets/orbit.webp",
-      "url": "https://docxology.github.io/csa-site/assets/orbit.webp",
-      "sha256": "f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819"
+      "path": "assets/signal-orbit.webp",
+      "url": "https://docxology.github.io/csa-site/assets/signal-orbit.webp",
+      "sha256": "43b35924984fb255dd9871a54213de8eadc09809dda860bddb3d713e01217343"
     },
     "identity_copy": {
-      "path": "assets/marks/orbit-identity.png",
-      "sha256": "3c655e0a3009fc026c3292d019665c246d7ba3fc1fafffa7fb4d0e1b35ebcdb5",
+      "path": "assets/marks/signal-identity.png",
+      "sha256": "792a1eff6485d0cb57f6ee23264b500935c0f0aa8b49a90b2d2daed5622769f8",
       "public_payload": {
-        "edition": "CSA-SITE-01",
-        "path": "assets/orbit.webp",
-        "url": "https://docxology.github.io/csa-site/assets/orbit.webp",
-        "sha256": "f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819"
+        "edition": "CSA-SITE-02",
+        "path": "assets/signal-orbit.webp",
+        "url": "https://docxology.github.io/csa-site/assets/signal-orbit.webp",
+        "sha256": "43b35924984fb255dd9871a54213de8eadc09809dda860bddb3d713e01217343"
       },
       "png_text_key": "CSA Artwork Identity",
       "packet": {
@@ -35,7 +35,7 @@
         "signed": false,
         "encoding": "base64",
         "png_text_key": "CSA STG3 Packet (base64)",
-        "sha256": "0af7faafcadb5bb2be85b5ee586a9e4b50f20593698a434bb83b0abeb1aa2c56"
+        "sha256": "8afe4611dd578d4699028d9658090fd92809fa488b6eea3f6930f9afd4ead91a"
       }
     }
   },
@@ -99,22 +99,22 @@
       "id": "integrity",
       "format": "QR Code",
       "path": "assets/marks/integrity.png",
-      "payload": "SHA-256 f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819\nassets/orbit.webp",
-      "sha256": "e1fdb833a9841fce34f0f76f0320575ed191fc22c84ba62a30d5bb35fafc5a4b",
+      "payload": "SHA-256 43b35924984fb255dd9871a54213de8eadc09809dda860bddb3d713e01217343\nassets/signal-orbit.webp",
+      "sha256": "18bed5f2bc6e4e6d9626967679eb08d8975d350a574ddab6f3cdc3d6b61b7129",
       "inverse": {
         "path": "assets/marks/integrity-inverse.png",
-        "sha256": "3e543895c43a70de59d39a4efd7cbd440f89cdc0fa56bc3345157e4241f78ce0"
+        "sha256": "c4f4a48e65cc257af182fd3407a49904d8a0b1f9c8f3168eecd218df8bbf0bc3"
       }
     },
     {
       "id": "edition",
       "format": "Code 128",
       "path": "assets/marks/edition.svg",
-      "payload": "CSA-SITE-01",
-      "sha256": "2df8886d234e82bbf6c1e103d746034ecfa7dd7bf0b4bc1969a57a5538fc93b6",
+      "payload": "CSA-SITE-02",
+      "sha256": "3941bd67c6ca88bfcaf649c112f8affa83c99fc4c0fd6891be43af4195eb4d23",
       "inverse": {
         "path": "assets/marks/edition-inverse.svg",
-        "sha256": "d3242e4eaa06dfb5553b857c69bd66fce54273630c9c7e3c82d84c95afe0e819"
+        "sha256": "f4af97ae080be52b5e841d938e6f9f6f918e198be775012c9f62b5f558d5950f"
       }
     }
   ]
