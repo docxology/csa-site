@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 from PIL.PngImagePlugin import PngInfo
 
 SITE_URL = "https://docxology.github.io/csa-site/"
-EDITION = "CSA-SITE-01"
+EDITION = "CSA-SITE-02"
 TEMPLATE_COMMIT = "886f31292a1a19383455a371bac2c91af3cc23ed"
 STEGO_COMMIT = "923f2a98f32ce82cdb6923c3ed57a532044ce46b"
 STEGO_RELEASE = "v0.9.1"
@@ -81,7 +81,8 @@ def build_marks(site: Path, template: Path, steganographer_archive: Path) -> Non
     sys.path.insert(0, str(template))
     from infrastructure.steganography.barcode_generators import generate_code128, generate_qr_code
 
-    artwork_path = "assets/orbit.webp"
+    artwork_path = "assets/signal-orbit.webp"
+    identity_filename = "signal-identity.png"
     source_bytes = (site / artwork_path).read_bytes()
     identity = {"path": artwork_path, "url": SITE_URL + artwork_path, "sha256": sha256(source_bytes)}
     payload = {"edition": EDITION, **identity}
@@ -93,10 +94,10 @@ def build_marks(site: Path, template: Path, steganographer_archive: Path) -> Non
     metadata.add_text(IDENTITY_KEY, payload_text)
     metadata.add_text(PACKET_KEY, base64.b64encode(packet).decode("ascii"))
     identity_png = BytesIO()
-    with Image.open(BytesIO(source_bytes)) as orbit:
-        orbit.convert("RGB").save(identity_png, format="PNG", pnginfo=metadata, optimize=True)
+    with Image.open(BytesIO(source_bytes)) as artwork:
+        artwork.convert("RGB").save(identity_png, format="PNG", pnginfo=metadata, optimize=True)
 
-    artifacts = {"orbit-identity.png": identity_png.getvalue()}
+    artifacts = {identity_filename: identity_png.getvalue()}
     marks = []
     qr_payloads = {
         "site": SITE_URL,
@@ -150,7 +151,7 @@ def build_marks(site: Path, template: Path, steganographer_archive: Path) -> Non
         "artwork": {
             "source": identity,
             "identity_copy": {
-                "path": "assets/marks/orbit-identity.png", "sha256": sha256(artifacts["orbit-identity.png"]),
+                "path": f"assets/marks/{identity_filename}", "sha256": sha256(artifacts[identity_filename]),
                 "public_payload": payload, "png_text_key": IDENTITY_KEY,
                 "packet": {
                     "format": "STG3 v1", "signed": False, "encoding": "base64", "png_text_key": PACKET_KEY,

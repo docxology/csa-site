@@ -35,16 +35,16 @@
     <rect x="24.000mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
     <rect x="24.600mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:white;" />
     <rect x="25.400mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:white;" />
-    <rect x="26.200mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
-    <rect x="26.800mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:white;" />
-    <rect x="27.800mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:white;" />
-    <rect x="28.400mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:white;" />
-    <rect x="29.200mm" y="1.000mm" width="0.800mm" height="8.000mm" style="fill:white;" />
-    <rect x="30.200mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
+    <rect x="26.200mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:white;" />
+    <rect x="27.000mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:white;" />
+    <rect x="28.000mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
+    <rect x="28.400mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
+    <rect x="29.000mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:white;" />
+    <rect x="29.600mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
     <rect x="30.600mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:white;" />
     <rect x="31.600mm" y="1.000mm" width="0.600mm" height="8.000mm" style="fill:white;" />
     <rect x="32.400mm" y="1.000mm" width="0.200mm" height="8.000mm" style="fill:white;" />
     <rect x="32.800mm" y="1.000mm" width="0.400mm" height="8.000mm" style="fill:white;" />
-    <text x="17.600mm" y="11.000mm" style="fill:white;font-size:6pt;text-anchor:middle;">CSA-SITE-01</text>
+    <text x="17.600mm" y="11.000mm" style="fill:white;font-size:6pt;text-anchor:middle;">CSA-SITE-02</text>
   </g>
 </svg>

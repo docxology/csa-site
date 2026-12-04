@@ -5,8 +5,9 @@
   --muted: #b5b5b5;
   --rule: #383838;
   --red: #ee5151;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --frame: 76rem;
-  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --gutter: clamp(1.25rem, 3.25vw, 4rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -77,6 +78,7 @@ a { color: inherit; }
   display: flex;
   flex-wrap: wrap;
   gap: clamp(1rem, 3vw, 2.4rem);
+  font: 400 0.94rem/1.55 var(--mono);
 }
 
 .site-nav a, .source-link {
@@ -95,19 +97,31 @@ a { color: inherit; }
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
 }
 
 .hero__inner {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.21fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
   align-items: center;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  min-height: clamp(29rem, 44vw, 36rem);
+  gap: clamp(1.15rem, 2.5vw, 2.75rem);
+  padding-block: clamp(2rem, 4vw, 3.75rem);
   border-bottom: 1px solid var(--rule);
 }
 
-.hero__copy { padding-block: 3.5rem; }
+.hero__inner::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: clamp(2.15rem, 7vw, 4.5rem);
+  height: 2px;
+  background: var(--red);
+  content: "";
+}
+
+.hero__copy { padding-block: 1.5rem; }
 
 h1, h2, h3 {
   margin: 0;
@@ -115,8 +129,8 @@ h1, h2, h3 {
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 5.4vw, 4.75rem);
-  letter-spacing: -0.055em;
+  font-size: clamp(2.7rem, 5.02vw, 4.6rem);
+  letter-spacing: -0.06em;
   line-height: 1.07;
 }
 
@@ -124,11 +138,19 @@ h1, h2, h3 {
 
 .hero__copy p {
   max-width: 36ch;
-  margin: 1.5rem 0 1.85rem;
+  margin: 1.6rem 0 2.25rem;
   color: var(--muted);
   font-size: clamp(1.06rem, 2.05vw, 1.5rem);
   line-height: 1.45;
 }
+
+.hero .actions {
+  gap: 0.75rem clamp(1rem, 3vw, 2rem);
+  font-family: var(--mono);
+}
+
+.hero .button { border-color: var(--muted); }
+.hero .button:hover { border-color: var(--red); }
 
 .button {
   display: inline-block;
@@ -163,15 +185,17 @@ button.button:disabled { color: var(--muted); }
 
 .hero__art {
   width: 100%;
-  max-width: 33rem;
-  margin: 0 auto;
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #5e5e5e;
 }
 
 .hero__art img {
   display: block;
   width: 100%;
-  height: auto;
-  mask-image: radial-gradient(ellipse closest-side, #000 85%, transparent);
+  height: 100%;
+  object-fit: cover;
 }
 
 .section-inner { padding-block: clamp(2.15rem, 3.4vw, 3.4rem); }
@@ -201,7 +225,8 @@ h2 {
 .topic__era {
   margin: 0 0 0.5rem;
   color: var(--red);
-  font-weight: 550;
+  font: 500 0.9rem/1.45 var(--mono);
+  letter-spacing: 0.04em;
 }
 
 .topic h3 {
@@ -230,6 +255,8 @@ h2 {
 }
 
 .site-footer__inner { padding-block: 1.75rem; }
+
+.footer-links { font: 400 0.9rem/1.6 var(--mono); }
 
 .site-footer .site-identity {
   color: var(--muted);
@@ -294,7 +321,7 @@ h2 {
 
 .mark figcaption span {
   color: var(--muted);
-  font-size: 0.9rem;
+  font: 400 0.87rem/1.5 var(--mono);
 }
 
 .standard-marks {
@@ -332,7 +359,13 @@ h2 {
 
 [hidden] { display: none !important; }
 
-.verify-input { display: grid; gap: 0.35rem; }
+.verify-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
 
 .verify-input select {
   max-width: 100%;
@@ -357,12 +390,14 @@ h2 {
   .mark-grid .mark--linear { grid-column: 1 / -1; }
 }
 
-@media (max-width: 48rem) {
-  .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 2.75rem; }
+@media (max-width: 52rem) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 2.75rem; }
   .hero__copy { padding-block: 0; }
   .hero h1 { font-size: clamp(2.55rem, 7.5vw, 4.1rem); }
-  .hero__art { width: min(76%, 24rem); }
+  .hero__art { width: min(100%, 34rem); aspect-ratio: 1.12; }
+}
 
+@media (max-width: 48rem) {
   .work__topics { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .topic { max-width: 53ch; }
   .participation__inner { display: block; }
@@ -387,7 +422,7 @@ h2 {
 }
 
 @media (max-width: 22.5rem) {
-  .mark--linear img { width: min(100%, 17.5rem); }
+  .mark--linear img { width: min(100%, 16.5rem); }
 }
 
 @media print {

@@ -8,14 +8,14 @@ From the repository root, run:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/`. Check the Overview, Software, Hardware, Contact, and Provenance from this server. The Overview loads `assets/orbit.webp` and public marks. Hardware and Provenance also load `assets/marks-ui.js`. Each page should find the shared stylesheet and its assets from either site base. To exercise the hosted path, serve a directory containing a clean checkout named `csa-site` and open `http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel for the page and asset responses. The local server also exposes other files in its serving directory, so use a directory dedicated to this preview.
+Open `http://127.0.0.1:8000/`. Check the Overview, Software, Hardware, Contact, and Provenance from this server. The Overview loads `assets/signal-orbit.webp` and public marks. Hardware and Provenance also load `assets/marks-ui.js`. Each page should find the shared stylesheet and its assets from either site base. To exercise the hosted path, serve a directory containing a clean checkout named `csa-site` and open `http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel for the page and asset responses. The local server also exposes other files in its serving directory, so use a directory dedicated to this preview.
 
 ## Review navigation and layout
 
 - Start a keyboard-only pass at the top of the page. Tab to **Skip to content**, activate it, and confirm that the focus moves to the main landmark. Tab onward and check that the focused control is visible.
 - Follow **Overview**, **Software**, **Hardware**, and **Contact**. Each link opens its page directly, and each of these four pages marks its current navigation link. Provenance marks its link in the footer. **Across time** jumps to `#work`, and **Scan and verify** opens Provenance. The Software page has links to its four repository groups. The footer links to Participation, Provenance, and this repository.
 - Test a narrow viewport and a desktop viewport. Check that the heading, navigation, content cards and links stay readable and that the page has no horizontal overflow.
-- Keep one main heading per page and preserve the section headings. The orbit illustration is decorative and has an empty alternative text attribute. Revisit that choice if a replacement conveys information.
+- Keep one main heading per page and preserve the section headings. The textured orbital artwork sits on the Overview's black background and has an empty `alt` attribute because it is decorative. Revisit that choice if a replacement conveys information.
 - On Provenance, run a file check and compare the result with the manifest. On Hardware, open the print view and check that a single sheet contains the field marks.
 
 ## Verify the published route
