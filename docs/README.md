@@ -3,8 +3,12 @@
 | Task | Guide |
 | --- | --- |
 | Preview the site or review a page change | [Site maintenance](site-maintenance.md) |
+| Regenerate and check the release record | [Release seal and local gate](site-maintenance.md#release-seal-and-local-gate) |
+| Compare a copy of the founding invitation | [Provenance invitation record](../provenance/index.html#invitation) |
 | Read the publication design and verification record | [Manuscript source](manuscript/README.md) |
 | Render the manuscript | [Manuscript rendering](manuscript-render.md) |
 | Maintain the documentation | [Documentation guide](AGENTS.md) |
 
-The [Overview](../index.html), [Software](../software/index.html), [Hardware](../hardware/index.html), [Contact](../contact/index.html), and [Provenance](../provenance/index.html) pages share [styles.css](../styles.css). Hardware and Provenance use [marks-ui.js](../assets/marks-ui.js) for printing and file verification.
+The site has seven indexed pages plus a shared 404 page: [Overview](../index.html), [Method](../method/index.html), [Charter](../charter/index.html), [Software](../software/index.html), [Hardware](../hardware/index.html), [Provenance](../provenance/index.html), [Contact](../contact/index.html), and [404](../404.html). They share [styles.css](../styles.css). Hardware and Provenance use [marks-ui.js](../assets/marks-ui.js) for printing and file verification.
+
+Provenance also publishes the `CSA-INV-2026-05` [founding invitation record](../provenance/index.html#invitation) and links to the generated [release record](../assets/release.json). After any reader-facing edit, run `python3 tools/seal_site.py` and `python3 tools/check_site.py` from the repository root.

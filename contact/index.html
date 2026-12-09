@@ -6,13 +6,40 @@
   <meta name="description" content="Public feedback for the Cognitive Security Agency website.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cognitive Security Agency">
   <meta property="og:title" content="Contact | Cognitive Security Agency">
   <meta property="og:description" content="Public feedback for the Cognitive Security Agency website.">
   <meta property="og:url" content="https://docxology.github.io/csa-site/contact/">
+  <meta property="og:image" content="https://docxology.github.io/csa-site/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cognitive Security Agency card: a silver orbital ring with a red signal bar on black.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact | Cognitive Security Agency">
+  <meta name="twitter:description" content="Public feedback for the Cognitive Security Agency website.">
+  <meta name="twitter:image" content="https://docxology.github.io/csa-site/assets/social-card.png">
   <title>Contact | Cognitive Security Agency</title>
   <link rel="canonical" href="https://docxology.github.io/csa-site/contact/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="alternate" type="application/json" href="../assets/marks/manifest.json" title="CSA public provenance">
+  <link rel="alternate" type="application/json" href="../assets/release.json" title="CSA site release">
   <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Contact",
+      "url": "https://docxology.github.io/csa-site/contact/",
+      "description": "Public feedback for the Cognitive Security Agency website.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Cognitive Security Agency",
+        "url": "https://docxology.github.io/csa-site/"
+      }
+    }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,8 +48,10 @@
       <a class="site-identity" href="../">Cognitive Security Agency</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../">Overview</a>
+        <a href="../method/">Method</a>
         <a href="../software/">Software</a>
         <a href="../hardware/">Hardware</a>
+        <a href="../provenance/">Provenance</a>
         <a href="../contact/" aria-current="page">Contact</a>
       </nav>
     </div>
@@ -38,16 +67,19 @@
         </div>
       </div>
           <figure class="mark">
-            <picture>
-              <source media="print" srcset="../assets/marks/contact.png">
-              <img src="../assets/marks/contact-inverse.png" alt="" loading="lazy">
-            </picture>
+            <img class="mark__screen" src="../assets/marks/contact-inverse.png" alt="" loading="lazy">
+            <img class="mark__print" src="../assets/marks/contact.png" alt="">
             <figcaption><a href="../contact/">Contact</a><span>QR · contact tab</span></figcaption>
           </figure>
     </section>
     <section class="shell section-inner divided" aria-labelledby="invitations-title">
       <h2 id="invitations-title">Invitations</h2>
       <p class="work__intro">Participation is by invitation. If you received an invitation, reply directly to the person who sent it.</p>
+    </section>
+    <section class="shell section-inner divided" aria-labelledby="security-title">
+      <h2 id="security-title">Security reports</h2>
+      <p class="work__intro">The public site is static. For a vulnerability in the site or a published artifact, open an issue marked security in the public tracker. Do not include secrets, private keys, or member information.</p>
+      <p><a class="inline-link" href="../.well-known/security.txt">Security contact record</a></p>
     </section>
   </main>
 
@@ -56,6 +88,7 @@
       <a class="site-identity" href="#top">Cognitive Security Agency</a>
       <div class="footer-links">
         <a class="source-link" href="../#participation">Participation</a>
+        <a class="source-link" href="../charter/">Charter</a>
         <a class="source-link" href="../provenance/">Provenance</a>
         <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
       </div>

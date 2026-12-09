@@ -298,6 +298,8 @@ h2 {
   padding-block: clamp(3rem, 7vw, 6rem);
 }
 
+.page-intro--solo { grid-template-columns: minmax(0, 1fr); }
+
 .page-intro h1 {
   font-size: clamp(2.75rem, 6vw, 5rem);
   letter-spacing: -0.055em;
@@ -320,13 +322,24 @@ h2 {
 }
 
 .mark { margin: 0; }
-.mark picture { display: block; }
 
 .mark img {
   display: block;
   width: min(100%, 10rem);
   aspect-ratio: 1;
   background: var(--black);
+}
+
+/* Print readers expect dark marks on white; swap the explicit image pair. */
+.mark img.mark__print { display: none; }
+.print-only { display: none; }
+
+@media print {
+  .mark img.mark__screen { display: none; }
+  .mark img.mark__print { display: block; background: #fff; }
+  .mark figcaption, .mark figcaption span { color: #111; }
+  .screen-only { display: none; }
+  .print-only { display: block; }
 }
 
 .mark:not(.mark--linear) img { image-rendering: pixelated; }
@@ -401,7 +414,7 @@ h2 {
   font: inherit;
 }
 
-#verify-result {
+#verify-result, #release-result {
   display: block;
   margin-top: 0.9rem;
   color: var(--muted);
@@ -457,3 +470,38 @@ h2 {
   .field-page .mark { break-inside: avoid; }
   .field-page .mark img { background: #fff; }
 }
+
+.checklist {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: check;
+}
+
+.checklist li {
+  position: relative;
+  padding: 1.05rem 0 1.05rem 3rem;
+  border-bottom: 1px solid var(--rule);
+  counter-increment: check;
+}
+
+.checklist li::before {
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-start: 0;
+  color: var(--red);
+  font: 500 0.9rem/1.55 var(--mono);
+  content: counter(check, decimal-leading-zero);
+}
+
+.checklist strong { display: block; font-weight: 560; }
+.checklist span { color: var(--muted); }
+
+.numbered {
+  margin: 1.4rem 0 0;
+  padding-left: 1.4rem;
+  color: var(--muted);
+}
+
+.numbered li { padding-block: 0.55rem; }
+.numbered li strong { color: var(--ink); }
