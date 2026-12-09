@@ -6,22 +6,59 @@ if (printButton) {
 }
 
 const form = document.querySelector('#verify-artifact');
+const submit = form?.querySelector('button[type="submit"]');
+const verifyRelease = document.querySelector('#verify-release');
 
-if (form && window.crypto?.subtle) {
+const root = new URL('../', document.baseURI);
+const subtle = window.crypto?.subtle;
+
+const toHex = (buffer) => Array.from(
+  new Uint8Array(buffer),
+  (byte) => byte.toString(16).padStart(2, '0'),
+).join('');
+
+const digest = async (bytes) => toHex(await subtle.digest('SHA-256', bytes));
+
+const fetchBytes = async (url) => {
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`The file is unavailable (HTTP ${response.status}).`);
+  return response.arrayBuffer();
+};
+
+const fetchDigest = async (url) => digest(await fetchBytes(url));
+
+const sealFor = async (files) => {
+  const text = Object.keys(files)
+    .sort()
+    .map((path) => `${path} ${files[path]}\n`)
+    .join('');
+  return digest(new TextEncoder().encode(text));
+};
+
+const safeReleasePath = (path) => typeof path === 'string'
+  && path.length > 0
+  && !path.startsWith('/')
+  && !path.startsWith('//')
+  && !/^[a-z][a-z0-9+.-]*:/i.test(path)
+  && !path.split('/').includes('..');
+
+if (form && subtle) {
   const result = document.querySelector('#verify-result');
-  const submit = form.querySelector('button[type="submit"]');
-  const root = new URL('../', document.baseURI);
   form.hidden = false;
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    submit.disabled = true;
+    if (submit) submit.disabled = true;
+    if (verifyRelease) verifyRelease.disabled = true;
     result.textContent = 'Checking the published file…';
 
     try {
       const selection = form.elements.namedItem('artifact');
       const path = [...selection.options].find((option) => option.selected)?.value;
-      const manifestResponse = await fetch(new URL('assets/marks/manifest.json', root));
+      const manifestResponse = await fetch(
+        new URL('assets/marks/manifest.json', root),
+        { cache: 'no-store' },
+      );
       if (!manifestResponse.ok) throw new Error('The manifest is unavailable.');
 
       const manifest = await manifestResponse.json();
@@ -34,17 +71,111 @@ if (form && window.crypto?.subtle) {
         throw new Error('The selected file has no valid manifest entry.');
       }
 
-      const artifactResponse = await fetch(artifact);
-      if (!artifactResponse.ok) throw new Error('The published file is unavailable.');
-
-      const digest = await crypto.subtle.digest('SHA-256', await artifactResponse.arrayBuffer());
-      const actual = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+      const actual = await fetchDigest(artifact);
       const state = actual === entry.sha256 ? 'Match' : 'Digest mismatch';
       result.textContent = `${state}\nExpected ${entry.sha256}\nReceived ${actual}`;
     } catch (error) {
       result.textContent = `Could not verify the file. ${error.message}`;
     } finally {
-      submit.disabled = false;
+      if (submit) submit.disabled = false;
+      if (verifyRelease) verifyRelease.disabled = false;
     }
   });
+}
+
+const releaseSeal = document.querySelector('#release-seal');
+const releaseCount = document.querySelector('#release-count');
+const releaseOutput = document.querySelector('#release-result');
+
+if (subtle && releaseSeal && releaseCount && verifyRelease && releaseOutput) {
+  const readRelease = async () => {
+    const response = await fetch(
+      new URL('assets/release.json', root),
+      { cache: 'no-store' },
+    );
+    if (!response.ok) throw new Error('The release record is unavailable.');
+
+    const release = await response.json();
+    const files = release?.files;
+    if (!files || typeof files !== 'object' || Array.isArray(files)) {
+      throw new Error('The release record has no file list.');
+    }
+    if (typeof release.seal !== 'string' || !/^[a-f0-9]{64}$/.test(release.seal)) {
+      throw new Error('The release record has no valid seal.');
+    }
+    for (const [path, expected] of Object.entries(files)) {
+      if (!safeReleasePath(path)) {
+        throw new Error(`The release record has an invalid path ${path}.`);
+      }
+      if (typeof expected !== 'string' || !/^[a-f0-9]{64}$/.test(expected)) {
+        throw new Error(`The release record has an invalid digest for ${path}.`);
+      }
+    }
+
+    return { release, seal: await sealFor(files) };
+  };
+
+  const showRelease = async () => {
+    try {
+      const { release, seal } = await readRelease();
+      if (seal !== release.seal) {
+        releaseSeal.textContent = 'Seal mismatch';
+        releaseCount.textContent = 'Unavailable';
+        releaseOutput.textContent = 'The release record failed verification: its seal does not match the file list.';
+        return;
+      }
+
+      releaseSeal.textContent = `${seal.slice(0, 16)}…`;
+      releaseCount.textContent = `${Object.keys(release.files).length} files`;
+      verifyRelease.hidden = false;
+    } catch (error) {
+      releaseSeal.textContent = 'Unavailable';
+      releaseCount.textContent = 'Unavailable';
+      releaseOutput.textContent = `Could not read the release record. ${error.message}`;
+    }
+  };
+
+  verifyRelease.addEventListener('click', async () => {
+    verifyRelease.disabled = true;
+    if (submit) submit.disabled = true;
+    releaseOutput.textContent = 'Checking the release files…';
+
+    try {
+      const { release, seal } = await readRelease();
+      if (seal !== release.seal) {
+        throw new Error('The release seal does not match the file list.');
+      }
+
+      const entries = Object.entries(release.files);
+      const results = await Promise.all(entries.map(async ([path, expected]) => {
+        try {
+          const artifact = new URL(path, root);
+          if (!artifact.href.startsWith(root.href)) {
+            throw new Error('The path is outside the site.');
+          }
+          const actual = await fetchDigest(artifact);
+          return { path, expected, actual };
+        } catch (error) {
+          return { path, expected, actual: null, error: error.message };
+        }
+      }));
+
+      const mismatches = results.filter((item) => item.actual !== item.expected);
+      if (!mismatches.length) {
+        releaseOutput.textContent = `${results.length} of ${results.length} files match`;
+      } else {
+        const details = mismatches.map((item) => item.actual === null
+          ? `${item.path}: ${item.error}`
+          : `${item.path}: expected ${item.expected}, received ${item.actual}`);
+        releaseOutput.textContent = `${results.length - mismatches.length} of ${results.length} files match.\nMismatches:\n${details.join('\n')}`;
+      }
+    } catch (error) {
+      releaseOutput.textContent = `Could not verify the release. ${error.message}`;
+    } finally {
+      verifyRelease.disabled = false;
+      if (submit) submit.disabled = false;
+    }
+  });
+
+  showRelease();
 }
