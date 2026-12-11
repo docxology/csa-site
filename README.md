@@ -1,6 +1,6 @@
 # Cognitive Security Agency public site
 
-The public site introduces CSA and its work across past, present, and future. [GitHub Pages](https://docxology.github.io/csa-site/) serves seven indexed pages plus a shared 404 page:
+The public site introduces CSA and its work across past, present, and future. GitHub Pages serves seven indexed pages and a shared 404 page at [cognitivesecurity.agency](https://cognitivesecurity.agency/).
 
 - [Overview](index.html) is the entry point, with the participation note and public marks.
 - [Method](method/index.html) presents the three questions CSA asks of a message: syntax, provenance, and semantics.
@@ -18,9 +18,9 @@ The site uses static HTML and CSS. A small browser script prints the field marks
 
 ## Hosting and the custom domain
 
-GitHub Pages serves the root of `main`. Assets use relative paths so the same source can be served under `/csa-site/` or at a domain root. Canonical URLs, the sitemap, the social metadata, and the QR and Code 128 payloads are pinned to `https://docxology.github.io/csa-site/`.
+GitHub Pages publishes the root of `main` at `https://cognitivesecurity.agency/`. The root [`CNAME`](CNAME) names the apex, HTTPS is enforced, and `www` redirects to the apex. Canonical links, sharing metadata, JSON-LD, the sitemap, the `robots.txt` sitemap directive, the 404 page’s site links, and the security contact record use the apex.
 
-The site is moving to the custom domain `cognitivesecurity.agency`. DAF authorized the cutover on 2026-12-11, and the `CNAME` file naming the domain was added on 2026-12-10; keep it. On 2026-12-09 the domain's DNS still pointed at Squarespace and the apex had no MX records. Until DNS points at GitHub Pages and the domain serves this site, keep canonical URLs and mark payloads on `https://docxology.github.io/csa-site/`. The [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) section lists the DNS records and the order of work.
+Existing printed QR codes encode the legacy [GitHub Pages project URLs](https://docxology.github.io/csa-site/), which redirect to their matching HTTPS pages on the apex. See the [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) for the active DNS settings and release checks.
 
 ## Release record and seal
 
@@ -63,7 +63,7 @@ curl --fail --location \
   --steganographer-wasm "$csa_build/steganographer-0.9.1-wasm.tar.gz"
 ```
 
-The generator verifies the template commit and the release archive before it runs the encoders. To move the site to another domain, update the public URLs in the pages and generator, then regenerate the marks, the manifest, and the release record.
+The generator verifies the template commit and the release archive before it runs the encoders. When regenerating the current mark edition, keep the existing QR payload URLs and verify them against the published manifest. The Code 128 mark encodes the edition identifier.
 
 ## Founding invitation record
 
