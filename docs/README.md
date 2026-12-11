@@ -6,7 +6,7 @@
 | Regenerate and check the release record | [Release seal and local gate](site-maintenance.md#release-seal-and-local-gate) |
 | Compare a copy of the founding invitation | [Provenance invitation record](../provenance/index.html#invitation) |
 | Read the publication design and verification record | [Manuscript source](manuscript/README.md) |
-| Move the site to cognitivesecurity.agency | [Custom domain cutover](site-maintenance.md#custom-domain-cutover) |
+| Maintain the live domain and legacy QR redirects | [Custom domain cutover](site-maintenance.md#custom-domain-cutover) |
 | Render the manuscript | [Manuscript rendering](manuscript-render.md) |
 | Maintain the documentation | [Documentation guide](AGENTS.md) |
 
