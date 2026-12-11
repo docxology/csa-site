@@ -30,16 +30,16 @@
     "assets/signal-orbit.webp": "43b35924984fb255dd9871a54213de8eadc09809dda860bddb3d713e01217343",
     "assets/social-card.png": "769e001271593ba67cc08011af82fcbadddb9c4251ec023cb1dff4a4a6175537",
     "charter/index.html": "56569cca62d76cc1c1c4b190e0525f8e372fd0d13e0d0f66d32b23a31746c2c7",
-    "contact/index.html": "788abe2cbbb87746679abab2f817c0f0421e2f3fa93da6949afc9f145baa0043",
+    "contact/index.html": "73a60c9edd01d5ff6d122684b99bf5ff4ede0b5ce520e5509b462d5f86add3f6",
     "favicon.svg": "958bddbfb68211abfae7b7683a1b758b57f342948d67e4a26a0ea32ee8dc9e12",
-    "hardware/index.html": "73bf4a87765f8f0de34f33584fb4f4569306161a5374b34023c3f0d8716333c0",
-    "index.html": "7be1ff049cad646b5aff4801af83dd70d61f84dbc829e59c211daa2d1bf45aba",
+    "hardware/index.html": "635f8c98b521578bb357f79390595a077bc2a275c6e9756054ef9bf56a282195",
+    "index.html": "852bcd854f1a2ceee9c96e7a4ca5704111e94785fd1a3304b3a751e21f4eb19b",
     "method/index.html": "448517777020f1b85599d65ce161f894801651cb972235767ba10c13d611ab78",
-    "provenance/index.html": "f70cf883c501192b375e90f99988f4d682ebe2488960d30101b8d3b9664d1f2f",
+    "provenance/index.html": "5adfacc142b376e2ab54b5a3ea769b7b5f40e5c920b97d0613b81ba88fc4777e",
     "robots.txt": "181e0747b0213a215a36520afe8e5275078dc3593da5261d20ff454802f16049",
     "sitemap.xml": "e1ada1ff40dd6cf98443888b9ae54a86e52a44e7b367443ffbcc3bcce1bebf01",
-    "software/index.html": "ade0652b4c6b45109c5fbb869dcb5bda75d29f919885a4f0fd2336cabafa3792",
+    "software/index.html": "f71e37d75a7b82e7e40daa73b471516317b1e76515b7f256e9e50d0069ae914e",
     "styles.css": "aff3cc23f177e2c0c38b9c2d2964054beed68103760716ba71c13a6fe76b8a2b"
   },
-  "seal": "38f9c8d2aae26328fa3701ccfae760d8be70a0eb8c044abf8ef30c454f39dbb6"
+  "seal": "c29f1efd752b89d110dd7024985e0836f83a9b2cee811159b21f32f925a3f2a4"
 }
