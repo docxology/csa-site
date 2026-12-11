@@ -29,7 +29,7 @@ from site_release import (
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://cognitivesecurity.agency/"
-LEGACY_SITE_ROOT = "https://docxology.github.io/csa-site"
+SITE_ROOTS = (SITE.rstrip("/"), "https://docxology.github.io/csa-site")
 
 INDEXED_PAGES = (
     "index.html",
@@ -126,9 +126,10 @@ def local_target(root, page, value):
 
     absolute = False
     if lower.startswith(("http://", "https://")):
-        if not lower.startswith(LEGACY_SITE_ROOT.lower()):
+        site_root = next((site_root for site_root in SITE_ROOTS if lower.startswith(site_root)), None)
+        if site_root is None:
             return None
-        rest = value[len(LEGACY_SITE_ROOT):]
+        rest = value[len(site_root):]
         if rest and not rest.startswith(("/", "?", "#")):
             return None
         relative = rest[1:] if rest.startswith("/") else rest
