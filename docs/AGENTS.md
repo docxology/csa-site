@@ -11,6 +11,6 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`assets/release.json` is a generated release record. Regenerate it with `seal_site.py`; never hand-edit its file list or seal. Keep the root `CNAME` file. Do not change canonical URLs until `cognitivesecurity.agency` serves the site; the [cutover steps](site-maintenance.md#custom-domain-cutover) give the order.
+`assets/release.json` is a generated release record. Regenerate it with `seal_site.py`; never hand-edit its file list or seal. Keep the root `CNAME` set to `cognitivesecurity.agency` and use apex HTTPS URLs for canonical site references. Preserve the URLs encoded in existing QR codes and verify that the legacy project URLs redirect to their matching apex pages. [Custom domain cutover](site-maintenance.md#custom-domain-cutover) · [Published-route checks](site-maintenance.md#verify-the-published-route)
 
 Use the [manuscript maintainer guide](manuscript/AGENTS.md) for authoring or rendering changes under `manuscript/`.
