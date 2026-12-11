@@ -4,8 +4,8 @@
   "algorithm": "sha256",
   "seal_recipe": "SHA-256 of UTF-8 text: for each path sorted ascending, \"<path> <sha256>\\n\"",
   "files": {
-    ".well-known/security.txt": "c0f5af70b268722cdd4f5304843d871ab3a5a0043ed6d4388289ab95a21d4ff2",
-    "404.html": "7b0f74378062d281440bd0dbd64a2e8b07714e3bbd4febbfe3312b5d53bfbac6",
+    ".well-known/security.txt": "6e95e69220ac63484151a7b654d6d84034126a4b688fe8940537c704ac59b0b2",
+    "404.html": "58320bed6337fb78a1ef2738bdf72c95f4556f21f2bcba5567caa1f7fa9baec4",
     "apple-touch-icon.png": "87aebe6c9a3b636115206bfcfc870c6532bee229bd706c2c56751c688afa26da",
     "assets/archive/README.md": "cd1919d5930d2be0c474730a987934daf40fc7eebcb52611b239ecbe8ceb0a8d",
     "assets/archive/orbit-identity-csa-site-01.png": "3c655e0a3009fc026c3292d019665c246d7ba3fc1fafffa7fb4d0e1b35ebcdb5",
@@ -41,5 +41,5 @@
     "software/index.html": "f71e37d75a7b82e7e40daa73b471516317b1e76515b7f256e9e50d0069ae914e",
     "styles.css": "aff3cc23f177e2c0c38b9c2d2964054beed68103760716ba71c13a6fe76b8a2b"
   },
-  "seal": "c46a2b1082de385dfe19b4465f11800647114499a50e7157ac5c6c8d353994aa"
+  "seal": "5fcf7384999ebee5a90e1640b42311cfcab07581f97ba0698602e100a98bf77e"
 }
