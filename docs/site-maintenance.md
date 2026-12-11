@@ -8,9 +8,9 @@ From the repository root, run:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/`. Check the Overview, Method, Charter, Software, Hardware, Provenance, and Contact from this server, plus the 404 page. The Overview loads `assets/signal-orbit.webp` and public marks. Hardware and Provenance also load `assets/marks-ui.js`. Each page should find the shared stylesheet, the favicon, the touch icon, and its assets from either site base. To exercise the hosted path, serve a directory containing a clean checkout named `csa-site` and open `http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel for the page and asset responses. The local server also exposes other files in its serving directory, so use a directory dedicated to this preview.
+Open `http://127.0.0.1:8000/`. Check the Overview, Method, Charter, Software, Hardware, Provenance, and Contact from this server, plus the 404 page. The Overview loads `assets/signal-orbit.webp` and public marks. Hardware and Provenance also load `assets/marks-ui.js`. The indexed pages should find the shared stylesheet, the favicon, the touch icon, and their assets from either preview base. To exercise the legacy project prefix locally, serve a directory containing a clean checkout named `csa-site` and open `http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel for the page and asset responses. The local server also exposes other files in its serving directory, so use a directory dedicated to this preview.
 
-The 404 page uses absolute `https://docxology.github.io/csa-site/` links, so it resolves when the host serves it at an arbitrary address depth. That is expected; the other pages use relative links.
+The 404 page uses absolute `https://cognitivesecurity.agency/` links for site pages and assets so they resolve when Pages serves it at an arbitrary depth. These links point to the live host during local preview.
 
 ## Review navigation and layout
 
@@ -39,36 +39,29 @@ The release also covers `assets/archive/`, which retains previous-edition artwor
 
 ## Verify the published route
 
-GitHub Pages serves the root of `main`. The [.nojekyll](../.nojekyll) marker allows the HTML and assets to be served directly. The current canonical URL is the [GitHub Pages project URL](https://docxology.github.io/csa-site/), and [sitemap.xml](../sitemap.xml), [robots.txt](../robots.txt), and [.well-known/security.txt](../.well-known/security.txt) name that same URL.
+GitHub Pages publishes the root of `main` at [cognitivesecurity.agency](https://cognitivesecurity.agency/). The root [`CNAME`](../CNAME) names that domain, and the [.nojekyll](../.nojekyll) marker lets Pages serve the HTML and assets directly.
 
-After an authorized deployment, open that URL and verify the responses, canonical links, and relative assets for all seven indexed pages and the 404 page. Confirm that [sitemap.xml](../sitemap.xml) lists the seven canonical URLs, that [robots.txt](../robots.txt) allows crawling and names the sitemap, and that [.well-known/security.txt](../.well-known/security.txt) keeps its contact and canonical entries on the GitHub Pages URL. Record the deployed revision and the routes inspected when documenting a release.
+After a deployment, check the following.
+
+- All seven indexed pages serve over HTTPS with apex canonical links, sharing URLs, and JSON-LD site URLs. Check the shared assets and the visible Canonical site URL on Provenance.
+- A nested missing URL returns HTTP 404, and the 404 page’s site links and assets resolve on the apex.
+- The [sitemap](https://cognitivesecurity.agency/sitemap.xml) lists the seven apex URLs. [Robots.txt](https://cognitivesecurity.agency/robots.txt) allows crawling and points to that sitemap. The [security contact record](https://cognitivesecurity.agency/.well-known/security.txt) names its own URL as `Canonical` and points `Contact` to the [security reporting section](https://cognitivesecurity.agency/contact/#security-title).
+- HTTP requests upgrade to HTTPS, and `https://www.cognitivesecurity.agency/software/` redirects to the apex Software page. Test the [legacy project homepage](https://docxology.github.io/csa-site/) and its Software, Hardware, Contact, and Provenance routes. Each must reach its matching HTTPS page because printed QR codes use these URLs.
+
+Record the deployed revision, the Pages build result, and the routes inspected.
 
 ## Custom domain cutover
 
-DAF authorized moving the site to `cognitivesecurity.agency` on 2026-12-11. The root `CNAME` file naming the domain was added on 2026-12-10. On 2026-12-09 the domain served a Squarespace "Coming Soon" page with `noindex`, the apex A records pointed at Squarespace, `www` was a CNAME to `ext-sq.squarespace.com`, and the apex had no MX records. With a `CNAME` file in a branch-built site, GitHub Pages may already redirect the project URL to the custom domain, so finish the DNS step promptly or the project URL can land on Squarespace.
+The cutover is complete. Squarespace DNS publishes these GitHub Pages website records.
 
-Do these in order. Steps 1 to 4 need the domain's DNS host and the repository's Pages settings; they cannot be done from the repository.
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `docxology.github.io` |
 
-1. In GitHub account settings, verify `cognitivesecurity.agency` for GitHub Pages (a `_github-pages-challenge-docxology` TXT record) to guard against domain takeover.
-2. In Settings > Pages, confirm that the custom domain reads `cognitivesecurity.agency`.
-3. At the DNS host, remove the four Squarespace apex A records and the `www` CNAME to `ext-sq.squarespace.com`, then add:
+In GitHub **Settings > Pages**, keep the custom domain set to `cognitivesecurity.agency` and **Enforce HTTPS** enabled. Keep the root [`CNAME`](../CNAME) and Squarespace’s `_github-pages-challenge-docxology` ownership TXT record. Preserve nameservers and unrelated records, including any email configuration, when maintaining website DNS. Use explicit hostnames and avoid wildcard DNS records. [GitHub custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 
-   | Type | Name | Value |
-   | --- | --- | --- |
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | AAAA | `@` | `2606:50c0:8000::153` |
-   | AAAA | `@` | `2606:50c0:8001::153` |
-   | AAAA | `@` | `2606:50c0:8002::153` |
-   | AAAA | `@` | `2606:50c0:8003::153` |
-   | CNAME | `www` | `docxology.github.io` |
-
-   Do not add wildcard records. Leave mail records to the email provider's setup.
-4. When the Pages DNS check passes, turn on **Enforce HTTPS**.
-5. Confirm that `https://cognitivesecurity.agency/` serves the Overview and its assets, and that the project URL redirects there.
-6. Update the canonical URLs, `SITE` in `tools/check_site.py`, the sitemap, `robots.txt`, `.well-known/security.txt`, the 404 page's absolute links, and the generator's public URLs. Regenerate the marks and manifest, reseal, and run the gate.
-7. Reissue the invitation with marks for the new domain. The current edition's QR points at the project URL, which keeps working through the Pages redirect.
-
-The A, AAAA and `www` values come from GitHub's [custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), read 2026-12-11. Recheck them there before editing DNS.
+The current edition’s route QR codes encode the original GitHub Pages URLs listed in the [mark manifest](../assets/marks/manifest.json). Preserve those payloads in the [generator](../tools/generate_marks.py) and keep the redirects working for printed copies. Follow the [published-route checks](#verify-the-published-route) after changes to hosting or redirects.
