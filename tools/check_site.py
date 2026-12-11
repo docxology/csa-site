@@ -28,8 +28,8 @@ from site_release import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://docxology.github.io/csa-site/"
-SITE_ROOT = SITE.rstrip("/")
+SITE = "https://cognitivesecurity.agency/"
+LEGACY_SITE_ROOT = "https://docxology.github.io/csa-site"
 
 INDEXED_PAGES = (
     "index.html",
@@ -41,10 +41,7 @@ INDEXED_PAGES = (
     "contact/index.html",
 )
 REQUIRED_PAGES = INDEXED_PAGES + ("404.html",)
-CANONICAL_URLS = tuple(
-    SITE if page == "index.html" else f"{SITE}{page[:-len('index.html')]}"
-    for page in INDEXED_PAGES
-)
+SITEMAP_URLS = tuple(f"{SITE}{page.removesuffix('index.html')}" for page in INDEXED_PAGES)
 INVITATION_VALUES = (
     "CSA-INV-2026-06",
     "5463b4b44d9345e4f96844c3ed702570",
@@ -129,9 +126,9 @@ def local_target(root, page, value):
 
     absolute = False
     if lower.startswith(("http://", "https://")):
-        if not lower.startswith(SITE_ROOT.lower()):
+        if not lower.startswith(LEGACY_SITE_ROOT.lower()):
             return None
-        rest = value[len(SITE_ROOT):]
+        rest = value[len(LEGACY_SITE_ROOT):]
         if rest and not rest.startswith(("/", "?", "#")):
             return None
         relative = rest[1:] if rest.startswith("/") else rest
@@ -468,9 +465,9 @@ class SiteCheck:
             and element.tag.rsplit("}", 1)[-1] == "loc"
             and element.text
         }
-        for url in CANONICAL_URLS:
+        for url in SITEMAP_URLS:
             if url not in locs:
-                self.fail(f"{relative}: missing canonical URL {url}")
+                self.fail(f"{relative}: missing sitemap URL {url}")
 
     def check_robots(self):
         relative = "robots.txt"
