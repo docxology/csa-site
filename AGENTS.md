@@ -1,6 +1,6 @@
 # Maintainer guide
 
-The GitHub Pages source is the repository root. The site has seven indexed pages plus a shared 404: [Overview](index.html), [Method](method/index.html), [Charter](charter/index.html), [Software](software/index.html), [Hardware](hardware/index.html), [Provenance](provenance/index.html), [Contact](contact/index.html), and [404.html](404.html). They share [styles.css](styles.css) and files under [assets/](assets/). Keep the root [.nojekyll](.nojekyll) marker and use relative paths for site assets so the project URL and a root-served preview resolve the same files.
+The GitHub Pages source is the repository root. The site has seven indexed pages plus a shared 404: [Overview](index.html), [Method](method/index.html), [Charter](charter/index.html), [Software](software/index.html), [Hardware](hardware/index.html), [Provenance](provenance/index.html), [Contact](contact/index.html), and [404.html](404.html). They share [styles.css](styles.css) and files under [assets/](assets/). Keep the root [.nojekyll](.nojekyll) marker and use relative paths for page assets in root and legacy project-prefix previews. The 404 uses absolute apex URLs so its links resolve at any depth.
 
 Read the [site maintenance guide](docs/site-maintenance.md) before reviewing changes to the site. The [documentation guide](docs/AGENTS.md) explains how to maintain the site guides and routes manuscript edits to the relevant instructions.
 
@@ -13,6 +13,6 @@ python3 tools/check_site.py
 
 `python3 tools/seal_site.py` regenerates `assets/release.json`; do not hand-edit that generated record. `python3 tools/check_site.py` is the local gate. Preview with `python3 -m http.server 8000 --bind 127.0.0.1`.
 
-Canonical URLs, the sitemap, social metadata, and QR and Code 128 payloads are pinned to `https://docxology.github.io/csa-site/`. The cutover to `cognitivesecurity.agency` was authorized on 2026-12-11 and the root `CNAME` file names the domain; keep it. Do not change those URLs until DNS points at GitHub Pages and the domain serves the site. On 2026-12-09 the domain still served a Squarespace "Coming Soon" page with `noindex` and had no MX records at the apex. Follow the [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) steps.
+GitHub Pages serves `https://cognitivesecurity.agency/` with HTTPS enforced. Keep the root [`CNAME`](CNAME) and use the apex for canonical links, sharing metadata, JSON-LD, sitemap and robots URLs, and the security contact record. Preserve the existing QR payloads and their matching redirects from `https://docxology.github.io/csa-site/`. The [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) records the active DNS settings and verification steps.
 
 Run manuscript rendering in a separate checkout and keep generated `output/` out of the Pages source.
