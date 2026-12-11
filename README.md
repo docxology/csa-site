@@ -20,7 +20,7 @@ The site uses static HTML and CSS. A small browser script prints the field marks
 
 GitHub Pages serves the root of `main`. Assets use relative paths so the same source can be served under `/csa-site/` or at a domain root. Canonical URLs, the sitemap, the social metadata, and the QR and Code 128 payloads are pinned to `https://docxology.github.io/csa-site/`.
 
-The custom domain `cognitivesecurity.agency` is not live. As observed on 2026-12-09, it serves a Squarespace "Coming Soon" page with `noindex`, the GitHub Pages `cname` is null, and the apex has no MX records. Do not add a CNAME file or change canonical URLs and mark payloads until the cutover is authorized and the domain serves this site.
+The site is moving to the custom domain `cognitivesecurity.agency`. DAF authorized the cutover on 2026-12-11, and the `CNAME` file naming the domain was added on 2026-12-10; keep it. On 2026-12-09 the domain's DNS still pointed at Squarespace and the apex had no MX records. Until DNS points at GitHub Pages and the domain serves this site, keep canonical URLs and mark payloads on `https://docxology.github.io/csa-site/`. The [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) section lists the DNS records and the order of work.
 
 ## Release record and seal
 
@@ -67,13 +67,13 @@ The generator verifies the template commit and the release archive before it run
 
 ## Founding invitation record
 
-Provenance publishes the `CSA-INV-2026-05` record so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
+Provenance publishes the `CSA-INV-2026-06` record so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
 
-- Edition: `CSA-INV-2026-05`
-- Document ID: `6a4022f89b7bf5badc3e70fa6878d793`
-- Source SHA-256: `bdf83c654f731716634fe1f6ca6a18262914730e0883310946526162b52dbcc8`
-- Final PDF SHA-256: `ca60c479f0e7196e5bee92c197b7971949e6c2997a400c03bfa1da8168b1f6ed`
-- Scan sheet SHA-256: `486439d5f15190525a6dfd94213eb49f4e9711d9ace06c1ff510cb455c070df6`
-- Timestamp: `2026-12-04 22:16:51 UTC`
+- Edition: `CSA-INV-2026-06`
+- Document ID: `5463b4b44d9345e4f96844c3ed702570`
+- Source SHA-256: `a4e1df7b49c14f05be13d02bf4e412463055b5304c77a8a4a46b4cd4a93add4e`
+- Final PDF SHA-256: `adfd54c34325318df223f2216d8e4b70a15cde88a625e6d1ddfdff454a5fad52`
+- Scan sheet SHA-256: `d15a69d207e8443babbf2d63b96ebeb1a971444f2267f5100cbc2dfebe534637`
+- Timestamp: `2026-12-09 22:19:24 UTC`
 
 When a new invitation edition is issued, update this record and reseal the release. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
