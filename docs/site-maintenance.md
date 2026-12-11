@@ -43,4 +43,32 @@ GitHub Pages serves the root of `main`. The [.nojekyll](../.nojekyll) marker all
 
 After an authorized deployment, open that URL and verify the responses, canonical links, and relative assets for all seven indexed pages and the 404 page. Confirm that [sitemap.xml](../sitemap.xml) lists the seven canonical URLs, that [robots.txt](../robots.txt) allows crawling and names the sitemap, and that [.well-known/security.txt](../.well-known/security.txt) keeps its contact and canonical entries on the GitHub Pages URL. Record the deployed revision and the routes inspected when documenting a release.
 
-The custom domain `cognitivesecurity.agency` is not live. On 2026-12-09 it served a Squarespace "Coming Soon" page with `noindex`, the GitHub Pages `cname` was null, and the apex had no MX records. Do not add a CNAME file or change canonical URLs or mark payloads until the cutover is authorized and the domain serves the site. If the published domain changes later, verify that it serves the pages and their assets before updating the canonical tags.
+## Custom domain cutover
+
+DAF authorized moving the site to `cognitivesecurity.agency` on 2026-12-11. The root `CNAME` file naming the domain was added on 2026-12-10. On 2026-12-09 the domain served a Squarespace "Coming Soon" page with `noindex`, the apex A records pointed at Squarespace, `www` was a CNAME to `ext-sq.squarespace.com`, and the apex had no MX records. With a `CNAME` file in a branch-built site, GitHub Pages may already redirect the project URL to the custom domain, so finish the DNS step promptly or the project URL can land on Squarespace.
+
+Do these in order. Steps 1 to 4 need the domain's DNS host and the repository's Pages settings; they cannot be done from the repository.
+
+1. In GitHub account settings, verify `cognitivesecurity.agency` for GitHub Pages (a `_github-pages-challenge-docxology` TXT record) to guard against domain takeover.
+2. In Settings > Pages, confirm that the custom domain reads `cognitivesecurity.agency`.
+3. At the DNS host, remove the four Squarespace apex A records and the `www` CNAME to `ext-sq.squarespace.com`, then add:
+
+   | Type | Name | Value |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` |
+   | AAAA | `@` | `2606:50c0:8001::153` |
+   | AAAA | `@` | `2606:50c0:8002::153` |
+   | AAAA | `@` | `2606:50c0:8003::153` |
+   | CNAME | `www` | `docxology.github.io` |
+
+   Do not add wildcard records. Leave mail records to the email provider's setup.
+4. When the Pages DNS check passes, turn on **Enforce HTTPS**.
+5. Confirm that `https://cognitivesecurity.agency/` serves the Overview and its assets, and that the project URL redirects there.
+6. Update the canonical URLs, `SITE` in `tools/check_site.py`, the sitemap, `robots.txt`, `.well-known/security.txt`, the 404 page's absolute links, and the generator's public URLs. Regenerate the marks and manifest, reseal, and run the gate.
+7. Reissue the invitation with marks for the new domain. The current edition's QR points at the project URL, which keeps working through the Pages redirect.
+
+The A, AAAA and `www` values come from GitHub's [custom domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), read 2026-12-11. Recheck them there before editing DNS.
