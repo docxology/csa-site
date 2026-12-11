@@ -29,17 +29,17 @@
     "assets/marks/software.png": "125f96c88e5bcfff88998dcdc394dcf5d67857c338ccc655c602b0d432f43206",
     "assets/signal-orbit.webp": "43b35924984fb255dd9871a54213de8eadc09809dda860bddb3d713e01217343",
     "assets/social-card.png": "769e001271593ba67cc08011af82fcbadddb9c4251ec023cb1dff4a4a6175537",
-    "charter/index.html": "b65087b7c752a1a4bd978a95b496b0843a2354dd613a8735026506dc4f55c616",
-    "contact/index.html": "73a60c9edd01d5ff6d122684b99bf5ff4ede0b5ce520e5509b462d5f86add3f6",
+    "charter/index.html": "d2f6af5736631705be2159ed78b9349c7ae277eef3f60d758846129b5d13754c",
+    "contact/index.html": "b2dedc871a33d0bb0bfebdf1a1756307f2eef3b292d4ad0eb00af67dc21ba462",
     "favicon.svg": "958bddbfb68211abfae7b7683a1b758b57f342948d67e4a26a0ea32ee8dc9e12",
-    "hardware/index.html": "635f8c98b521578bb357f79390595a077bc2a275c6e9756054ef9bf56a282195",
-    "index.html": "852bcd854f1a2ceee9c96e7a4ca5704111e94785fd1a3304b3a751e21f4eb19b",
-    "method/index.html": "5a5bc7fec0ee6e9fd1794cd5ac372360a3503fb7f9ad4c872bd7a794f6383bfc",
-    "provenance/index.html": "5adfacc142b376e2ab54b5a3ea769b7b5f40e5c920b97d0613b81ba88fc4777e",
+    "hardware/index.html": "f549968834cac433ac99061e54c7ff8b20792094dc43724ffa0af2c8ede456ed",
+    "index.html": "432bf1a11018974b5940c0c22729759af8ffe195556ccd4985a9d3e008e93069",
+    "method/index.html": "cedb1ae79245f6c9fc6789a9ae49532954c190718c662842dc31bfa1d19754d3",
+    "provenance/index.html": "91efbf3eae91162b7105efc9a6100aed4a32b82525e757eb2012d8405bc290c2",
     "robots.txt": "8119023036668390e6926973f6d831a61b2b96084c258d243f94a7c755b2dccc",
     "sitemap.xml": "d6cf6baac46fbfed34ce754dded535d0f7460fcf7c8db4088694c24db2e9b417",
-    "software/index.html": "f71e37d75a7b82e7e40daa73b471516317b1e76515b7f256e9e50d0069ae914e",
+    "software/index.html": "61a1b332d84d0a18936d1bbf449997802d5f663f9f6c2eb181cfe10ff8f0e68b",
     "styles.css": "aff3cc23f177e2c0c38b9c2d2964054beed68103760716ba71c13a6fe76b8a2b"
   },
-  "seal": "5fcf7384999ebee5a90e1640b42311cfcab07581f97ba0698602e100a98bf77e"
+  "seal": "132172cea00c3f8b0867980acc73e698decb61c38ecbef72b9ae229a31366ec2"
 }
