@@ -11,4 +11,4 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-Regenerate `assets/release.json` with `seal_site.py`; `check_site.py` is the local gate for links, metadata, manifest hashes, the release seal, the sitemap and robots files, and the invitation values. Do not add a CNAME file or change canonical URLs until the custom-domain cutover is authorized.
+Regenerate `assets/release.json` with `seal_site.py`; `check_site.py` is the local gate for links, metadata, manifest hashes, the release seal, the sitemap and robots files, and the invitation values. Keep the root `CNAME` file, and do not change canonical URLs until `cognitivesecurity.agency` serves the site.
