@@ -11,6 +11,6 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`assets/release.json` is a generated release record. Regenerate it with `seal_site.py`; never hand-edit its file list or seal. Do not add a CNAME file or change canonical URLs while the custom-domain cutover remains unauthorized.
+`assets/release.json` is a generated release record. Regenerate it with `seal_site.py`; never hand-edit its file list or seal. Keep the root `CNAME` file. Do not change canonical URLs until `cognitivesecurity.agency` serves the site; the [cutover steps](site-maintenance.md#custom-domain-cutover) give the order.
 
 Use the [manuscript maintainer guide](manuscript/AGENTS.md) for authoring or rendering changes under `manuscript/`.
