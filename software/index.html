@@ -40,6 +40,7 @@
       }
     }
   </script>
+  <script src="../assets/guide.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,13 +62,18 @@
     <section class="shell page-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Software</h1>
+        <p>Explore the repositories CSA studies, from document formats to research methods.</p>
         <nav class="actions" aria-label="Repository categories">
           <a class="inline-link" href="#syntactic">Syntactic</a>
           <a class="inline-link" href="#semantic">Semantic</a>
           <a class="inline-link" href="#analytical">Analytical</a>
           <a class="inline-link" href="#methodological">Methodological</a>
         </nav>
-        <p class="work__intro">Tools and methods for keeping evidence, context, and choice available. The groups follow the <a href="../method/">method</a>: form, meaning, analysis, and practice.</p>
+        <search id="repository-search" hidden>
+          <label for="query">Search repositories</label>
+          <input id="query" type="search" placeholder="Name, category or description">
+          <output aria-live="polite" for="query"></output>
+        </search>
       </div>
           <figure class="mark">
             <img class="mark__screen" src="../assets/marks/software-inverse.png" alt="" loading="lazy">
