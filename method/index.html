@@ -40,6 +40,7 @@
       }
     }
   </script>
+  <script src="../assets/guide.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,10 +63,10 @@
     <section class="shell page-intro page-intro--solo" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Method</h1>
-        <p>Three questions for information under pressure.</p>
+        <p>Before acting on a message, check its form, trace its source, and decide what the evidence supports.</p>
         <div class="actions">
-          <a class="button" href="../charter/">Read the charter</a>
-          <a class="inline-link" href="../provenance/">Verify a file</a>
+          <a class="button" href="#checks">Try the five checks</a>
+          <a class="inline-link" href="#warning">See a worked example</a>
         </div>
       </div>
     </section>
@@ -100,6 +101,10 @@
     <section class="shell section-inner divided" id="checks" aria-labelledby="checks-title">
       <h2 id="checks-title">Five checks</h2>
       <p class="work__intro">Use these questions on the next message that asks you to act.</p>
+      <div id="check-controls" class="actions" hidden>
+        <output aria-live="polite"></output>
+        <button type="button" class="button">Reset checks</button>
+      </div>
       <ol class="checklist">
         <li>
           <strong>What reached me?</strong>

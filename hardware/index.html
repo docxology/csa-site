@@ -63,7 +63,7 @@
       <div>
         <h1 id="page-title">Hardware</h1>
         <p>A printable set of field marks for testing phone cameras and barcode readers.</p>
-        <p class="work__intro">The page shows both polarities: white marks for screens and black marks for standard readers. Use the print control for a single sheet, or download the vector barcode for a fixed reference.</p>
+        <p class="work__intro">If your scanner struggles with white marks, switch to black on white. The printed sheet always uses black marks.</p>
       </div>
           <figure class="mark">
             <img class="mark__screen" src="../assets/marks/hardware-inverse.png" alt="" loading="lazy">
@@ -73,8 +73,12 @@
     </section>
     <section class="shell section-inner divided" id="field-marks" aria-labelledby="field-marks-title">
       <h2 id="field-marks-title">Field marks</h2>
-      <p class="work__intro screen-only">These marks display white on black. The print sheet uses black on white for standard QR and Code 128 readers.</p>
+      <p class="work__intro screen-only">Scan the first QR code to open the site. The second encodes the artwork’s SHA-256 digest. The barcode identifies the edition.</p>
       <p class="work__intro print-only">These marks print black on white for standard QR and Code 128 readers.</p>
+      <div class="actions screen-only field-controls">
+        <button class="button" id="print-field-marks" type="button" hidden>Print field marks</button>
+        <button class="button" id="invert" type="button" hidden>Show black on white</button>
+      </div>
       <div class="mark-grid">
           <figure class="mark">
             <img class="mark__screen" src="../assets/marks/site-inverse.png" alt="" loading="lazy">
@@ -93,7 +97,6 @@
           </figure>
       </div>
       <div class="actions">
-        <button class="button" id="print-field-marks" type="button" hidden>Print field marks</button>
         <a class="inline-link" href="../assets/marks/edition.svg" download>Download standard barcode</a>
       </div>
     </section>

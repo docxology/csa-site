@@ -14,7 +14,7 @@ The public site introduces CSA and its work across past, present, and future. Gi
 
 Every page header uses the same six-link navigation: Overview, Method, Software, Hardware, Provenance, and Contact. The footer links to Participation, Charter, Provenance, and the GitHub repository. Each indexed page marks exactly one current link with `aria-current="page"`; on Charter the marker is in the footer.
 
-The site uses static HTML and CSS. A small browser script prints the field marks and verifies published files against the SHA-256 manifest and the release seal. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
+The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
 
 ## Hosting and the custom domain
 
@@ -26,7 +26,7 @@ Existing printed QR codes encode the legacy [GitHub Pages project URLs](https://
 
 `assets/release.json` is generated, not hand-edited. It lists a SHA-256 digest for every reader-facing file and a seal over that list. The seal is the SHA-256 of the UTF-8 text formed by concatenating, for paths sorted ascending, `"<path> <sha256>\n"`.
 
-The release covers the HTML pages, the shared stylesheet, the browser script, everything under `assets/` except `assets/release.json` itself, the favicon and touch icon, `robots.txt`, `sitemap.xml`, and `.well-known/security.txt`. It excludes `assets/release.json`, `docs/`, `tools/`, `README.md`, and `AGENTS.md`.
+The release covers the HTML pages, the shared stylesheet, the browser scripts, everything under `assets/` except `assets/release.json` itself, the favicon and touch icon, `robots.txt`, `sitemap.xml`, and `.well-known/security.txt`. It excludes `assets/release.json`, `docs/`, `tools/`, `README.md`, and `AGENTS.md`.
 
 After changing any reader-facing file, regenerate the record and run the local gate from the repository root:
 

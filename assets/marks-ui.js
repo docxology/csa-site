@@ -44,17 +44,21 @@ const safeReleasePath = (path) => typeof path === 'string'
 
 if (form && subtle) {
   const result = document.querySelector('#verify-result');
+  const selection = form.elements.namedItem('artifact');
+  selection.addEventListener('change', () => {
+    result.textContent = '';
+  });
   form.hidden = false;
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit) submit.disabled = true;
     if (verifyRelease) verifyRelease.disabled = true;
-    result.textContent = 'Checking the published file…';
+    selection.disabled = true;
+    const path = selection.value;
+    result.textContent = `Checking ${path}…`;
 
     try {
-      const selection = form.elements.namedItem('artifact');
-      const path = [...selection.options].find((option) => option.selected)?.value;
       const manifestResponse = await fetch(
         new URL('assets/marks/manifest.json', root),
         { cache: 'no-store' },
@@ -73,10 +77,11 @@ if (form && subtle) {
 
       const actual = await fetchDigest(artifact);
       const state = actual === entry.sha256 ? 'Match' : 'Digest mismatch';
-      result.textContent = `${state}\nExpected ${entry.sha256}\nReceived ${actual}`;
+      result.textContent = `${state} for ${path}\nExpected ${entry.sha256}\nReceived ${actual}`;
     } catch (error) {
       result.textContent = `Could not verify the file. ${error.message}`;
     } finally {
+      selection.disabled = false;
       if (submit) submit.disabled = false;
       if (verifyRelease) verifyRelease.disabled = false;
     }
@@ -125,7 +130,7 @@ if (subtle && releaseSeal && releaseCount && verifyRelease && releaseOutput) {
         return;
       }
 
-      releaseSeal.textContent = `${seal.slice(0, 16)}…`;
+      releaseSeal.textContent = seal;
       releaseCount.textContent = `${Object.keys(release.files).length} files`;
       verifyRelease.hidden = false;
     } catch (error) {
@@ -178,4 +183,49 @@ if (subtle && releaseSeal && releaseCount && verifyRelease && releaseOutput) {
   });
 
   showRelease();
+}
+
+const invert = document.querySelector('#invert');
+if (invert) {
+  invert.hidden = false;
+  invert.addEventListener('click', () => {
+    const standard = document.querySelector('#field-marks').classList.toggle('standard');
+    invert.textContent = standard ? 'Show white on black' : 'Show black on white';
+  });
+}
+
+const localCheck = document.querySelector('#local-check');
+if (localCheck && subtle) {
+  const input = localCheck.querySelector('input');
+  const output = localCheck.querySelector('output');
+  const records = Array.from(document.querySelectorAll('#invitation dt'))
+    .filter((term) => term.textContent.endsWith(' SHA-256'))
+    .map((term) => ({
+      name: term.textContent.replace(' SHA-256', ''),
+      hash: term.nextElementSibling.textContent.trim(),
+    }));
+
+  localCheck.hidden = false;
+  input.addEventListener('change', async () => {
+    const [file] = input.files;
+    output.textContent = '';
+    if (!file) return;
+    if (file.size > 100 * 1024 * 1024) {
+      output.textContent = 'For files over 100 MiB, use the manual SHA-256 instructions below.';
+      return;
+    }
+    input.disabled = true;
+    output.textContent = 'Computing SHA-256…';
+    try {
+      const hash = await digest(await file.arrayBuffer());
+      const match = records.find((record) => record.hash === hash);
+      const message = match ? `Matches the published digest (${match.name}).`
+        : 'No match among the three published invitation digests.';
+      output.textContent = `${message}\nSHA-256 ${hash}`;
+    } catch {
+      output.textContent = 'Unable to read this file. Choose another copy or check it manually.';
+    } finally {
+      input.disabled = false;
+    }
+  });
 }

@@ -10,7 +10,8 @@
     "assets/archive/README.md": "cd1919d5930d2be0c474730a987934daf40fc7eebcb52611b239ecbe8ceb0a8d",
     "assets/archive/orbit-identity-csa-site-01.png": "3c655e0a3009fc026c3292d019665c246d7ba3fc1fafffa7fb4d0e1b35ebcdb5",
     "assets/archive/orbit-source.webp": "f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819",
-    "assets/marks-ui.js": "8d459912f95b9d7006ea7768dd621f1698024be8341876d2c8336deaa701668c",
+    "assets/guide.js": "fedbe1d986c01b93ecd932676bf767686a7185ee2b16d4592d6eab5d9667ab48",
+    "assets/marks-ui.js": "26df77bc01d21ae5af3ccb2041230c31a3cff1947ac3266a63d461185e2cbd2c",
     "assets/marks/contact-inverse.png": "2a05239169a13e0c15d9dbd4b7248b0a66b66b124ae85d1a9b236d8743b90d46",
     "assets/marks/contact.png": "2c66932f1cba3ca673f303a19742debac636ae1db308f177277c85a38bb03c72",
     "assets/marks/edition-inverse.svg": "f4af97ae080be52b5e841d938e6f9f6f918e198be775012c9f62b5f558d5950f",
@@ -32,14 +33,14 @@
     "charter/index.html": "d2f6af5736631705be2159ed78b9349c7ae277eef3f60d758846129b5d13754c",
     "contact/index.html": "b2dedc871a33d0bb0bfebdf1a1756307f2eef3b292d4ad0eb00af67dc21ba462",
     "favicon.svg": "958bddbfb68211abfae7b7683a1b758b57f342948d67e4a26a0ea32ee8dc9e12",
-    "hardware/index.html": "f549968834cac433ac99061e54c7ff8b20792094dc43724ffa0af2c8ede456ed",
-    "index.html": "432bf1a11018974b5940c0c22729759af8ffe195556ccd4985a9d3e008e93069",
-    "method/index.html": "cedb1ae79245f6c9fc6789a9ae49532954c190718c662842dc31bfa1d19754d3",
-    "provenance/index.html": "1b0d7a22e468ab5ecda1f161e02140845f3e993f7da05b5c2992e69e0813a174",
+    "hardware/index.html": "631b316b6bc07e530c2732c6c6b689dec004da6c399b060dca9c8350ac73cc0e",
+    "index.html": "81027884e4455786eb09f1cc0cf2a5408099ecbadf5d70e5399cdab79dd4a0ef",
+    "method/index.html": "d1afdcd1cccab525aa9220b51e74cf2bcc1026c88ea1c00df7bdac962dd55eb1",
+    "provenance/index.html": "c407c9b3ab360e1d48aae533ef2a0d3e6e4e138094efc29f6126a6a6f1f1245e",
     "robots.txt": "8119023036668390e6926973f6d831a61b2b96084c258d243f94a7c755b2dccc",
     "sitemap.xml": "d6cf6baac46fbfed34ce754dded535d0f7460fcf7c8db4088694c24db2e9b417",
-    "software/index.html": "61a1b332d84d0a18936d1bbf449997802d5f663f9f6c2eb181cfe10ff8f0e68b",
-    "styles.css": "aff3cc23f177e2c0c38b9c2d2964054beed68103760716ba71c13a6fe76b8a2b"
+    "software/index.html": "726eeb27cf3897a8e894e602b41110daa6c9f8c4411c080c8efd1e1638394d93",
+    "styles.css": "ad92474957b45273f4d63019679694b0723c59e99b742ed2f581e733fd5af046"
   },
-  "seal": "dde8fd8715caed2bbc70fe0ec6f2dedb47b800f1f7bb49956dd54b4c5703fd47"
+  "seal": "ed210f26a2107f3ce04b37a8c7ac4718ab06c833bd61eac83b8aad9ed5553dd2"
 }
