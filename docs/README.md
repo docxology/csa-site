@@ -5,6 +5,7 @@
 | Preview the site or review a page change | [Site maintenance](site-maintenance.md) |
 | Regenerate and check the release record | [Release seal and local gate](site-maintenance.md#release-seal-and-local-gate) |
 | Compare a copy of the founding invitation | [Provenance invitation record](../provenance/index.html#invitation) |
+| Find public routes, JSON formats, and local tool contracts | [API and interface index](api/README.md) |
 | Read the publication design and verification record | [Manuscript source](manuscript/README.md) |
 | Maintain the live domain and legacy QR redirects | [Custom domain cutover](site-maintenance.md#custom-domain-cutover) |
 | Render the manuscript | [Manuscript rendering](manuscript-render.md) |
