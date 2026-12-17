@@ -1,6 +1,6 @@
 # Site documentation maintenance
 
-Keep the [documentation index](README.md) current when guides move. Check relative links from the Markdown file that contains them, including links back to the site source.
+Keep the [documentation index](README.md) current when guides move. Check relative links from the Markdown file that contains them, including links back to the site source. Maintain the [interface index](api/README.md) alongside changes to browser controls, public data files, or maintainer tools.
 
 Ground changes to the [site maintenance guide](site-maintenance.md) in the checked-in HTML, stylesheet, artwork, release record, and the GitHub Pages publishing route. For a route or layout change, use the guide's root and project-prefix previews and check both the resource responses and keyboard navigation. Record the revision and the viewports checked when reporting results.
 
