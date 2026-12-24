@@ -13,6 +13,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -28,7 +29,8 @@ from site_release import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://cognitivesecurity.agency/"
+APEX_HOST = "cognitivesecurity.agency"
+SITE = f"https://{APEX_HOST}/"
 SITE_ROOTS = (SITE.rstrip("/"), "https://docxology.github.io/csa-site")
 
 INDEXED_PAGES = (
@@ -42,6 +44,10 @@ INDEXED_PAGES = (
 )
 REQUIRED_PAGES = INDEXED_PAGES + ("404.html",)
 SITEMAP_URLS = tuple(f"{SITE}{page.removesuffix('index.html')}" for page in INDEXED_PAGES)
+PAGE_URLS = dict(zip(INDEXED_PAGES, SITEMAP_URLS))
+SOCIAL_CARD_URL = f"{SITE}assets/social-card.png"
+SECURITY_TXT_URL = f"{SITE}.well-known/security.txt"
+DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 INVITATION_VALUES = (
     "CSA-INV-2026-06",
     "5463b4b44d9345e4f96844c3ed702570",
@@ -63,11 +69,14 @@ class PageParser(HTMLParser):
         self.aria_current_values = []
         self.tags = []
         self.title = ""
+        self.json_ld = []
         self.code_values = []
         self._code_depth = 0
         self._code_parts = []
         self._title_depth = 0
         self._title_parts = []
+        self._script_is_json_ld = False
+        self._script_parts = []
 
     def handle_starttag(self, tag, attrs):
         attributes = {name: (value if value is not None else "") for name, value in attrs}
@@ -88,6 +97,11 @@ class PageParser(HTMLParser):
             if self._code_depth == 0:
                 self._code_parts = []
             self._code_depth += 1
+        if tag == "script":
+            self._script_is_json_ld = (
+                attributes.get("type", "").strip().lower() == "application/ld+json"
+            )
+            self._script_parts = []
 
     def handle_startendtag(self, tag, attrs):
         self.handle_starttag(tag, attrs)
@@ -98,6 +112,8 @@ class PageParser(HTMLParser):
             self._title_parts.append(data)
         if self._code_depth:
             self._code_parts.append(data)
+        if self._script_is_json_ld:
+            self._script_parts.append(data)
 
     def handle_endtag(self, tag):
         if tag == "title" and self._title_depth:
@@ -110,6 +126,10 @@ class PageParser(HTMLParser):
             if self._code_depth == 0:
                 self.code_values.append("".join(self._code_parts).strip())
                 self._code_parts = []
+        if tag == "script" and self._script_is_json_ld:
+            self.json_ld.append("".join(self._script_parts).strip())
+            self._script_is_json_ld = False
+            self._script_parts = []
 
 
 def local_target(root, page, value):
@@ -182,6 +202,18 @@ def hash_pairs(node):
     elif isinstance(node, list):
         for value in node:
             yield from hash_pairs(value)
+
+
+def json_ld_values(node, keys):
+    """Yield every (key, string value) pair for the selected JSON-LD keys."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in keys and isinstance(value, str):
+                yield key, value
+            yield from json_ld_values(value, keys)
+    elif isinstance(node, list):
+        for value in node:
+            yield from json_ld_values(value, keys)
 
 
 class SiteCheck:
@@ -348,6 +380,7 @@ class SiteCheck:
             parser = self.parse_page(page)
             if parser is None:
                 continue
+            expected_url = PAGE_URLS[page]
             if not parser.title:
                 self.fail(f"{page}: missing or empty <title>")
             for attribute, key, label in required_meta:
@@ -356,6 +389,47 @@ class SiteCheck:
             for rel, label in required_links:
                 if not self.link_hrefs(parser, rel):
                     self.fail(f"{page}: missing or empty {label}")
+            for href in self.link_hrefs(parser, "canonical"):
+                if href != expected_url:
+                    self.fail(
+                        f'{page}: canonical href {href!r} must be {expected_url!r}'
+                    )
+            expected_meta = (
+                ("property", "og:url", expected_url, "page URL"),
+                ("property", "og:image", SOCIAL_CARD_URL, "social card"),
+                ("name", "twitter:image", SOCIAL_CARD_URL, "social card"),
+            )
+            for attribute, key, expected, label in expected_meta:
+                for value in self.meta_values(parser, attribute, key):
+                    if value != expected:
+                        self.fail(
+                            f"{page}: {key} ({label}) content {value!r} "
+                            f"must be {expected!r}"
+                        )
+            self.check_json_ld(page, parser, expected_url)
+
+    def check_json_ld(self, page, parser, expected_url):
+        if not parser.json_ld:
+            self.fail(f"{page}: missing JSON-LD block")
+            return
+        found_page_url = False
+        for block in parser.json_ld:
+            try:
+                data = json.loads(block)
+            except json.JSONDecodeError as error:
+                self.fail(f"{page}: invalid JSON-LD ({error})")
+                continue
+            for key, value in json_ld_values(data, ("url", "@id")):
+                if not value.startswith(SITE):
+                    self.fail(
+                        f"{page}: JSON-LD {key} {value!r} must use {SITE!r}"
+                    )
+                if key == "url" and value == expected_url:
+                    found_page_url = True
+        if not found_page_url:
+            self.fail(
+                f"{page}: JSON-LD must include the page URL {expected_url!r}"
+            )
 
     def check_manifest(self):
         relative = "assets/marks/manifest.json"
@@ -459,16 +533,43 @@ class SiteCheck:
         except (ET.ParseError, OSError, UnicodeError) as error:
             self.fail(f"{relative}: cannot parse ({error})")
             return
-        locs = {
-            element.text.strip()
-            for element in tree.getroot().iter()
-            if isinstance(element.tag, str)
-            and element.tag.rsplit("}", 1)[-1] == "loc"
-            and element.text
-        }
+        locs = {}
+        for node in tree.getroot().iter():
+            if not isinstance(node.tag, str):
+                continue
+            if node.tag.rsplit("}", 1)[-1] != "url":
+                continue
+            loc = None
+            lastmod = None
+            for child in node:
+                if not isinstance(child.tag, str):
+                    continue
+                name = child.tag.rsplit("}", 1)[-1]
+                text = (child.text or "").strip()
+                if name == "loc":
+                    loc = text
+                elif name == "lastmod":
+                    lastmod = text
+            if not loc:
+                self.fail(f"{relative}: <url> entry is missing <loc>")
+                continue
+            locs[loc] = lastmod
         for url in SITEMAP_URLS:
             if url not in locs:
                 self.fail(f"{relative}: missing sitemap URL {url}")
+        for url in sorted(locs):
+            if url not in SITEMAP_URLS:
+                self.fail(f"{relative}: unexpected sitemap URL {url}")
+        for url, lastmod in locs.items():
+            if lastmod is None:
+                self.fail(f"{relative}: {url} is missing <lastmod>")
+            elif not DAY_RE.fullmatch(lastmod):
+                self.fail(f"{relative}: {url} has invalid <lastmod> {lastmod!r}")
+            else:
+                try:
+                    date.fromisoformat(lastmod)
+                except ValueError:
+                    self.fail(f"{relative}: {url} has invalid <lastmod> {lastmod!r}")
 
     def check_robots(self):
         relative = "robots.txt"
@@ -483,10 +584,71 @@ class SiteCheck:
         if expected not in lines:
             self.fail(f"{relative}: missing the sitemap line for {SITE}sitemap.xml")
 
+    def check_cname(self):
+        relative = "CNAME"
+        if not self.path(relative).is_file():
+            self.fail(f"{relative}: required file is missing")
+            return
+        text = self.read_text(relative)
+        if text is None:
+            return
+        value = text.strip()
+        if value != APEX_HOST:
+            self.fail(f"{relative}: expected {APEX_HOST!r}, found {value!r}")
+
     def check_security(self):
         relative = ".well-known/security.txt"
         if not self.path(relative).is_file():
             self.fail(f"{relative}: required file is missing")
+            return
+        text = self.read_text(relative)
+        if text is None:
+            return
+        fields = {}
+        current = None
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if raw_line[:1].isspace() and current:
+                fields[current] = f"{fields[current]} {line}".strip()
+                continue
+            if ":" not in line:
+                self.fail(f"{relative}: malformed line {raw_line!r}")
+                current = None
+                continue
+            name, value = line.split(":", 1)
+            name = name.strip()
+            value = value.strip()
+            current = name
+            fields[name] = (
+                f"{fields[name]} {value}".strip() if name in fields else value
+            )
+        canonical = fields.get("Canonical")
+        if canonical != SECURITY_TXT_URL:
+            self.fail(
+                f"{relative}: Canonical {canonical!r} must be {SECURITY_TXT_URL!r}"
+            )
+        contact = fields.get("Contact")
+        if not contact:
+            self.fail(f"{relative}: missing Contact")
+        elif not contact.startswith(SITE):
+            self.fail(f"{relative}: Contact {contact!r} must use {SITE!r}")
+        expires = fields.get("Expires")
+        if not expires:
+            self.fail(f"{relative}: missing Expires")
+        else:
+            try:
+                expires_at = datetime.fromisoformat(expires.replace("Z", "+00:00"))
+            except ValueError:
+                self.fail(f"{relative}: invalid Expires {expires!r}")
+            else:
+                if expires_at.tzinfo is None:
+                    self.fail(f"{relative}: Expires must include a timezone")
+                elif expires_at <= datetime.now(timezone.utc):
+                    self.fail(f"{relative}: Expires {expires!r} is not in the future")
+        if not fields.get("Preferred-Languages"):
+            self.fail(f"{relative}: missing Preferred-Languages")
 
     def check_invitation(self):
         relative = "provenance/index.html"
@@ -511,6 +673,7 @@ class SiteCheck:
         self.check_release(manifest)
         self.check_sitemap()
         self.check_robots()
+        self.check_cname()
         self.check_security()
         self.check_invitation()
         return self.failures

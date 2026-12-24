@@ -35,7 +35,9 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`seal_site.py` rewrites `assets/release.json`; do not hand-edit that generated file. `check_site.py` verifies the required pages, local links and fragments, unique IDs, `aria-current`, head metadata, manifest hashes, the release file set and seal, the sitemap, `robots.txt`, the security contact file, and the invitation values. In the browser, Provenance shows the seal and covered-file count and its **Verify all release files** control rechecks every listed digest.
+`seal_site.py` rewrites `assets/release.json`; do not hand-edit that generated file. `check_site.py` verifies the required pages, local links and fragments, unique IDs, `aria-current`, head metadata and apex canonical, sharing, and JSON-LD URLs, the `CNAME` value, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact record, and the invitation values. In the browser, Provenance shows the seal and covered-file count and its **Verify all release files** control rechecks every listed digest.
+
+When a reader-facing page changes, update its `<lastmod>` in [sitemap.xml](../sitemap.xml) to the date of the last significant change before resealing. The local gate rejects sitemap entries outside the seven apex URLs and validates each `lastmod` date.
 
 The release also covers `assets/archive/`, which retains previous-edition artwork for comparison. Those files are not current identity material. When a new invitation edition is issued, update the values on Provenance, reseal the release, and run the gate; the public record must match the invitation sidecar.
 
