@@ -35,15 +35,17 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`seal_site.py` rewrites `assets/release.json`; do not hand-edit that generated file. `check_site.py` verifies the required pages, local links and fragments, unique IDs, `aria-current`, head metadata and apex canonical, sharing, and JSON-LD URLs, the `CNAME` value, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact record, and the invitation values. In the browser, Provenance shows the seal and covered-file count and its **Verify all release files** control rechecks every listed digest.
+`seal_site.py` rewrites `assets/release.json`; do not hand-edit that generated file. `check_site.py` verifies the required pages, local links and fragments, unique IDs, `aria-current`, head metadata and apex canonical, sharing, and JSON-LD URLs, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact record, and the invitation values. In the browser, Provenance shows the seal and covered-file count and its **Verify all release files** control rechecks every listed digest.
 
-When a reader-facing page changes, update its `<lastmod>` in [sitemap.xml](../sitemap.xml) to the date of the last significant change before resealing. The local gate rejects sitemap entries outside the seven apex URLs and validates each `lastmod` date.
+The `Site check` workflow runs both commands on every pull request and push to `main`. It also syntax-checks the browser scripts with `node --check` and the maintainer tools with `python3 -m py_compile`, so a syntax error fails CI even when the seal still matches the broken bytes.
+
+When a reader-facing page changes, update its `<lastmod>` in [sitemap.xml](../sitemap.xml) to the date of the last significant change before resealing. The local gate rejects duplicate or unexpected sitemap entries and validates each `lastmod` date, including rejecting future dates.
 
 The release also covers `assets/archive/`, which retains previous-edition artwork for comparison. Those files are not current identity material. When a new invitation edition is issued, update the values on Provenance, reseal the release, and run the gate; the public record must match the invitation sidecar.
 
 ## Verify the published route
 
-GitHub Pages publishes the root of `main` at [cognitivesecurity.agency](https://cognitivesecurity.agency/). The root [`CNAME`](../CNAME) names that domain, and the [.nojekyll](../.nojekyll) marker lets Pages serve the HTML and assets directly.
+GitHub Pages publishes the root of `main` at [cognitivesecurity.agency](https://cognitivesecurity.agency/). The `Site check` workflow runs on every pull request and push to `main`; its `deploy` job uploads the repository root and runs only when `site-check` succeeds. Keep **Settings > Pages > Source** set to **GitHub Actions** so the legacy branch builder cannot publish an ungated commit. The root [`CNAME`](../CNAME) names that domain, and the root [`.nojekyll`](../.nojekyll) marker remains checked by the gate.
 
 After a deployment, check the following.
 

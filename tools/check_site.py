@@ -31,7 +31,8 @@ from site_release import (
 ROOT = Path(__file__).resolve().parent.parent
 APEX_HOST = "cognitivesecurity.agency"
 SITE = f"https://{APEX_HOST}/"
-SITE_ROOTS = (SITE.rstrip("/"), "https://docxology.github.io/csa-site")
+LEGACY_ROOT = "https://docxology.github.io/csa-site"
+SITE_ROOTS = (SITE.rstrip("/"), LEGACY_ROOT)
 
 INDEXED_PAGES = (
     "index.html",
@@ -130,6 +131,12 @@ class PageParser(HTMLParser):
             self.json_ld.append("".join(self._script_parts).strip())
             self._script_is_json_ld = False
             self._script_parts = []
+
+
+def uses_legacy_origin(value):
+    """Return True when a URL points at the legacy GitHub Pages origin."""
+    lower = value.strip().lower()
+    return lower == LEGACY_ROOT or lower.startswith(f"{LEGACY_ROOT}/")
 
 
 def local_target(root, page, value):
@@ -279,6 +286,11 @@ class SiteCheck:
             if parser is None:
                 continue
             for tag, attribute, value in parser.links:
+                if page == "404.html" and uses_legacy_origin(value):
+                    self.fail(
+                        f'{page}: <{tag} {attribute}="{value}"> '
+                        f"must use the apex origin {SITE}"
+                    )
                 resolved = local_target(self.root, page, value)
                 if resolved is None:
                     continue
@@ -368,6 +380,7 @@ class SiteCheck:
             ("property", "og:description", 'meta property="og:description"'),
             ("property", "og:image", 'meta property="og:image"'),
             ("name", "twitter:card", 'meta name="twitter:card"'),
+            ("name", "twitter:image", 'meta name="twitter:image"'),
         )
         required_links = (
             ("canonical", 'link rel="canonical"'),
@@ -533,6 +546,7 @@ class SiteCheck:
         except (ET.ParseError, OSError, UnicodeError) as error:
             self.fail(f"{relative}: cannot parse ({error})")
             return
+        today = datetime.now(timezone.utc).date()
         locs = {}
         for node in tree.getroot().iter():
             if not isinstance(node.tag, str):
@@ -553,6 +567,9 @@ class SiteCheck:
             if not loc:
                 self.fail(f"{relative}: <url> entry is missing <loc>")
                 continue
+            if loc in locs:
+                self.fail(f"{relative}: duplicate sitemap URL {loc}")
+                continue
             locs[loc] = lastmod
         for url in SITEMAP_URLS:
             if url not in locs:
@@ -567,9 +584,14 @@ class SiteCheck:
                 self.fail(f"{relative}: {url} has invalid <lastmod> {lastmod!r}")
             else:
                 try:
-                    date.fromisoformat(lastmod)
+                    modified = date.fromisoformat(lastmod)
                 except ValueError:
                     self.fail(f"{relative}: {url} has invalid <lastmod> {lastmod!r}")
+                else:
+                    if modified > today:
+                        self.fail(
+                            f"{relative}: {url} has future <lastmod> {lastmod!r}"
+                        )
 
     def check_robots(self):
         relative = "robots.txt"
@@ -595,6 +617,10 @@ class SiteCheck:
         value = text.strip()
         if value != APEX_HOST:
             self.fail(f"{relative}: expected {APEX_HOST!r}, found {value!r}")
+
+    def check_nojekyll(self):
+        if not self.path(".nojekyll").is_file():
+            self.fail(".nojekyll: required Pages marker is missing")
 
     def check_security(self):
         relative = ".well-known/security.txt"
@@ -665,6 +691,7 @@ class SiteCheck:
 
     def run(self):
         self.check_required_pages()
+        self.check_nojekyll()
         self.check_links()
         self.check_ids()
         self.check_aria_current()
