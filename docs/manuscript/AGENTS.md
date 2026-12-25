@@ -11,4 +11,4 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-Regenerate `assets/release.json` with `seal_site.py`; `check_site.py` is the local gate for links, metadata, manifest hashes, the release seal, the sitemap and robots files, and the invitation values. Keep the root `CNAME` set to `cognitivesecurity.agency`, and keep canonical, sharing, JSON-LD, sitemap, robots, and security contact URLs on the apex, matching the root maintainer guide.
+Regenerate `assets/release.json` with `seal_site.py`; `check_site.py` is the local gate for links, metadata and apex URLs, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release seal, the sitemap and robots files, the security contact file, and the invitation values. The `Site check` workflow also syntax-checks the browser scripts and maintainer tools and deploys only after the gate passes. Keep the root `CNAME` set to `cognitivesecurity.agency`, and keep canonical, sharing, JSON-LD, sitemap, robots, and security contact URLs on the apex, matching the root maintainer guide.

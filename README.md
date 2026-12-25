@@ -18,7 +18,7 @@ The site uses static HTML and CSS. Optional browser scripts add the five-questio
 
 ## Hosting and the custom domain
 
-GitHub Pages publishes the root of `main` at `https://cognitivesecurity.agency/`. The root [`CNAME`](CNAME) names the apex, HTTPS is enforced, and `www` redirects to the apex. Canonical links, sharing metadata, JSON-LD, the sitemap, the `robots.txt` sitemap directive, the 404 page’s site links, and the security contact record use the apex.
+GitHub Pages publishes the root of `main` at `https://cognitivesecurity.agency/` through the `Site check` workflow, whose deploy job runs only after the seal, syntax checks, and local gate pass. The root [`CNAME`](CNAME) names the apex, HTTPS is enforced, and `www` redirects to the apex. Canonical links, sharing metadata, JSON-LD, the sitemap, the `robots.txt` sitemap directive, the 404 page’s site links, and the security contact record use the apex.
 
 Existing printed QR codes encode the legacy [GitHub Pages project URLs](https://docxology.github.io/csa-site/), which redirect to their matching HTTPS pages on the apex. See the [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) for the active DNS settings and release checks.
 
@@ -35,7 +35,7 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`tools/seal_site.py` writes `assets/release.json`; edit the page or asset and reseal rather than editing the record. `tools/check_site.py` checks required pages, local links and fragments, unique IDs, one `aria-current` per indexed page, required head metadata, manifest hashes, the release file set and seal, the sitemap, `robots.txt`, the security contact file, and the invitation values.
+`tools/seal_site.py` writes `assets/release.json`; edit the page or asset and reseal rather than editing the record. `tools/check_site.py` checks required pages, local links and fragments, unique IDs, one `aria-current` per indexed page, head metadata and apex canonical, sharing, and JSON-LD URLs, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact file, and the invitation values. The `Site check` workflow also syntax-checks the browser scripts and maintainer tools before deploying.
 
 ## Documentation
 
