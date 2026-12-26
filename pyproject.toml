@@ -1,0 +1,11 @@
+[project]
+name = "csa-site"
+version = "1.0.0"
+description = "Cognitive Security Agency public static site: HTML pages, CSS, browser scripts, public marks, release seal, and site tooling."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Cognitive Security Agency" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

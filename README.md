@@ -81,3 +81,7 @@ When a new invitation edition is issued, update this record and reseal the relea
 ## License and citation
 
 Code and site content are Apache-2.0 ([LICENSE](LICENSE)). Cite the site with [CITATION.cff](CITATION.cff); release history is in [CHANGELOG.md](CHANGELOG.md).
+
+## Tests
+
+The site tools have a unittest suite: run `python3 -m unittest discover -s tests -v`, then `python3 tools/seal_site.py` and `python3 tools/check_site.py` for the local site gate. CI in `.github/workflows/site-check.yml` runs the same checks before deployment.
