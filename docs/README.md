@@ -14,3 +14,11 @@
 The site has seven indexed pages plus a shared 404 page: [Overview](../index.html), [Method](../method/index.html), [Charter](../charter/index.html), [Software](../software/index.html), [Hardware](../hardware/index.html), [Provenance](../provenance/index.html), [Contact](../contact/index.html), and [404](../404.html). They share [styles.css](../styles.css). Hardware and Provenance use [marks-ui.js](../assets/marks-ui.js) for printing and file verification.
 
 Provenance also publishes the `CSA-INV-2026-06` [founding invitation record](../provenance/index.html#invitation) and links to the generated [release record](../assets/release.json). After any reader-facing edit, run `python3 tools/seal_site.py` and `python3 tools/check_site.py` from the repository root.
+
+## Repository standard
+
+- [Documentation index](documentation-index.md)
+- [Public-repository standard](repository-standard.md)
+- [Verification commands](verification.md)
+- [API index](api/index.md)
+- [Guides](guides/getting-started.md)

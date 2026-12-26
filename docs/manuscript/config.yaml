@@ -1,9 +1,9 @@
 paper:
-  title: "Publishing the Cognitive Security Agency public site"
-  subtitle: "Static-site maintenance and reproducible archival"
-  version: "0.1.0"
+  title: Publishing the Cognitive Security Agency public site
+  subtitle: Static-site maintenance and reproducible archival
+  version: 1.0.0
 authors:
-  - name: Cognitive Security Agency
+- name: Cognitive Security Agency
 publication:
   github_repository: docxology/csa-site
   repository_url: https://github.com/docxology/csa-site
@@ -16,3 +16,8 @@ render:
     slides: false
     docx: false
     epub: false
+files:
+- 00_abstract.md
+- 01_publication_design.md
+- 02_verification.md
+- 99_references.md
