@@ -8,12 +8,14 @@
 | Find public routes, JSON formats, and local tool contracts | [API and interface index](api/README.md) |
 | Read the publication design and verification record | [Manuscript source](manuscript/README.md) |
 | Maintain the live domain and legacy QR redirects | [Custom domain cutover](site-maintenance.md#custom-domain-cutover) |
+| Review the static-site security model | [Security documentation](security/README.md) |
+| Report or triage a vulnerability | [SECURITY.md](../SECURITY.md) and [disclosure](security/disclosure.md) |
 | Render the manuscript | [Manuscript rendering](manuscript-render.md) |
 | Maintain the documentation | [Documentation guide](AGENTS.md) |
 
 The site has seven indexed pages plus a shared 404 page: [Overview](../index.html), [Method](../method/index.html), [Charter](../charter/index.html), [Software](../software/index.html), [Hardware](../hardware/index.html), [Provenance](../provenance/index.html), [Contact](../contact/index.html), and [404](../404.html). They share [styles.css](../styles.css). Hardware and Provenance use [marks-ui.js](../assets/marks-ui.js) for printing and file verification.
 
-Provenance also publishes the `CSA-INV-2026-06` [founding invitation record](../provenance/index.html#invitation) and links to the generated [release record](../assets/release.json). After any reader-facing edit, run `python3 tools/seal_site.py` and `python3 tools/check_site.py` from the repository root.
+Provenance also publishes the `CSA-INV-2026-07` [founding invitation record](../provenance/index.html#invitation), mirrored in [`assets/invitation.json`](../assets/invitation.json), and links to the generated [release record](../assets/release.json). After any reader-facing edit, run `python3 tools/seal_site.py` and `python3 tools/check_site.py` from the repository root. GitHub Pages deployments upload only the staged reader-facing file set produced by `tools/stage_site.py`.
 
 ## Repository standard
 

@@ -14,19 +14,19 @@ The public site introduces CSA and its work across past, present, and future. Gi
 
 Every page header uses the same six-link navigation: Overview, Method, Software, Hardware, Provenance, and Contact. The footer links to Participation, Charter, Provenance, and the GitHub repository. Each indexed page marks exactly one current link with `aria-current="page"`; on Charter the marker is in the footer.
 
-The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
+The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Each page also carries a Content-Security-Policy meta tag (self-only resources plus hashes for the page's JSON-LD block) and a `strict-origin-when-cross-origin` referrer policy, both verified by the site gate. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
 
 ## Hosting and the custom domain
 
-GitHub Pages publishes the root of `main` at `https://cognitivesecurity.agency/` through the `Site check` workflow, whose deploy job runs only after the seal, syntax checks, and local gate pass. The root [`CNAME`](CNAME) names the apex, HTTPS is enforced, and `www` redirects to the apex. Canonical links, sharing metadata, JSON-LD, the sitemap, the `robots.txt` sitemap directive, the 404 page’s site links, and the security contact record use the apex.
+GitHub Pages publishes `https://cognitivesecurity.agency/` through the `Site check` workflow. The deploy job runs only after the seal, syntax checks, local gate, manuscript, and staging checks pass. It copies only the reader-facing file set into `_site` with [`tools/stage_site.py`](tools/stage_site.py) — the release-covered HTML/CSS/scripts/assets, `CNAME`, `.nojekyll`, and `assets/release.json`/`assets/invitation.json` — and uploads that artifact. Maintainer docs, tools, tests, scripts, `README.md`, and `AGENTS.md` are not served from the custom domain.
 
-Existing printed QR codes encode the legacy [GitHub Pages project URLs](https://docxology.github.io/csa-site/), which redirect to their matching HTTPS pages on the apex. See the [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) for the active DNS settings and release checks.
+The root [`CNAME`](CNAME) names the apex, HTTPS is enforced, and `www` redirects to the apex. Canonical links, sharing metadata, JSON-LD, the sitemap, the `robots.txt` sitemap directive, the 404 page’s site links, and the security contact record use the apex. Existing printed QR codes encode the legacy [GitHub Pages project URLs](https://docxology.github.io/csa-site/), which redirect to their matching HTTPS pages on the apex. See the [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) for the active DNS settings and release checks.
 
 ## Release record and seal
 
 `assets/release.json` is generated, not hand-edited. It lists a SHA-256 digest for every reader-facing file and a seal over that list. The seal is the SHA-256 of the UTF-8 text formed by concatenating, for paths sorted ascending, `"<path> <sha256>\n"`.
 
-The release covers the HTML pages, the shared stylesheet, the browser scripts, everything under `assets/` except `assets/release.json` itself, the favicon and touch icon, `robots.txt`, `sitemap.xml`, and `.well-known/security.txt`. It excludes `assets/release.json`, `docs/`, `tools/`, `README.md`, and `AGENTS.md`.
+The release covers the HTML pages, the shared stylesheet, the browser scripts, everything under `assets/` except `assets/release.json` itself, the favicon and touch icon, `robots.txt`, `sitemap.xml`, and `.well-known/security.txt`. It excludes `assets/release.json`, `docs/`, `tools/`, `tests/`, `scripts/`, `README.md`, and `AGENTS.md`.
 
 After changing any reader-facing file, regenerate the record and run the local gate from the repository root:
 
@@ -35,10 +35,11 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`tools/seal_site.py` writes `assets/release.json`; edit the page or asset and reseal rather than editing the record. `tools/check_site.py` checks required pages, local links and fragments, unique IDs, one `aria-current` per indexed page, head metadata and apex canonical, sharing, and JSON-LD URLs, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact file, and the invitation values. The `Site check` workflow also syntax-checks the browser scripts and maintainer tools before deploying.
+`tools/seal_site.py` writes `assets/release.json`; edit the page or asset and reseal rather than editing the record. `tools/check_site.py` checks required pages, local links and fragments, unique IDs, one `aria-current` per indexed page, head metadata and apex canonical, sharing and JSON-LD URLs, CSP JSON-LD hashes and referrer policy, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact record (including Policy), the invitation record in `assets/invitation.json` against the Provenance page, and staged deploy file tests. The `Site check` workflow also syntax-checks the browser scripts and maintainer tools before deploying.
 
 ## Documentation
 
+- [Security policy](SECURITY.md) and [security documentation](docs/security/README.md) cover the static-site model, supply chain, release verification, disclosure, and control matrix.
 - [Site maintenance](docs/site-maintenance.md) covers local preview, links, keyboard navigation, release and seal checks, and Pages verification.
 - [Publication manuscript](docs/manuscript/README.md) documents the static site and how to reproduce its companion PDF and HTML.
 - [Documentation index](docs/README.md) maps the site and manuscript source.
@@ -67,16 +68,16 @@ The generator verifies the template commit and the release archive before it run
 
 ## Founding invitation record
 
-Provenance publishes the `CSA-INV-2026-06` record so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
+Provenance publishes the `CSA-INV-2026-07` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
 
-- Edition: `CSA-INV-2026-06`
-- Document ID: `5463b4b44d9345e4f96844c3ed702570`
-- Source SHA-256: `a4e1df7b49c14f05be13d02bf4e412463055b5304c77a8a4a46b4cd4a93add4e`
-- Final PDF SHA-256: `adfd54c34325318df223f2216d8e4b70a15cde88a625e6d1ddfdff454a5fad52`
-- Scan sheet SHA-256: `d15a69d207e8443babbf2d63b96ebeb1a971444f2267f5100cbc2dfebe534637`
-- Timestamp: `2026-12-09 22:19:24 UTC`
+- Edition: `CSA-INV-2026-07`
+- Document ID: `edd750df249e96770d0e27bf18da4b32`
+- Source SHA-256: `1b59cba36408b71d54a9be6397c28577f34808e0fb8b2da14df600610b66234d`
+- Final PDF SHA-256: `878d8de9e7e41a40d33dcc8f5c3a87411d4f7f369988406464f8e85575b1bd44`
+- Scan sheet SHA-256: `de18c6f8a772ab5c48e3e3576874cc47848bdcdcda81b4965caab7fc907aecad`
+- Timestamp: `2026-12-26 21:34:12 UTC`
 
-When a new invitation edition is issued, update this record and reseal the release. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
+Edition 07 supersedes edition 06 and carries the Signal group and apex-domain marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
 
 ## License and citation
 
@@ -84,4 +85,4 @@ Code and site content are Apache-2.0 ([LICENSE](LICENSE)). Cite the site with [C
 
 ## Tests
 
-The site tools have a unittest suite: run `python3 -m unittest discover -s tests -v`, then `python3 tools/seal_site.py` and `python3 tools/check_site.py` for the local site gate. CI in `.github/workflows/site-check.yml` runs the same checks before deployment.
+The site tools have a unittest suite: run `python3 -m unittest discover -s tests -v`, then `python3 tools/seal_site.py` and `python3 tools/check_site.py` for the local site gate. To validate the deploy artifact locally, run `python3 tools/stage_site.py --output /tmp/csa-site-stage`. CI in `.github/workflows/site-check.yml` runs the same checks and stages `_site` before deployment.

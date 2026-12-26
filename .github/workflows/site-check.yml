@@ -15,12 +15,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
         with:
-          python-version: "3.x"
+          python-version: "3.12"
+
+      - name: Install manuscript tooling
+        run: python3 -m pip install --no-cache-dir pyyaml==6.0.3
 
       - name: Run site tool tests
         run: python3 -m unittest discover -s tests -v
@@ -49,6 +54,19 @@ jobs:
           python3 scripts/render_manuscript.py --root . --formats md,html --output-dir output/manuscript
           python3 scripts/render_manuscript.py --root . --check
 
+      - name: Validate staged deploy file set
+        run: |
+          python3 tools/stage_site.py --output _site
+          test -f _site/CNAME
+          test -f _site/.nojekyll
+          test -f _site/.well-known/security.txt
+          test -f _site/assets/release.json
+          test ! -e _site/AGENTS.md
+          test ! -e _site/README.md
+          test ! -e _site/docs
+          test ! -e _site/tools
+          test ! -e _site/tests
+
   deploy:
     needs: site-check
     if: github.ref == 'refs/heads/main'
@@ -65,16 +83,26 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # actions/configure-pages@v5
+
+      - name: Stage reader-facing site files
+        run: python3 tools/stage_site.py --output _site
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # actions/deploy-pages@v4

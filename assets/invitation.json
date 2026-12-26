@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "edition": "CSA-INV-2026-07",
+  "source_file": "Invitation-base.pdf",
+  "secure_pdf": "CSA-Invitation.pdf",
+  "scan_sheet": "CSA-Invitation-scan-sheet.pdf",
+  "document_id": "edd750df249e96770d0e27bf18da4b32",
+  "source_sha256": "1b59cba36408b71d54a9be6397c28577f34808e0fb8b2da14df600610b66234d",
+  "final_pdf_sha256": "878d8de9e7e41a40d33dcc8f5c3a87411d4f7f369988406464f8e85575b1bd44",
+  "scan_sheet_sha256": "de18c6f8a772ab5c48e3e3576874cc47848bdcdcda81b4965caab7fc907aecad",
+  "timestamp": "2026-12-26T13:34:12-08:00",
+  "timestamp_utc": "2026-12-26 21:34:12 UTC",
+  "source_commit": "a2265d253e46f2447f0645e3fdba9fb8d09b9f1b"
+}

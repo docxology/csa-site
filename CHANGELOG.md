@@ -4,7 +4,20 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
-- Maintain the static site, release seal, and provenance records.
+## [1.1.0] - 2026-12-26
+
+- Mirror founding invitation edition `CSA-INV-2026-07` in Provenance and
+  `assets/invitation.json`; the gate validates both.
+- Add Content-Security-Policy meta tags with per-page JSON-LD hashes and a
+  `strict-origin-when-cross-origin` referrer policy; the gate verifies them.
+- Stage GitHub Pages deployments with `tools/stage_site.py` so only
+  reader-facing files are served; add staging tests and validate in CI.
+- Pin GitHub Actions to full commit SHAs, disable persisted checkout
+  credentials, pin PyYAML 6.0.3 for manuscript checks, and add `Policy` to
+  `security.txt`.
+- Add SECURITY.md and modular security documentation under `docs/security/`.
+- Correct `pyproject.toml` license metadata to Apache-2.0 to match LICENSE,
+  CITATION.cff, and README.
 
 ## [1.0.0] - 2026-12-25
 

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Public feedback for the Cognitive Security Agency website.">
   <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-khCBCVZwngGamktUuxt567nRhUBHtdhxU0yYhEe6XIU='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cognitive Security Agency">
   <meta property="og:title" content="Contact | Cognitive Security Agency">
@@ -79,7 +81,7 @@
     <section class="shell section-inner divided" aria-labelledby="security-title">
       <h2 id="security-title">Security reports</h2>
       <p class="work__intro">The public site is static. For a vulnerability in the site or a published artifact, open an issue marked security in the public tracker. Do not include secrets, private keys, or member information.</p>
-      <p><a class="inline-link" href="../.well-known/security.txt">Security contact record</a></p>
+      <p><a class="inline-link" href="https://github.com/docxology/csa-site/blob/main/SECURITY.md">Site security policy</a> · <a class="inline-link" href="../.well-known/security.txt">Security contact record</a></p>
     </section>
   </main>
 

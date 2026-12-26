@@ -3,7 +3,8 @@
 The site serves HTML and public files from a static host. The
 [route index](../README.md) lists its pages. The
 [host verification guide](../site-maintenance.md#verify-the-published-route)
-covers current hosting and legacy redirect checks.
+covers current hosting and legacy redirect checks. The security model is in
+[security/README.md](../security/README.md).
 
 ## Browser controls and public data
 
@@ -14,18 +15,28 @@ covers current hosting and legacy redirect checks.
 | Provenance public-file verifier | The browser reads the [marks manifest](../../assets/marks/manifest.json), fetches the selected published artifact, and compares its SHA-256 digest with the manifest. |
 | Provenance release verifier | The browser reads the [release record](../../assets/release.json). The record carries its schema version, edition, algorithm, seal recipe, path-to-digest mapping, and seal. The verification control fetches the listed files and checks their digests and the seal against the record. |
 | Provenance invitation comparison | The browser reads the chosen file locally without uploading it and compares its SHA-256 digest with the [published invitation record](../../provenance/index.html#invitation). The control accepts files up to 100 MiB. |
+| Invitation record JSON | [`assets/invitation.json`](../../assets/invitation.json) mirrors the private sidecar for the current edition (schema 1: edition, document ID, source/final/scan SHA-256, timestamps, source commit, file names). The gate requires its values on the Provenance page. |
 
 The digest controls require the browser's Web Crypto API. The
 [Provenance page](../../provenance/index.html) also provides manual digest
 checks and explains what a match establishes.
 
+## Security headers
+
+Each page carries a `Content-Security-Policy` meta tag and a
+`strict-origin-when-cross-origin` referrer meta. The CSP allows self-only
+resources and hashes for the page's JSON-LD block; `tools/check_site.py`
+recomputes and validates the hashes. GitHub Pages response headers are not
+configurable; see [static-site-model.md](../security/static-site-model.md).
+
 ## Local maintainer tools
 
 | Tool | Input and result |
 | --- | --- |
-| [`tools/check_site.py`](../../tools/check_site.py) | Checks the tracked site tree, metadata, local links, manifest and release hashes, and publication records. Exits zero when all checks pass, or one and prints findings. |
+| [`tools/check_site.py`](../../tools/check_site.py) | Checks the tracked site tree, metadata, local links, CSP/referrer, manifest and release hashes, security.txt Policy, and invitation record. Exits zero when all checks pass, or one and prints findings. |
 | [`tools/seal_site.py`](../../tools/seal_site.py) | Reads the public file set in the checkout, writes `assets/release.json`, and prints the file count and seal. |
-| [`tools/site_release.py`](../../tools/site_release.py) | Provides the internal file enumeration, SHA-256, seal calculation and release record builder used by the local tools. |
+| [`tools/site_release.py`](../../tools/site_release.py) | Provides file enumeration, deploy file set, SHA-256, seal calculation, and release record builder used by the local tools. |
+| [`tools/stage_site.py`](../../tools/stage_site.py) | Copies only the reader-facing deploy file set (release files plus `CNAME`, `.nojekyll`, and `assets/release.json`) into an output directory for Pages. |
 | [`tools/generate_marks.py`](../../tools/generate_marks.py) | Maintains the public mark assets and their manifest. |
 
 See the [release workflow](../site-maintenance.md#release-seal-and-local-gate)

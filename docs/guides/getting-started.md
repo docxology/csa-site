@@ -6,8 +6,12 @@ The public site introduces CSA and its work across past, present, and future. Gi
 
 ```bash
 python3 -m unittest discover -s tests -v
+python3 tools/seal_site.py
+python3 tools/check_site.py
 ```
 
-Inspect [../verification.md](../verification.md) for what each check proves and
+Inspect [../verification.md](../verification.md) for what each check proves,
+[../security/README.md](../security/README.md) for the security model, and
 [../repository-standard.md](../repository-standard.md) for the repository
-contract.
+contract. Preview the staged deploy set with
+`python3 tools/stage_site.py --output /tmp/csa-site-stage`.

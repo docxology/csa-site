@@ -12,6 +12,8 @@ SEAL_RECIPE = (
     '"<path> <sha256>\\n"'
 )
 
+DEPLOY_EXTRA = (RELEASE_PATH, "CNAME", ".nojekyll")
+
 _FIXED_PATTERNS = (
     "*.html",
     "*/*.html",
@@ -47,6 +49,16 @@ def public_files(root):
     relative = {path.relative_to(root).as_posix() for path in paths}
     relative.discard(RELEASE_PATH)
     return sorted(relative)
+
+
+def deploy_files(root):
+    """Return sorted paths copied into the GitHub Pages deploy artifact."""
+    root = Path(root)
+    paths = set(public_files(root))
+    for name in DEPLOY_EXTRA:
+        if (root / name).is_file():
+            paths.add(name)
+    return sorted(paths)
 
 
 def seal_for(files):

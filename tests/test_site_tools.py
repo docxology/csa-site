@@ -11,7 +11,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from site_release import RELEASE_PATH, build_release, public_files, seal_for, sha256_file  # noqa: E402
+from site_release import (  # noqa: E402
+    RELEASE_PATH,
+    build_release,
+    deploy_files,
+    public_files,
+    seal_for,
+    sha256_file,
+)
+from stage_site import stage  # noqa: E402
 
 
 class SiteReleaseToolTests(unittest.TestCase):
@@ -47,6 +55,66 @@ class SiteReleaseToolTests(unittest.TestCase):
         rebuilt = build_release(ROOT)
         self.assertEqual(committed["seal"], rebuilt["seal"])
         self.assertEqual(committed["files"], rebuilt["files"])
+
+    def test_deploy_files_excludes_maintainer_content(self) -> None:
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            (root / "assets").mkdir()
+            (root / "docs").mkdir()
+            (root / "tools").mkdir()
+            (root / "index.html").write_text("index", encoding="utf-8")
+            (root / "styles.css").write_text("body{}", encoding="utf-8")
+            (root / "assets" / "release.json").write_text("{}", encoding="utf-8")
+            (root / "assets" / "mark.svg").write_text("<svg/>", encoding="utf-8")
+            (root / "CNAME").write_text("example.test", encoding="utf-8")
+            (root / ".nojekyll").write_text("", encoding="utf-8")
+            (root / "docs" / "guide.md").write_text("x", encoding="utf-8")
+            (root / "tools" / "tool.py").write_text("x", encoding="utf-8")
+            (root / "AGENTS.md").write_text("x", encoding="utf-8")
+            self.assertEqual(
+                deploy_files(root),
+                [
+                    ".nojekyll",
+                    "CNAME",
+                    "assets/mark.svg",
+                    "assets/release.json",
+                    "index.html",
+                    "styles.css",
+                ],
+            )
+
+    def test_stage_site_copies_only_deploy_files(self) -> None:
+        with tempfile.TemporaryDirectory() as name:
+            base = Path(name)
+            root = base / "site"
+            output = base / "staged"
+            (root / "docs").mkdir(parents=True)
+            (root / "index.html").write_text("index", encoding="utf-8")
+            (root / "CNAME").write_text("example.test", encoding="utf-8")
+            (root / ".nojekyll").write_text("", encoding="utf-8")
+            (root / "docs" / "secret.md").write_text("not deployed", encoding="utf-8")
+            count = stage(root, output)
+            self.assertEqual(count, 3)
+            self.assertTrue((output / "index.html").is_file())
+            self.assertTrue((output / "CNAME").is_file())
+            self.assertTrue((output / ".nojekyll").is_file())
+            self.assertFalse((output / "docs").exists())
+            self.assertFalse((output / "docs" / "secret.md").exists())
+
+    def test_invitation_record_matches_provenance_page(self) -> None:
+        record = json.loads(
+            (ROOT / "assets" / "invitation.json").read_text(encoding="utf-8")
+        )
+        provenance = (ROOT / "provenance" / "index.html").read_text(encoding="utf-8")
+        for value in (
+            record["edition"],
+            record["document_id"],
+            record["source_sha256"],
+            record["final_pdf_sha256"],
+            record["scan_sheet_sha256"],
+            record["timestamp_utc"],
+        ):
+            self.assertIn(f"<code>{value}</code>", provenance)
 
 
 if __name__ == "__main__":

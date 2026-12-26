@@ -1,10 +1,11 @@
 [project]
 name = "csa-site"
-version = "1.0.0"
+version = "1.1.0"
 description = "Cognitive Security Agency public static site: HTML pages, CSS, browser scripts, public marks, release seal, and site tooling."
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 authors = [{ name = "Cognitive Security Agency" }]
+dependencies = ["pyyaml>=6.0.3"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -7,6 +7,8 @@ Run from the repository root with the standard library only:
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import posixpath
 import re
@@ -49,14 +51,17 @@ PAGE_URLS = dict(zip(INDEXED_PAGES, SITEMAP_URLS))
 SOCIAL_CARD_URL = f"{SITE}assets/social-card.png"
 SECURITY_TXT_URL = f"{SITE}.well-known/security.txt"
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-INVITATION_VALUES = (
-    "CSA-INV-2026-06",
-    "5463b4b44d9345e4f96844c3ed702570",
-    "a4e1df7b49c14f05be13d02bf4e412463055b5304c77a8a4a46b4cd4a93add4e",
-    "adfd54c34325318df223f2216d8e4b70a15cde88a625e6d1ddfdff454a5fad52",
-    "d15a69d207e8443babbf2d63b96ebeb1a971444f2267f5100cbc2dfebe534637",
-)
+INVITATION_RECORD = "assets/invitation.json"
+SECURITY_POLICY_URL = "https://github.com/docxology/csa-site/blob/main/SECURITY.md"
+REFERRER_POLICY = "strict-origin-when-cross-origin"
 HASH_RE = re.compile(r"^[a-f0-9]{64}$")
+RECORD_HASH_RE = re.compile(r"^[a-f0-9]{64}$")
+DOCUMENT_ID_RE = re.compile(r"^[a-f0-9]{32}$")
+COMMIT_RE = re.compile(r"^[a-f0-9]{40}$")
+EDITION_RE = re.compile(r"^CSA-INV-\d{4}-\d{2}$")
+INLINE_SCRIPT_RE = re.compile(r"<script\b([^>]*)>(.*?)</script>", re.S | re.I)
+ATTR_SRC_RE = re.compile(r"\bsrc\s*=", re.I)
+LD_JSON_RE = re.compile(r"\btype\s*=\s*[\"']?application/ld\+json\b", re.I)
 
 
 class PageParser(HTMLParser):
@@ -421,6 +426,85 @@ class SiteCheck:
                         )
             self.check_json_ld(page, parser, expected_url)
 
+    def check_security_headers(self):
+        for page in REQUIRED_PAGES:
+            if not self.path(page).is_file():
+                continue
+            parser = self.parse_page(page)
+            if parser is None:
+                continue
+            for tag, attributes in parser.tags:
+                for name in attributes:
+                    if name.lower().startswith("on"):
+                        self.fail(f"{page}: inline event handler attribute {name!r} on <{tag}> is not allowed")
+                    if name.lower() == "style":
+                        self.fail(f"{page}: inline style attribute on <{tag}> is not allowed")
+            referrers = self.meta_values(parser, "name", "referrer")
+            if referrers != [REFERRER_POLICY]:
+                self.fail(
+                    f'{page}: meta name="referrer" must be exactly {REFERRER_POLICY!r}'
+                )
+            csp_values = self.meta_values(
+                parser, "http-equiv", "content-security-policy"
+            )
+            if len(csp_values) != 1:
+                self.fail(
+                    f"{page}: expected exactly one Content-Security-Policy meta tag"
+                )
+                continue
+            directives = {}
+            for part in csp_values[0].split(";"):
+                tokens = part.strip().split()
+                if tokens:
+                    directives[tokens[0].lower()] = tokens[1:]
+            expected_directives = (
+                ("default-src", ["'self'"]),
+                ("style-src", ["'self'"]),
+                ("font-src", ["'self'"]),
+                ("connect-src", ["'self'"]),
+                ("object-src", ["'none'"]),
+                ("base-uri", ["'self'"]),
+                ("form-action", ["'self'"]),
+                ("frame-src", ["'none'"]),
+            )
+            for name, expected in expected_directives:
+                if directives.get(name) != expected:
+                    self.fail(
+                        f"{page}: CSP {name} must be {' '.join(expected)!r}, "
+                        f"found {directives.get(name)!r}"
+                    )
+            image_sources = directives.get("img-src", [])
+            if "'self'" not in image_sources and "self" not in image_sources:
+                self.fail(f"{page}: CSP img-src must allow 'self'")
+            script_sources = directives.get("script-src", [])
+            if "'self'" not in script_sources:
+                self.fail(f"{page}: CSP script-src must allow 'self'")
+            csp_hashes = {
+                token
+                for token in script_sources
+                if token.startswith("'sha256-") and token.endswith("'")
+            }
+            text = self.read_text(page)
+            if text is None:
+                continue
+            inline_hashes = set()
+            for attrs, body in INLINE_SCRIPT_RE.findall(text):
+                if ATTR_SRC_RE.search(attrs):
+                    continue
+                if not LD_JSON_RE.search(attrs):
+                    self.fail(
+                        f"{page}: inline <script> without src or ld+json type is not allowed"
+                    )
+                    continue
+                digest = base64.b64encode(
+                    hashlib.sha256(body.encode("utf-8")).digest()
+                ).decode("ascii")
+                inline_hashes.add(f"'sha256-{digest}'")
+            for digest in sorted(inline_hashes - csp_hashes):
+                self.fail(f"{page}: CSP script-src is missing JSON-LD hash {digest}")
+            for digest in sorted(csp_hashes - inline_hashes):
+                self.fail(f"{page}: CSP script-src has stale JSON-LD hash {digest}")
+
     def check_json_ld(self, page, parser, expected_url):
         if not parser.json_ld:
             self.fail(f"{page}: missing JSON-LD block")
@@ -660,6 +744,11 @@ class SiteCheck:
             self.fail(f"{relative}: missing Contact")
         elif not contact.startswith(SITE):
             self.fail(f"{relative}: Contact {contact!r} must use {SITE!r}")
+        policy = fields.get("Policy")
+        if policy != SECURITY_POLICY_URL:
+            self.fail(
+                f"{relative}: Policy {policy!r} must be {SECURITY_POLICY_URL!r}"
+            )
         expires = fields.get("Expires")
         if not expires:
             self.fail(f"{relative}: missing Expires")
@@ -677,14 +766,69 @@ class SiteCheck:
             self.fail(f"{relative}: missing Preferred-Languages")
 
     def check_invitation(self):
+        record = self.read_json(INVITATION_RECORD)
+        if record is None:
+            return
+        if not isinstance(record, dict):
+            self.fail(f"{INVITATION_RECORD}: expected a JSON object")
+            return
+        if record.get("schema_version") != 1:
+            self.fail(f"{INVITATION_RECORD}: schema_version must be 1")
+        edition = record.get("edition")
+        if not isinstance(edition, str) or not EDITION_RE.fullmatch(edition):
+            self.fail(f"{INVITATION_RECORD}: invalid edition {edition!r}")
+        for field in ("source_file", "secure_pdf", "scan_sheet"):
+            if not isinstance(record.get(field), str) or not record[field]:
+                self.fail(f"{INVITATION_RECORD}: missing {field}")
+        for field in ("document_id",):
+            value = record.get(field)
+            if not isinstance(value, str) or not DOCUMENT_ID_RE.fullmatch(value):
+                self.fail(f"{INVITATION_RECORD}: invalid {field} {value!r}")
+        for field in ("source_sha256", "final_pdf_sha256", "scan_sheet_sha256"):
+            value = record.get(field)
+            if not isinstance(value, str) or not RECORD_HASH_RE.fullmatch(value):
+                self.fail(f"{INVITATION_RECORD}: invalid {field} {value!r}")
+        commit = record.get("source_commit")
+        if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit):
+            self.fail(f"{INVITATION_RECORD}: invalid source_commit {commit!r}")
+        timestamp = record.get("timestamp")
+        timestamp_utc = record.get("timestamp_utc")
+        if not isinstance(timestamp, str):
+            self.fail(f"{INVITATION_RECORD}: invalid timestamp {timestamp!r}")
+        else:
+            try:
+                parsed = datetime.fromisoformat(timestamp)
+            except ValueError:
+                self.fail(f"{INVITATION_RECORD}: invalid timestamp {timestamp!r}")
+            else:
+                if parsed.tzinfo is None:
+                    self.fail(f"{INVITATION_RECORD}: timestamp must include a timezone")
+                else:
+                    expected_utc = parsed.astimezone(timezone.utc).strftime(
+                        "%Y-%m-%d %H:%M:%S UTC"
+                    )
+                    if timestamp_utc != expected_utc:
+                        self.fail(
+                            f"{INVITATION_RECORD}: timestamp_utc {timestamp_utc!r} "
+                            f"must be {expected_utc!r}"
+                        )
         relative = "provenance/index.html"
         if not self.path(relative).is_file():
+            self.fail(f"{relative}: required page is missing")
             return
         parser = self.parse_page(relative)
         if parser is None:
             return
-        for value in INVITATION_VALUES:
-            if value not in parser.code_values:
+        values = (
+            edition,
+            record.get("document_id"),
+            record.get("source_sha256"),
+            record.get("final_pdf_sha256"),
+            record.get("scan_sheet_sha256"),
+            timestamp_utc,
+        )
+        for value in values:
+            if not isinstance(value, str) or value not in parser.code_values:
                 self.fail(
                     f'{relative}: missing contiguous <code> value "{value}"'
                 )
@@ -701,6 +845,7 @@ class SiteCheck:
         self.check_sitemap()
         self.check_robots()
         self.check_cname()
+        self.check_security_headers()
         self.check_security()
         self.check_invitation()
         return self.failures

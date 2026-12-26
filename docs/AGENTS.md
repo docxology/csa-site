@@ -13,4 +13,6 @@ python3 tools/check_site.py
 
 `assets/release.json` is a generated release record. Regenerate it with `seal_site.py`; never hand-edit its file list or seal. Keep the root `CNAME` set to `cognitivesecurity.agency` and use apex HTTPS URLs for canonical site references. Preserve the URLs encoded in existing QR codes and verify that the legacy project URLs redirect to their matching apex pages. [Custom domain cutover](site-maintenance.md#custom-domain-cutover) · [Published-route checks](site-maintenance.md#verify-the-published-route)
 
+Keep each page's `strict-origin-when-cross-origin` referrer meta and Content-Security-Policy meta in place. When a page's JSON-LD changes, let `check_site.py` report the new `'sha256-…'` hash and update that page's `script-src`; do not weaken the policy. Update `assets/invitation.json` and the Provenance invitation values together on a new invitation edition. The deploy workflow uploads only the staged file set from `tools/stage_site.py`; never stage maintainer docs, tools, tests, scripts, or AGENTS.md. Security rules: [SECURITY.md](../SECURITY.md) and [security/](security/README.md).
+
 Use the [manuscript maintainer guide](manuscript/AGENTS.md) for authoring or rendering changes under `manuscript/`.
