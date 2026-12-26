@@ -22,6 +22,9 @@ jobs:
         with:
           python-version: "3.x"
 
+      - name: Run site tool tests
+        run: python3 -m unittest discover -s tests -v
+
       - name: Syntax-check browser scripts
         run: |
           for file in assets/guide.js assets/marks-ui.js; do

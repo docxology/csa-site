@@ -77,3 +77,7 @@ Provenance publishes the `CSA-INV-2026-06` record so a recipient of the privatel
 - Timestamp: `2026-12-09 22:19:24 UTC`
 
 When a new invitation edition is issued, update this record and reseal the release. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
+
+## License and citation
+
+Code and site content are Apache-2.0 ([LICENSE](LICENSE)). Cite the site with [CITATION.cff](CITATION.cff); release history is in [CHANGELOG.md](CHANGELOG.md).

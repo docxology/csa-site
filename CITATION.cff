@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you reference this public site, please cite it as below."
+title: "Cognitive Security Agency public site"
+type: software
+version: 1.0.0
+date-released: 2026-12-25
+license: Apache-2.0
+repository-code: https://github.com/docxology/csa-site
+url: https://cognitivesecurity.agency/
+authors:
+  - name: "Cognitive Security Agency"
