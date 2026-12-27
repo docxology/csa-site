@@ -4,6 +4,22 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-27
+
+- Adopt the tagline **The tetrahedron keeps an open seat.** and present the fourfold as a
+  tetrahedron held by the cross-cutting threads provenance, integrity, and
+  coherence, with Spirit as the open seat.
+- Make **Projects** a direct link to `/projects/` beside a native `<details>`
+  toggle for All projects, Software, Hardware, and Training.
+- Add the tetrahedron diagram, open-seat sections across Overview, Method,
+  Security, Agency, Projects, About, Software, Cognitive, Charter, and
+  Training, and update the social card to carry the new tagline.
+- Mark Training as public preparation and add the public training request path
+  via `.github/ISSUE_TEMPLATE/training-request.yml` with a public-safety
+  warning; no site form data is collected.
+- Update navigation tests, documentation, security model, release seal, and
+  version metadata to 1.4.0.
+
 ## [1.3.0] - 2026-12-27
 
 - Reorganize the public site around the fourfold view of cognitive security:
