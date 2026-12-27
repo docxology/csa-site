@@ -72,16 +72,16 @@ The generator verifies the template commit and the release archive before it run
 
 ## Founding invitation record
 
-Provenance publishes the `CSA-INV-2026-09` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
+Provenance publishes the `CSA-INV-2026-10` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
 
-- Edition: `CSA-INV-2026-09`
-- Document ID: `ff53f90d21bd20fbdbe1bda81e2dbe5e`
-- Source SHA-256: `a7ee30ceca0e85c7ce1956b117fef43a42c0e09414c6ca1901295ab3e5881749`
-- Final PDF SHA-256: `aaba5561face9d98162de250a6af2401605173089ec545150032fec8341e112c`
-- Scan sheet SHA-256: `52067d1cea88d903dc54dd8a82d4634b18789c115f634424230480c4e7831c55`
-- Timestamp: `2026-12-27 18:44:47 UTC`
+- Edition: `CSA-INV-2026-10`
+- Document ID: `c256c1d4886d88e9fd41907aa617b1a1`
+- Source SHA-256: `1af9b7c6ffe1ea7ba426260c0746af53847804a292fb3c4cf05af43041486668`
+- Final PDF SHA-256: `9ec8ce89d6f4500ce5f4e83aab851e19b4e0dd9e2b61adab9d1f018c8235cdec`
+- Scan sheet SHA-256: `0262daa7d48dae61f8a093323b223cc49dc4bc6657f22f5581dc8947234c6b1d`
+- Timestamp: `2026-12-27 20:29:07 UTC`
 
-Edition 09 supersedes edition 08 and adopts the **Keep the open seat.** tagline and fourfold framing while retaining the single Signal channel model, apex-domain links, and marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
+Edition 10 supersedes edition 09 and states that the agency address is an alias on the CSA mailbox by default or a full inbox on request, that any member may convene an optional sub-interest group with a named group administrator, and that physical gifts may include business cards, hardware, and other items. It retains the **Keep the open seat.** tagline, fourfold framing, apex-domain links, and marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
 
 ## License and citation
 

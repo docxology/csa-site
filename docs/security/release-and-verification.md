@@ -20,7 +20,7 @@
 ## Invitation record
 
 `assets/invitation.json` mirrors the private sidecar for edition
-`CSA-INV-2026-09` (schema version 1): edition, document ID, source/final/scan
+`CSA-INV-2026-10` (schema version 1): edition, document ID, source/final/scan
 SHA-256 digests, build timestamp and UTC display timestamp, source commit, and
 file names. `tools/check_site.py`:
 
