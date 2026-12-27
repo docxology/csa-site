@@ -22,4 +22,5 @@
 | [api/README.md](api/README.md) | API reference overview |
 | [api/index.md](api/index.md) | API index |
 | [releases/v1.0.0.md](releases/v1.0.0.md) | Release notes v1.0.0 |
+| [releases/v1.2.0.md](releases/v1.2.0.md) | Release notes v1.2.0 |
 | [releases/v1.1.0.md](releases/v1.1.0.md) | Release notes v1.1.0 |

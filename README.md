@@ -68,16 +68,16 @@ The generator verifies the template commit and the release archive before it run
 
 ## Founding invitation record
 
-Provenance publishes the `CSA-INV-2026-07` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
+Provenance publishes the `CSA-INV-2026-08` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
 
-- Edition: `CSA-INV-2026-07`
-- Document ID: `edd750df249e96770d0e27bf18da4b32`
-- Source SHA-256: `1b59cba36408b71d54a9be6397c28577f34808e0fb8b2da14df600610b66234d`
-- Final PDF SHA-256: `878d8de9e7e41a40d33dcc8f5c3a87411d4f7f369988406464f8e85575b1bd44`
-- Scan sheet SHA-256: `de18c6f8a772ab5c48e3e3576874cc47848bdcdcda81b4965caab7fc907aecad`
-- Timestamp: `2026-12-26 21:34:12 UTC`
+- Edition: `CSA-INV-2026-08`
+- Document ID: `3e5c3386578761901005ce628e6d7e34`
+- Source SHA-256: `57a061651236379a856a3bc064528a62f81c24ec9d1add402f0e2cc29e714b8f`
+- Final PDF SHA-256: `ea90dcc71b2451246e74cfe0256d0a7a31569319f531f329d0daacda9f5c3d61`
+- Scan sheet SHA-256: `a08e93b8bd75bb7a3f33720ea43813d8a222f7866c01528d78ee555d706c28a3`
+- Timestamp: `2026-12-27 03:31:09 UTC`
 
-Edition 07 supersedes edition 06 and carries the Signal group and apex-domain marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
+Edition 08 supersedes edition 07 and carries the Signal channel and apex-domain marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
 
 ## License and citation
 

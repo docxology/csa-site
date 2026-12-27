@@ -4,6 +4,14 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
+- Mirror founding invitation edition `CSA-INV-2026-08` in Provenance and
+  `assets/invitation.json`; the gate validates both.
+- Update public documentation and readme values for the edition 08 record,
+  which reflects the one-main-Signal-channel plus optional opt-in sub-interest
+  group model.
+
 ## [1.1.0] - 2026-12-26
 
 - Mirror founding invitation edition `CSA-INV-2026-07` in Provenance and
