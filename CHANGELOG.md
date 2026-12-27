@@ -4,6 +4,16 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-27
+
+- Mirror founding invitation edition `CSA-INV-2026-10` in Provenance and
+  `assets/invitation.json`; the edition makes the agency address model explicit
+  (alias by default or full inbox on request), updates optional groups to
+  member-convened groups with a named group administrator, and notes optional
+  physical gifts.
+- Update the invitation record documentation, release seal, and version
+  metadata to 1.7.0.
+
 ## [1.6.0] - 2026-12-27
 
 - Publish the four CSA role email routes on Contact (`hello@`, `admin@`,
