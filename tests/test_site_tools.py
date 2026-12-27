@@ -103,6 +103,23 @@ class SiteReleaseToolTests(unittest.TestCase):
             self.assertFalse((output / "docs").exists())
             self.assertFalse((output / "docs" / "secret.md").exists())
 
+    def test_contact_page_publishes_role_email_routes(self) -> None:
+        contact = (ROOT / "contact" / "index.html").read_text(encoding="utf-8")
+        for local in ("hello", "admin", "security", "training"):
+            self.assertIn(
+                f'href="mailto:{local}@cognitivesecurity.agency"', contact
+            )
+        security_txt = (ROOT / ".well-known" / "security.txt").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "Contact: mailto:security@cognitivesecurity.agency", security_txt
+        )
+        self.assertIn(
+            "Contact: https://cognitivesecurity.agency/contact/#security-title",
+            security_txt,
+        )
+
     def test_invitation_record_matches_provenance_page(self) -> None:
         record = json.loads(
             (ROOT / "assets" / "invitation.json").read_text(encoding="utf-8")

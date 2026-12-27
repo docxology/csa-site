@@ -42,6 +42,7 @@ These links point to the live host during local preview.
 - Test a narrow viewport and a desktop viewport. Check that the heading, navigation, content cards and links stay readable and that the page has no horizontal overflow.
 - Keep one main heading per page and preserve the section headings. The decorative orbital artwork on Overview has an empty `alt` attribute. Its static glitch bands reuse the same asset in [styles.css](../styles.css). Update the image and the bands together if the artwork changes. The tetrahedron diagram is a described image with meaningful `alt` text; the social card carries the **Keep the open seat.** tagline. Keep the fourfold vocabulary consistent: Syntax/Say, Semantics/Mean, Pragmatics/Do, Spirit/Be; provenance, integrity, and coherence are the cross-cutting threads that hold the tetrahedron in place, and Spirit is the open seat.
 - Confirm every page carries the `strict-origin-when-cross-origin` referrer meta and the Content-Security-Policy meta before scripts and styles; the browser console should show no CSP violations while checking the Method checklist, Software search, Hardware print/invert, and Provenance file/release verification.
+- On Contact, confirm the four role addresses are present as `mailto:` links: `hello@`, `admin@`, `security@`, and `training@` at `cognitivesecurity.agency`; confirm Training and Security point to `training@` and `security@` for private or sensitive messages.
 - On Method, mark a check and reset the checklist. On Software, try a repository name, an empty result and clearing the search. All four categories should return.
 - On Provenance, compare an unrelated test file against the invitation. Expect a mismatch. To exercise a match without a private document, substitute the test file digest for the final PDF digest in a local browser test fixture only. Check that choosing a file makes no network request.
 - On Hardware, switch between both display modes, then open the print view and check that a single sheet contains the field marks in black on white, while the screen shows white on black. On Provenance, run a single-file check and **Verify all release files**, and compare the result with the release record.
@@ -134,9 +135,9 @@ After a deployment, check the following.
   apex URLs. [Robots.txt](https://cognitivesecurity.agency/robots.txt) allows
   crawling and points to that sitemap. The
   [security contact record](https://cognitivesecurity.agency/.well-known/security.txt)
-  names its own URL as `Canonical`, points `Contact` to the
-  [security reporting section](https://cognitivesecurity.agency/contact/#security-title),
-  and points `Policy` to `SECURITY.md`.
+  names its own URL as `Canonical`, includes `mailto:security@cognitivesecurity.agency`
+  and the [security reporting section](https://cognitivesecurity.agency/contact/#security-title)
+  in `Contact`, and points `Policy` to `SECURITY.md`.
 - Maintainer paths return HTTP 404 on the custom domain (for example
   `/AGENTS.md`, `/docs/README.md`, `/tools/check_site.py`, `/tests/test_site_tools.py`)
   because they are not in the staged artifact.

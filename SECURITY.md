@@ -15,10 +15,11 @@ private keys, or member information:
 
 - https://github.com/docxology/csa-site/issues
 
-You can also use the [security contact record](https://cognitivesecurity.agency/.well-known/security.txt)
-or the [Contact page](contact/index.html#security-title). An agency security
-email is not active yet; do not send sensitive material to an unverified
-address.
+For sensitive reports, email **`security@cognitivesecurity.agency`** instead of
+posting publicly. Do not include member data, private keys, or live secrets in
+a public issue. The [security contact record](https://cognitivesecurity.agency/.well-known/security.txt)
+lists both routes; the [Contact page](contact/index.html#security-title) also
+shows the role addresses.
 
 ## Scope
 
