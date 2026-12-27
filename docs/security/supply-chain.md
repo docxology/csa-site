@@ -6,9 +6,10 @@
 - GitHub security features observed 2026-12-26: Dependabot security updates,
   secret scanning, and secret scanning push protection enabled; non-provider
   pattern scanning and validity checks disabled.
-- Recommended branch protection for `main`: require pull requests, at least
-  one review, passing `Site check`, no force pushes, no bypass. Record any
-  deliberate deviation.
+- Branch protection is not enabled on `main` as of 2026-12-26
+  (`gh api repos/docxology/csa-site/branches/main/protection` returned 404).
+  Recommended: require pull requests, at least one review, passing
+  `Site check`, no force pushes, no bypass. Record any deliberate deviation.
 
 ## CI workflow (`Site check`)
 
@@ -30,9 +31,15 @@
   to 6.0.3; and staging validation (`tools/stage_site.py --output _site` plus
   checks that `CNAME`, `.nojekyll`, and `.well-known/security.txt` exist and
   maintainer files do not).
-- `deploy` stages `_site` and uploads only that directory, so the custom
-  domain never serves `docs/`, `tools/`, `tests/`, `scripts/`, `README.md`, or
-  `AGENTS.md`.
+ - `deploy` stages `_site` and uploads only that directory, so the custom
+   domain never serves `docs/`, `tools/`, `tests/`, `scripts/`, `README.md`, or
+   `AGENTS.md`.
+
+Observed 2026-12-26: `Site check` run `52024603783` at revision `2f9e2e4`
+passed `site-check` and `deploy`; GitHub Pages `status` is `built`; live
+checks confirmed seven indexed routes, edition 07 Provenance and
+`assets/invitation.json`, 38/38 release digests, legacy/www redirects, and
+404 responses for maintainer paths.
 
 ## Local gates
 
@@ -72,3 +79,8 @@ manifest hashes, release file set, and seal.
    `/AGENTS.md`) return 404.
 5. Verify the release seal and invitation record on Provenance and compare
    with `assets/release.json` and `assets/invitation.json`.
+
+Deployment record (2026-12-26): revision `2f9e2e4da78ec6652369b48b67083436d0439b8d`,
+run `52024603783`, Pages deployment `8871096445`; all five checks passed,
+including browser verification of 38/38 release files and comparison of the
+private invitation PDF (SHA-256 `878d8de9…75b1bd44`) against the live record.

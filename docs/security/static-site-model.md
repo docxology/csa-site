@@ -23,7 +23,7 @@ Last reviewed 2026-12-26.
 | Invitation record drift from private sidecar | `assets/invitation.json` validated by `check_site.py`; Provenance `<code>` values must match it | Manual update per edition; gate catches mismatch |
 | Wrong invitation values shipped | Tests + gate + private verifier; update procedure in [release-and-verification.md](release-and-verification.md) | Human transcription risk reduced by JSON check |
 | Reader misled by hash | Provenance page explains limits; release record unsigned; no claim of authorship | No signature; TOFU/user judgement |
-| Maintainer files exposed on custom domain | `tools/stage_site.py` stages only reader-facing set + `CNAME` + `.nojekyll`; workflow uploads `_site` | Live exposure fixed after next push/deploy |
+| Maintainer files exposed on custom domain | `tools/stage_site.py` stages only reader-facing set + `CNAME` + `.nojekyll`; workflow uploads `_site` | Mitigated; live-verified 2026-12-26: `/AGENTS.md`, `/docs/README.md`, `/tools/check_site.py`, `/tests/test_site_tools.py` return 404 on the apex |
 | Injection into pages | Static authoring; no user input rendered; CSP meta limits resources to self plus hashed JSON-LD | Meta CSP cannot set `frame-ancestors`/HSTS; GitHub Pages controls headers |
 | Clickjacking | Documented limitation: GitHub Pages does not allow custom headers; no sensitive actions on site | Low impact; no auth/payment/forms |
 | Third-party requests/leaks | No external scripts/fonts/analytics; `referrer` policy `strict-origin-when-cross-origin`; no `target=_blank` links | Outbound links to GitHub reveal origin only |
