@@ -4,7 +4,7 @@
   "algorithm": "sha256",
   "seal_recipe": "SHA-256 of UTF-8 text: for each path sorted ascending, \"<path> <sha256>\\n\"",
   "files": {
-    ".well-known/security.txt": "9932571d6385c6639397d25dfd22dffe63a098c81080a1a60933af2c0dbc44a5",
+    ".well-known/security.txt": "fdde422d14f162a87029b26419d1c80ed4ea19b12677f0d70be45171f558b20a",
     "404.html": "0e81c0de4936466545b24c1b0f7115604789881e38c64bc684efe957d14eaea8",
     "about/index.html": "1d5be7ab7e76ed66131dbff8966fd90f9edad43b99bb43b37149ad1f97b9dc4d",
     "agency/index.html": "858409262677c9dbe1f599d784b5561f4afc4a91858050137b95e6e4a0ebc070",
@@ -36,7 +36,7 @@
     "assets/tetrahedron.svg": "95881d631377350b1cbaf356144b1403316bd7ef3403669b1d5e779e054f3db9",
     "charter/index.html": "9bf21db54f76fdaa781cfd3545a0a860f9c5f6c74484ca55bdd0fd31ff1f6219",
     "cognitive/index.html": "923e92722abf39cef827f53dd13f5b2bfe955c17b790910ee73f79b0bdcc0566",
-    "contact/index.html": "e63a5d4c0f8cee683a48ba0e7309f3737e75fb8b47d178ebd11183d4cccb27fa",
+    "contact/index.html": "051c17e3ef3731bd346d272fdfdd8c5769b17d15e8f8a3f6c2c34d46c7dab8fc",
     "favicon.svg": "958bddbfb68211abfae7b7683a1b758b57f342948d67e4a26a0ea32ee8dc9e12",
     "hardware/index.html": "0e478f07010c9ddd991c3859d0b118f6f78dc5df4c8f9eaf0b925cde9a226b22",
     "index.html": "bb8b9e02934692006d4f470b3bf2f3c4bd4213de49e76d97be7ee85b6b49848e",
@@ -44,11 +44,11 @@
     "projects/index.html": "2e45a0185ca5d9e4947a750db2440661b41d1aff3433d3a4fe07f47a7028a877",
     "provenance/index.html": "46f7e8ddc5e505ad11918364ff69d0f113aae9c71f54ab916fbc932b23849536",
     "robots.txt": "8119023036668390e6926973f6d831a61b2b96084c258d243f94a7c755b2dccc",
-    "security/index.html": "11f22c05d45875b42038115bad815c9da99f5f5733566c9e55f4e4025374d47e",
+    "security/index.html": "5b83f651e8a0ea0643c123ef28eb94eac89e004c803a40bbe10999d3d246ebbb",
     "sitemap.xml": "2ed5ece81f1f47bbd90cb255ee605c2837b78e5959834e32e2e666b4a647e9dd",
     "software/index.html": "47bc3c092b227a9c10d3e76d6c83efeaf967d1c2b4400f08fe4bd37e1fc4008a",
     "styles.css": "9766a8fd47418e278db32f56ee045b518fa91828dfd6e420bc78e66f41ead495",
-    "training/index.html": "783472cde2e56ecba99bc8e8f6308f96777d855e37de99d3db62721eda13962a"
+    "training/index.html": "3684812d86f403db29b56e64f2246d9ab93a8febfd0013428d0b885b80b71b4c"
   },
-  "seal": "dcca0706aad6bf451ebaae469a34bf00748f6117200a05028040cd6c10f61ff8"
+  "seal": "d5188a9a4339abcac1cf912bda49660388348968f1403ed30635965603025c0d"
 }

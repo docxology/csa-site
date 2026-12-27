@@ -4,6 +4,17 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-27
+
+- Publish the four CSA role email routes on Contact (`hello@`, `admin@`,
+  `security@`, `training@` at `cognitivesecurity.agency`) and route sensitive
+  security reports to `security@`.
+- Add `mailto:security@cognitivesecurity.agency` to `.well-known/security.txt`;
+  the site gate now validates both the mailto contact and an apex Contact URL.
+- Update Training, Security, API, maintenance, and security documentation for
+  the role email routes; keep member mailbox details out of the public site.
+- Bump site release metadata to 1.6.0.
+
 ## [1.5.0] - 2026-12-27
 
 - Adopt the tagline **Keep the open seat.** across the site metadata and

@@ -56,6 +56,7 @@ SITEMAP_URLS = tuple(f"{SITE}{page.removesuffix('index.html')}" for page in INDE
 PAGE_URLS = dict(zip(INDEXED_PAGES, SITEMAP_URLS))
 SOCIAL_CARD_URL = f"{SITE}assets/social-card.png"
 SECURITY_TXT_URL = f"{SITE}.well-known/security.txt"
+SECURITY_CONTACT_EMAIL = "mailto:security@cognitivesecurity.agency"
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 INVITATION_RECORD = "assets/invitation.json"
 SECURITY_POLICY_URL = "https://github.com/docxology/csa-site/blob/main/SECURITY.md"
@@ -721,13 +722,20 @@ class SiteCheck:
         if text is None:
             return
         fields = {}
+        contacts = []
         current = None
         for raw_line in text.splitlines():
             line = raw_line.strip()
             if not line or line.startswith("#"):
                 continue
             if raw_line[:1].isspace() and current:
-                fields[current] = f"{fields[current]} {line}".strip()
+                if current == "Contact":
+                    if not contacts:
+                        self.fail(f"{relative}: contact continuation without Contact")
+                    else:
+                        contacts[-1] = f"{contacts[-1]} {line}".strip()
+                else:
+                    fields[current] = f"{fields[current]} {line}".strip()
                 continue
             if ":" not in line:
                 self.fail(f"{relative}: malformed line {raw_line!r}")
@@ -737,19 +745,28 @@ class SiteCheck:
             name = name.strip()
             value = value.strip()
             current = name
-            fields[name] = (
-                f"{fields[name]} {value}".strip() if name in fields else value
-            )
+            if name == "Contact":
+                contacts.append(value)
+            else:
+                fields[name] = (
+                    f"{fields[name]} {value}".strip() if name in fields else value
+                )
         canonical = fields.get("Canonical")
         if canonical != SECURITY_TXT_URL:
             self.fail(
                 f"{relative}: Canonical {canonical!r} must be {SECURITY_TXT_URL!r}"
             )
-        contact = fields.get("Contact")
-        if not contact:
+        if not contacts:
             self.fail(f"{relative}: missing Contact")
-        elif not contact.startswith(SITE):
-            self.fail(f"{relative}: Contact {contact!r} must use {SITE!r}")
+        else:
+            if not any(contact.startswith(SITE) for contact in contacts):
+                self.fail(
+                    f"{relative}: Contact must include a URL using {SITE!r}"
+                )
+            if SECURITY_CONTACT_EMAIL not in contacts:
+                self.fail(
+                    f"{relative}: Contact must include {SECURITY_CONTACT_EMAIL!r}"
+                )
         policy = fields.get("Policy")
         if policy != SECURITY_POLICY_URL:
             self.fail(

@@ -11,8 +11,9 @@ Last reviewed 2026-12-27.
 | Invitation record `assets/invitation.json` + Provenance HTML | Private repo → public site → reader | Gate requires both to match; copied values from the private sidecar |
 | Browser verification | Local file → browser memory | Web Crypto SHA-256; no network upload; 100 MiB limit |
 | Domain/DNS | Registrar/DNS → GitHub Pages | Apex A records, `www` CNAME, ownership TXT, HTTPS enforced |
-| `security.txt` | Reader → reporting channel | Apex canonical URL, policy link, expiry validated by gate |
-| Training requests | Reader → public GitHub Issues or private agreed channel | Public requests through `.github/ISSUE_TEMPLATE/training-request.yml`; private or sensitive requests through another agreed channel such as Signal; public-safety warning in template and on Training/Contact; no site form or field collection |
+| `security.txt` | Reader → reporting channel | Apex canonical URL, `mailto:security@cognitivesecurity.agency`, contact page URL, policy link, expiry validated by gate |
+| Email contact routes | Reader → CSA role mailbox | Four role addresses on `cognitivesecurity.agency` (`hello@`, `admin@`, `security@`, `training@`) exposed as `mailto:` links on Contact and `security@` in `security.txt`; role routes only, no member identities published |
+| Training requests | Reader → public GitHub Issues or role mailbox/private agreed channel | Public requests through `.github/ISSUE_TEMPLATE/training-request.yml`; private or sensitive requests through `training@cognitivesecurity.agency` or another agreed channel such as Signal; public-safety warning in template and on Training/Contact; no site form or field collection |
 
 ## Threat model (site-specific)
 
@@ -29,7 +30,7 @@ Last reviewed 2026-12-27.
 | Clickjacking | Documented limitation: GitHub Pages does not allow custom headers; no sensitive actions on site | Low impact; no auth/payment/forms |
 | Third-party requests/leaks | No external scripts/fonts/analytics; `referrer` policy `strict-origin-when-cross-origin`; no `target=_blank` links | Outbound links to GitHub reveal origin only |
 | Client-side file check reading data | File processed locally only; bounded size; no upload/fetch of chosen file | Browser memory only; Web Crypto required for control |
-| Sensitive data posted in a public training request | Issue template and Training/Contact pages direct public, non-sensitive requests to the repository and private or sensitive requests to another agreed channel such as Signal; no site field collection | Reader may still post private data publicly; CSA must not accept sensitive details in public issues |
+| Sensitive data posted in a public training request | Issue template and Training/Contact pages direct public, non-sensitive requests to the repository and private or sensitive requests to `training@cognitivesecurity.agency` or another agreed channel such as Signal; no site field collection | Reader may still post private data publicly; CSA must not accept sensitive details in public issues |
 
 ## Content Security Policy
 
@@ -73,7 +74,9 @@ No analytics, cookies, local storage, or server logs beyond GitHub Pages
 standard request handling. Browser verification never uploads the chosen file.
 The static site has no forms; public, non-sensitive training requests use an
 external public GitHub issue form whose template warns against private details,
-while private or sensitive requests are directed to another agreed channel such
-as Signal. Outbound links go to
-the public GitHub repository; the referrer policy sends only the origin to
-external sites.
+while private or sensitive requests are directed to
+`training@cognitivesecurity.agency` or another agreed channel such as Signal.
+Contact publishes four role email addresses; opening a mailto link leaves the
+site for the reader's mail client, and the site collects no message data.
+Outbound links go to the public GitHub repository; the referrer policy sends
+only the origin to external sites.

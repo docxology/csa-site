@@ -21,11 +21,11 @@ uv run --no-project --with pyyaml==6.0.3 python scripts/render_manuscript.py --c
 | Site tools/tests (seal, deploy set, staging, invitation record) | `python3 -m unittest discover -s tests -v` |
 | Documentation links and edition consistency | `tests/test_docs_links.py` (run by the suite) |
 | Release seal freshness | `tools/seal_site.py` then `git diff --exit-code assets/release.json` |
-| Site gate | `tools/check_site.py` (pages, links, metadata, canonical/sharing/JSON-LD, CSP JSON-LD hashes, referrer policy, CNAME, `.nojekyll`, 404 links, manifest hashes, seal, sitemap, robots, security.txt Policy, invitation record) |
+| Site gate | `tools/check_site.py` (pages, links, metadata, canonical/sharing/JSON-LD, CSP JSON-LD hashes, referrer policy, CNAME, `.nojekyll`, 404 links, manifest hashes, seal, sitemap, robots, security.txt contacts and Policy, invitation record) |
 | Deploy staging | `tools/stage_site.py --output _site` copies only reader-facing files plus `CNAME`, `.nojekyll`, and `assets/release.json` |
 | Browser scripts | `node --check assets/guide.js assets/marks-ui.js` |
 | Manuscript | `docs/manuscript/config.yaml` lists the four existing placeholder-free sections |
-| Versioning | `1.5.0` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
+| Versioning | `1.6.0` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
 | CI/deploy | `.github/workflows/site-check.yml` pins actions to SHAs, runs these checks, stages `_site`, and deploys only after success |
 
 ## Expected results

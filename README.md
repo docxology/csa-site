@@ -12,7 +12,7 @@ The public site introduces CSA through a fourfold view of cognitive security—*
 - [About](about/index.html) covers the network, founder, participation, and public record.
 - [Charter](charter/index.html) summarizes the working draft of the founding charter, including the fourfold research scope.
 - [Provenance](provenance/index.html) publishes the release record, the founding invitation record, and file verification.
-- [Contact](contact/index.html) points to the public issue tracker and explains how to respond to an invitation.
+- [Contact](contact/index.html) lists the four CSA role email addresses, points to the public issue tracker, and explains how to respond to an invitation.
 
 [404.html](404.html) handles unknown addresses. It links with absolute URLs so it resolves at any depth on the host.
 
@@ -39,7 +39,7 @@ python3 tools/seal_site.py
 python3 tools/check_site.py
 ```
 
-`tools/seal_site.py` writes `assets/release.json`; edit the page or asset and reseal rather than editing the record. `tools/check_site.py` checks required pages, local links and fragments, unique IDs, one `aria-current` per indexed page, head metadata and apex canonical, sharing and JSON-LD URLs, CSP JSON-LD hashes and referrer policy, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact record (including Policy), the invitation record in `assets/invitation.json` against the Provenance page, and staged deploy file tests. The `Site check` workflow also syntax-checks the browser scripts and maintainer tools before deploying.
+`tools/seal_site.py` writes `assets/release.json`; edit the page or asset and reseal rather than editing the record. `tools/check_site.py` checks required pages, local links and fragments, unique IDs, one `aria-current` per indexed page, head metadata and apex canonical, sharing and JSON-LD URLs, CSP JSON-LD hashes and referrer policy, the `CNAME` value, the `.nojekyll` marker, apex-origin 404 links, manifest hashes, the release file set and seal, the sitemap URLs and `lastmod` dates, `robots.txt`, the security contact record (including contacts and Policy), the invitation record in `assets/invitation.json` against the Provenance page, and staged deploy file tests. The `Site check` workflow also syntax-checks the browser scripts and maintainer tools before deploying.
 
 ## Documentation
 
