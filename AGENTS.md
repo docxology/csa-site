@@ -19,6 +19,7 @@ Security invariants:
 - Update `assets/invitation.json` and the Provenance `<code>` values together when a new invitation edition is issued; the gate rejects mismatches.
 - The deploy workflow uploads only the staged file set from `tools/stage_site.py`; never stage `docs/`, `tools/`, `tests/`, scripts, or `AGENTS.md`.
 - GitHub Actions stay pinned to full commit SHAs with least-privilege job permissions.
+- `main` is protected: changes merge through a pull request with a passing `site-check`; direct pushes, force pushes, deletions, and merge commits are rejected. Review is not required while `docxology` is the sole collaborator.
 
 GitHub Pages serves `https://cognitivesecurity.agency/` with HTTPS enforced. Keep the root [`CNAME`](CNAME) and use the apex for canonical links, sharing metadata, JSON-LD, sitemap and robots URLs, and the security contact record. Preserve the existing QR payloads and their matching redirects from `https://docxology.github.io/csa-site/`. The [custom domain cutover](docs/site-maintenance.md#custom-domain-cutover) records the active DNS settings and verification steps.
 

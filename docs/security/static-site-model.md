@@ -17,7 +17,7 @@ Last reviewed 2026-12-26.
 
 | Threat | Mitigation | Residual |
 | --- | --- | --- |
-| Defacement via unreviewed change | Local gate + tests + CI before deploy; deploy only on `main`; branch protection enabled 2026-12-26 (strict required `site-check`, admins included, linear history, no force pushes/deletions; PR review deferred while sole collaborator) | A compromised maintainer/account can still change files |
+| Defacement via unreviewed change | Local gate + tests + CI before deploy; deploy only on `main`; branch protection enabled 2026-12-26 (strict required `site-check`, admins included, linear history, direct pushes/force pushes/deletions blocked; changes via PR; review deferred while sole collaborator) | A compromised maintainer/account can still change files |
 | Malicious dependency / action tag hijack | Actions pinned to full commit SHAs; least-privilege job permissions; no secrets exposed to PRs | GitHub platform compromise out of scope |
 | Stale or hand-edited release record | `seal_site.py` regenerates; `check_site.py` + CI `git diff --exit-code` reject drift | — |
 | Invitation record drift from private sidecar | `assets/invitation.json` validated by `check_site.py`; Provenance `<code>` values must match it | Manual update per edition; gate catches mismatch |

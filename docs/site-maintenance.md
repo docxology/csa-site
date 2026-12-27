@@ -82,7 +82,11 @@ page's CSP `script-src` meta value. In the browser, the console should show no
 CSP violations after the change.
 
 The `Site check` workflow runs both commands on every pull request and push to
-`main`. It also syntax-checks the browser scripts with `node --check`, compiles
+`main`. Branch protection requires the `site-check` check before merging,
+blocks direct pushes, force pushes, deletions, and merge commits on `main`, and
+requires linear history; open a pull request and merge only after `site-check`
+passes (review is not required while `docxology` is the sole collaborator). The
+workflow also syntax-checks the browser scripts with `node --check`, compiles
 the maintainer tools, pins PyYAML 6.0.3 for the manuscript checks, and validates
 the staged `_site` file set (required marker files present, maintainer files
 absent). The deploy job runs only on `main`, only after `site-check`, and
@@ -103,7 +107,8 @@ run the gate; the public record must match the private invitation sidecar.
 
 GitHub Pages publishes the root of `main` at
 [cognitivesecurity.agency](https://cognitivesecurity.agency/). The `Site check`
-workflow runs on every pull request and push to `main`; its `deploy` job stages
+workflow runs on every pull request, and branch protection requires `site-check`
+before merge. After a change reaches `main`, the workflow's `deploy` job stages
 and uploads the reader-facing set and runs only when `site-check` succeeds.
 Keep **Settings > Pages > Source** set to **GitHub Actions** so the legacy
 branch builder cannot publish an ungated commit. The root [`CNAME`](../CNAME)
