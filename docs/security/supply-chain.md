@@ -5,11 +5,13 @@
 - Public repository `docxology/csa-site`; default branch `main`.
 - GitHub security features observed 2026-12-26: Dependabot security updates,
   secret scanning, and secret scanning push protection enabled; non-provider
-  pattern scanning and validity checks disabled.
-- Branch protection is not enabled on `main` as of 2026-12-26
-  (`gh api repos/docxology/csa-site/branches/main/protection` returned 404).
-  Recommended: require pull requests, at least one review, passing
-  `Site check`, no force pushes, no bypass. Record any deliberate deviation.
+  pattern scanning and validity checks remain disabled (PATCH returned
+  `disabled`).
+- Branch protection is enabled on `main` as of 2026-12-26: strict required
+  `site-check` check from GitHub Actions (app 15368), admins included, linear
+  history required, force pushes and deletions blocked. Pull-request review is
+  not required while `docxology` is the sole collaborator; enable a required
+  review when a second maintainer is added.
 
 ## CI workflow (`Site check`)
 

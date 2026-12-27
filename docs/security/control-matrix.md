@@ -14,6 +14,6 @@ Status as of 2026-12-26. Evidence commands from the repository root.
 | S-08 | Security.txt canonical/contact/policy/expiry validated | Implemented | `check_security` in `tools/check_site.py` |
 | S-09 | Tests cover seal, staging, and invitation record | Implemented | `python3 -m unittest discover -s tests -v` |
 | S-10 | Release/manuscript/version checks run in CI | Implemented | workflow steps; PyYAML 6.0.3 pinned |
-| S-11 | Branch protection on `main` | Not enabled as of 2026-12-26 (API returned “Branch not protected”); recommended | `gh api repos/docxology/csa-site/branches/main/protection`; GitHub settings |
+| S-11 | Branch protection on `main` | Enabled 2026-12-26: strict required `site-check` (GitHub Actions app 15368), enforce admins, linear history, no force pushes/deletions; PR review deferred (sole collaborator) | `gh api repos/docxology/csa-site/branches/main/protection` |
 | S-12 | Live post-deploy route and maintainer-path 404 checks | Verified 2026-12-26 at revision `2f9e2e4`: seven indexed routes 200 with canonical/CSP/referrer; nested 404; maintainer paths 404; Provenance 38/38 and local invitation digest match | `docs/site-maintenance.md#verify-the-published-route` |
 | S-13 | Response headers (HSTS, X-Frame-Options, frame-ancestors) | Not configurable on GitHub Pages; documented limitation | `docs/security/static-site-model.md` |
