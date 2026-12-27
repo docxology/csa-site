@@ -1,13 +1,13 @@
 # Cognitive Security Agency public site
 
-The public site introduces CSA through a fourfold view of cognitive security—**Syntax, Semantics, Pragmatics, and Spirit**: **Say, Mean, Do, and Be**. The tagline is **The tetrahedron keeps an open seat.** The four registers form a tetrahedron held by provenance, integrity, and coherence; Spirit is the open seat. GitHub Pages serves thirteen indexed pages and a shared 404 page at [cognitivesecurity.agency](https://cognitivesecurity.agency/).
+The public site introduces CSA through a fourfold view of cognitive security—**Syntax, Semantics, Pragmatics, and Spirit**: **Say, Mean, Do, and Be**. The tagline is **Keep the open seat.** The four registers form a tetrahedron held by provenance, integrity, and coherence; Spirit is the open seat. GitHub Pages serves thirteen indexed pages and a shared 404 page at [cognitivesecurity.agency](https://cognitivesecurity.agency/).
 
 - [Overview](index.html) is the entry point: the fourfold view, three lenses, a bridge example, projects, public marks, and participation.
 - [Cognitive](cognitive/index.html) shows how attention, memory, inference, and judgment work under pressure.
 - [Security](security/index.html) maps threats and defenses across the four registers and says what security is not.
 - [Agency](agency/index.html) explains the capacity to speak, understand, act, refuse, and leave.
 - [Projects](projects/index.html) is the hub for [Software](software/index.html), [Hardware](hardware/index.html), and [Training](training/index.html).
-- [Training](training/index.html) is in public preparation, with a public request path for study guides, peer reading sessions, workshops, and field practice.
+- [Training](training/index.html) is in public preparation; public requests for study guides, peer reading sessions, workshops, and field practice go through the repository issue form, and private or sensitive requests through another agreed channel such as Signal.
 - [Method](method/index.html) presents the fourfold method, the five checks, the cross-cutting threads, and a worked warning.
 - [About](about/index.html) covers the network, founder, participation, and public record.
 - [Charter](charter/index.html) summarizes the working draft of the founding charter, including the fourfold research scope.
@@ -18,7 +18,7 @@ The public site introduces CSA through a fourfold view of cognitive security—*
 
 Every page header uses the same seven-item navigation: **Cognitive**, **Security**, **Agency**, **Projects** (a direct link to `/projects/` beside a native `<details>` toggle with All projects, Software, Hardware, and Training), **Method**, **About**, and **Provenance**. The footer links to Participation, Charter, Provenance, Contact, and the GitHub repository. Each indexed page marks exactly one current link with `aria-current="page"`; the home page marks its identity link, while Charter and Contact mark their footer links.
 
-The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The Projects link opens `/projects/`; its adjacent native HTML `<details>` toggle opens the project menu and needs no script. Training requests open a public GitHub issue form defined in `.github/ISSUE_TEMPLATE/training-request.yml`; `.github/` is repository metadata and is never served. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Each page also carries a Content-Security-Policy meta tag (self-only resources plus hashes for the page's JSON-LD block) and a `strict-origin-when-cross-origin` referrer policy, both verified by the site gate. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
+The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The Projects link opens `/projects/`; its adjacent native HTML `<details>` toggle opens the project menu and needs no script. Public, non-sensitive training requests open a public GitHub issue form defined in `.github/ISSUE_TEMPLATE/training-request.yml`; private or sensitive requests go through another agreed channel such as Signal; `.github/` is repository metadata and is never served. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Each page also carries a Content-Security-Policy meta tag (self-only resources plus hashes for the page's JSON-LD block) and a `strict-origin-when-cross-origin` referrer policy, both verified by the site gate. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
 
 ## Hosting and the custom domain
 
@@ -72,16 +72,16 @@ The generator verifies the template commit and the release archive before it run
 
 ## Founding invitation record
 
-Provenance publishes the `CSA-INV-2026-08` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
+Provenance publishes the `CSA-INV-2026-09` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
 
-- Edition: `CSA-INV-2026-08`
-- Document ID: `3e5c3386578761901005ce628e6d7e34`
-- Source SHA-256: `57a061651236379a856a3bc064528a62f81c24ec9d1add402f0e2cc29e714b8f`
-- Final PDF SHA-256: `ea90dcc71b2451246e74cfe0256d0a7a31569319f531f329d0daacda9f5c3d61`
-- Scan sheet SHA-256: `a08e93b8bd75bb7a3f33720ea43813d8a222f7866c01528d78ee555d706c28a3`
-- Timestamp: `2026-12-27 03:31:09 UTC`
+- Edition: `CSA-INV-2026-09`
+- Document ID: `ff53f90d21bd20fbdbe1bda81e2dbe5e`
+- Source SHA-256: `a7ee30ceca0e85c7ce1956b117fef43a42c0e09414c6ca1901295ab3e5881749`
+- Final PDF SHA-256: `aaba5561face9d98162de250a6af2401605173089ec545150032fec8341e112c`
+- Scan sheet SHA-256: `52067d1cea88d903dc54dd8a82d4634b18789c115f634424230480c4e7831c55`
+- Timestamp: `2026-12-27 18:44:47 UTC`
 
-Edition 08 supersedes edition 07 and carries the Signal channel and apex-domain marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
+Edition 09 supersedes edition 08 and adopts the **Keep the open seat.** tagline and fourfold framing while retaining the single Signal channel model, apex-domain links, and marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
 
 ## License and citation
 
