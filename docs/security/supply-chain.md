@@ -9,9 +9,10 @@
   `disabled`).
 - Branch protection is enabled on `main` as of 2026-12-26: strict required
   `site-check` check from GitHub Actions (app 15368), admins included, linear
-  history required, force pushes and deletions blocked. Pull-request review is
-  not required while `docxology` is the sole collaborator; enable a required
-  review when a second maintainer is added.
+  history required, direct pushes/force pushes/deletions blocked. Changes merge
+  through a pull request after `site-check` passes. Pull-request review is not
+  required while `docxology` is the sole collaborator; enable a required review
+  when a second maintainer is added.
 
 ## CI workflow (`Site check`)
 
