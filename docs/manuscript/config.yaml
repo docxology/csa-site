@@ -1,7 +1,7 @@
 paper:
   title: Publishing the Cognitive Security Agency public site
   subtitle: Static-site maintenance and reproducible archival
-  version: 1.2.0
+  version: 1.3.0
 authors:
 - name: Cognitive Security Agency
 publication:

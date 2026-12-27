@@ -25,13 +25,13 @@ uv run --no-project --with pyyaml==6.0.3 python scripts/render_manuscript.py --c
 | Deploy staging | `tools/stage_site.py --output _site` copies only reader-facing files plus `CNAME`, `.nojekyll`, and `assets/release.json` |
 | Browser scripts | `node --check assets/guide.js assets/marks-ui.js` |
 | Manuscript | `docs/manuscript/config.yaml` lists the four existing placeholder-free sections |
-| Versioning | `1.2.0` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
+| Versioning | `1.3.0` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
 | CI/deploy | `.github/workflows/site-check.yml` pins actions to SHAs, runs these checks, stages `_site`, and deploys only after success |
 
 ## Expected results
 
 All commands exit 0; `assets/release.json` is unchanged after resealing; the
-gate reports 8 pages (7 indexed) with all local references, manifest hashes,
+gate reports 14 pages (13 indexed) with all local references, manifest hashes,
 and release files; the staged directory excludes `docs/`, `tools/`, `tests/`,
 and `AGENTS.md` and includes `CNAME`, `.nojekyll`, and
 `.well-known/security.txt`. After deployment, verify the published route as

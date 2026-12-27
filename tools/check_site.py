@@ -38,10 +38,16 @@ SITE_ROOTS = (SITE.rstrip("/"), LEGACY_ROOT)
 
 INDEXED_PAGES = (
     "index.html",
-    "method/index.html",
-    "charter/index.html",
+    "cognitive/index.html",
+    "security/index.html",
+    "agency/index.html",
+    "projects/index.html",
     "software/index.html",
     "hardware/index.html",
+    "training/index.html",
+    "method/index.html",
+    "about/index.html",
+    "charter/index.html",
     "provenance/index.html",
     "contact/index.html",
 )

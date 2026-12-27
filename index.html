@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network.">
+  <meta name="description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network studying Say, Mean, Do, and Be.">
   <meta name="theme-color" content="#000000">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ItJtHngKru+bpkJRsGEYc2RxlR3CfprE0zkcaFdtCnE='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Ld5J6XzzyCAXoqndsccfTyD5E799SF7cJaRzSOIntPs='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cognitive Security Agency">
   <meta property="og:title" content="Cognitive Security Agency">
-  <meta property="og:description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network.">
+  <meta property="og:description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network studying Say, Mean, Do, and Be.">
   <meta property="og:url" content="https://cognitivesecurity.agency/">
   <meta property="og:image" content="https://cognitivesecurity.agency/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Cognitive Security Agency card: a silver orbital ring with a red signal bar on black.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cognitive Security Agency">
-  <meta name="twitter:description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network.">
+  <meta name="twitter:description" content="Judgment under pressure. The Cognitive Security Agency is an invitation-only volunteer network studying Say, Mean, Do, and Be.">
   <meta name="twitter:image" content="https://cognitivesecurity.agency/assets/social-card.png">
   <title>Cognitive Security Agency</title>
   <link rel="canonical" href="https://cognitivesecurity.agency/">
@@ -36,13 +36,17 @@
           "@id": "https://cognitivesecurity.agency/#organization",
           "name": "Cognitive Security Agency",
           "url": "https://cognitivesecurity.agency/",
-          "description": "Judgment under pressure. An invitation-only volunteer network that protects independent judgment.",
+          "description": "Judgment under pressure. An invitation-only volunteer network studying how messages take form, carry meaning, direct action, and shape character.",
           "founder": {
             "@type": "Person",
             "name": "Daniel Ari Friedman"
           },
           "knowsAbout": [
             "cognitive security",
+            "syntax",
+            "semantics",
+            "pragmatics",
+            "spirit",
             "provenance",
             "collective sensemaking"
           ]
@@ -55,13 +59,18 @@
           "inLanguage": "en",
           "publisher": { "@id": "https://cognitivesecurity.agency/#organization" },
           "hasPart": [
-            { "@type": "WebPage", "name": "Overview", "url": "https://cognitivesecurity.agency/" },
-            { "@type": "WebPage", "name": "Method", "url": "https://cognitivesecurity.agency/method/" },
-            { "@type": "WebPage", "name": "Charter", "url": "https://cognitivesecurity.agency/charter/" },
+            { "@type": "WebPage", "name": "Cognitive", "url": "https://cognitivesecurity.agency/cognitive/" },
+            { "@type": "WebPage", "name": "Security", "url": "https://cognitivesecurity.agency/security/" },
+            { "@type": "WebPage", "name": "Agency", "url": "https://cognitivesecurity.agency/agency/" },
+            { "@type": "CollectionPage", "name": "Projects", "url": "https://cognitivesecurity.agency/projects/" },
             { "@type": "WebPage", "name": "Software", "url": "https://cognitivesecurity.agency/software/" },
             { "@type": "WebPage", "name": "Hardware", "url": "https://cognitivesecurity.agency/hardware/" },
-            { "@type": "ContactPage", "name": "Contact", "url": "https://cognitivesecurity.agency/contact/" },
-            { "@type": "WebPage", "name": "Provenance", "url": "https://cognitivesecurity.agency/provenance/" }
+            { "@type": "WebPage", "name": "Training", "url": "https://cognitivesecurity.agency/training/" },
+            { "@type": "WebPage", "name": "Method", "url": "https://cognitivesecurity.agency/method/" },
+            { "@type": "AboutPage", "name": "About", "url": "https://cognitivesecurity.agency/about/" },
+            { "@type": "WebPage", "name": "Charter", "url": "https://cognitivesecurity.agency/charter/" },
+            { "@type": "WebPage", "name": "Provenance", "url": "https://cognitivesecurity.agency/provenance/" },
+            { "@type": "ContactPage", "name": "Contact", "url": "https://cognitivesecurity.agency/contact/" }
           ]
         }
       ]
@@ -73,14 +82,23 @@
 
   <header class="site-header">
     <div class="shell site-header__inner">
-      <a class="site-identity" href="#top">Cognitive Security Agency</a>
+      <a class="site-identity" href="./" aria-current="page">Cognitive Security Agency</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="./" aria-current="page">Overview</a>
+        <a href="cognitive/">Cognitive</a>
+        <a href="security/">Security</a>
+        <a href="agency/">Agency</a>
+        <details class="nav-projects">
+          <summary>Projects</summary>
+          <div class="site-nav__menu" aria-label="Projects">
+            <a href="projects/">All projects</a>
+            <a href="software/">Software</a>
+            <a href="hardware/">Hardware</a>
+            <a href="training/">Training</a>
+          </div>
+        </details>
         <a href="method/">Method</a>
-        <a href="software/">Software</a>
-        <a href="hardware/">Hardware</a>
+        <a href="about/">About</a>
         <a href="provenance/">Provenance</a>
-        <a href="contact/">Contact</a>
       </nav>
     </div>
   </header>
@@ -94,9 +112,9 @@
             <span>Cognitive Security</span>
             <span>Agency</span>
           </h1>
-          <p>We’re a volunteer network studying how people check sources and make decisions under pressure.</p>
+          <p>A volunteer network studying how messages take form, carry meaning, direct action, and shape character—and how to keep judgment free under pressure.</p>
           <div class="actions">
-            <a class="button" href="method/">Read the method</a>
+            <a class="button" href="method/">Read the fourfold method</a>
             <a class="inline-link scan-link" href="provenance/">Scan and verify</a>
           </div>
         </div>
@@ -107,62 +125,136 @@
       </div>
     </section>
 
-    <section class="shell section-inner divided" id="about" aria-labelledby="about-title">
+    <section class="shell section-inner divided" id="fourfold" aria-labelledby="fourfold-title">
       <div class="section-lead">
-        <span class="eyebrow">01 / Method</span>
-        <h2 id="about-title">What cognitive security protects</h2>
-        <p>When accounts conflict, how do you decide what to believe? Cognitive security protects your ability to focus, reconstruct what happened, and change course as evidence emerges.</p>
+        <span class="eyebrow">01 / Fourfold view</span>
+        <h2 id="fourfold-title">Say, Mean, Do, Be</h2>
+        <p>Cognitive security works at four registers at once: form, meaning, action, and character. Miss one, and a defense will not hold.</p>
+      </div>
+      <div class="fourfold">
+        <article class="fourfold__item" aria-labelledby="home-syntax-title">
+          <span class="fourfold__ordinal">01 / Syntax</span>
+          <h3 class="fourfold__title" id="home-syntax-title"><a href="method/#syntax">Say</a></h3>
+          <span class="fourfold__pair">What is formed?</span>
+          <p class="fourfold__question">What reached you?</p>
+          <p class="fourfold__body">Words, images, order, omission, and interface cues direct attention before meaning settles. Inspect the carrier and what it made easy to miss.</p>
+        </article>
+        <article class="fourfold__item" aria-labelledby="home-semantics-title">
+          <span class="fourfold__ordinal">02 / Semantics</span>
+          <h3 class="fourfold__title" id="home-semantics-title"><a href="method/#semantics">Mean</a></h3>
+          <span class="fourfold__pair">What does it claim?</span>
+          <p class="fourfold__question">What does it mean here?</p>
+          <p class="fourfold__body">Meaning depends on context and evidence. Separate observation from retelling, compare readings, and name what would change your mind.</p>
+        </article>
+        <article class="fourfold__item" aria-labelledby="home-pragmatics-title">
+          <span class="fourfold__ordinal">03 / Pragmatics</span>
+          <h3 class="fourfold__title" id="home-pragmatics-title"><a href="method/#pragmatics">Do</a></h3>
+          <span class="fourfold__pair">What does it do?</span>
+          <p class="fourfold__question">What does it ask of you?</p>
+          <p class="fourfold__body">Messages warn, sell, coordinate, and provoke. Ask what action is invited, who acts and benefits, and who can correct the record.</p>
+        </article>
+        <article class="fourfold__item" aria-labelledby="home-spirit-title">
+          <span class="fourfold__ordinal">04 / Spirit</span>
+          <h3 class="fourfold__title" id="home-spirit-title"><a href="method/#spirit">Be</a></h3>
+          <span class="fourfold__pair">What does it form?</span>
+          <p class="fourfold__question">What do we become?</p>
+          <p class="fourfold__body">Every message shapes trust, identity, care, and the willingness to disagree. Ask whether it leaves room for dignity and independent judgment.</p>
+        </article>
+      </div>
+      <div class="actions">
+        <a class="button" href="method/">Explore the fourfold method</a>
+        <a class="inline-link" href="method/#checks">Try the five checks</a>
+      </div>
+    </section>
+
+    <section class="shell section-inner divided" id="domains" aria-labelledby="domains-title">
+      <div class="section-lead">
+        <span class="eyebrow">02 / Three lenses</span>
+        <h2 id="domains-title">One practice, three lenses</h2>
+        <p>The same fourfold shows up in how we think, what we protect, and what we are still able to do.</p>
       </div>
       <div class="registers">
-        <a href="method/#register-syntax-title">
-          <span class="eyebrow">01 / Form</span>
-          <h3>Syntax</h3>
-          <p>What did the message emphasize, and what did it leave out?</p>
+        <a href="cognitive/">
+          <span class="eyebrow">01 / Mind</span>
+          <h3>Cognitive</h3>
+          <p>How attention, memory, inference, and judgment work under pressure.</p>
         </a>
-        <a href="method/#register-provenance-title">
-          <span class="eyebrow">02 / Source</span>
-          <h3>Provenance</h3>
-          <p>Who saw it firsthand? Can you trace the claim back to them?</p>
+        <a href="security/">
+          <span class="eyebrow">02 / Protection</span>
+          <h3>Security</h3>
+          <p>How form, meaning, action, and character are defended—and what security is not.</p>
         </a>
-        <a href="method/#register-semantics-title">
-          <span class="eyebrow">03 / Meaning</span>
-          <h3>Semantics</h3>
-          <p>What does the evidence mean for the decision you face?</p>
+        <a href="agency/">
+          <span class="eyebrow">03 / Capacity</span>
+          <h3>Agency</h3>
+          <p>How people keep the capacity to speak, understand, decide, refuse, and leave.</p>
         </a>
       </div>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
       <div class="shell section-inner divided">
-        <span class="eyebrow">02 / Example</span>
-        <h2 id="work-title">Across time</h2>
+        <span class="eyebrow">03 / Example</span>
+        <h2 id="work-title">One warning, four ways</h2>
+        <p class="work__intro">A bridge closure is a message, a context, an action, and a relationship—all at once.</p>
         <div class="work__topics">
           <article class="topic" aria-labelledby="past-title">
-            <p class="topic__era">Past</p>
-            <h3 id="past-title">Who saw it?</h3>
-            <p>A neighbor warns that the bridge is closed. You ask who saw it firsthand before passing on the warning.</p>
+            <p class="topic__era">Say / Syntax</p>
+            <h3 id="past-title">What exactly was said?</h3>
+            <p>A neighbor says the bridge is closed. Which bridge, which direction, for whom? A screenshot may crop the notice and drop its date.</p>
           </article>
           <article class="topic" aria-labelledby="present-title">
-            <p class="topic__era">Present</p>
-            <h3 id="present-title">Is the footage current?</h3>
-            <p>Old footage of the closed bridge resurfaces during a storm. You check its date and location before rerouting.</p>
+            <p class="topic__era">Mean / Semantics</p>
+            <h3 id="present-title">What does it mean now?</h3>
+            <p>Old storm footage may circulate with a current warning. Trace the latest notice and separate what was observed from what is being repeated.</p>
           </article>
           <article class="topic" aria-labelledby="future-title">
-            <p class="topic__era">Future</p>
-            <h3 id="future-title">Who approves the detour?</h3>
-            <p>An AI assistant proposes a detour. You review the closure notice it cites before authorizing the route change.</p>
+            <p class="topic__era">Do / Pragmatics</p>
+            <h3 id="future-title">Who is doing what?</h3>
+            <p>A warning asks you to reroute or pass it on. Ask who authorizes the detour, what action is requested, and how a correction travels.</p>
+          </article>
+          <article class="topic" aria-labelledby="spirit-title">
+            <p class="topic__era">Be / Spirit</p>
+            <h3 id="spirit-title">What does it make of us?</h3>
+            <p>Forwarding certainty we have not checked trains speed over care. Waiting, naming uncertainty, and checking first keeps judgment and neighbors intact.</p>
           </article>
         </div>
         <div class="actions">
           <a class="button" href="method/#checks">Try the five checks</a>
-          <a class="inline-link" href="software/">Browse the software</a>
+          <a class="inline-link" href="training/">Practice with Training</a>
         </div>
+      </div>
+    </section>
+
+    <section class="shell section-inner divided" id="projects" aria-labelledby="projects-title">
+      <span class="eyebrow">04 / Projects</span>
+      <h2 id="projects-title">From lens to practice</h2>
+      <p class="work__intro">Projects carry the fourfold into tools, marks, and practice.</p>
+      <div class="project-grid">
+        <a class="project-card" href="software/">
+          <span class="eyebrow">Software</span>
+          <h3>Tools for inspection</h3>
+          <p>Containers, models, analysis, and methods for making messages inspectable and actions accountable.</p>
+          <span class="project-card__meta">Browse projects →</span>
+        </a>
+        <a class="project-card" href="hardware/">
+          <span class="eyebrow">Hardware</span>
+          <h3>Marks in hand</h3>
+          <p>Printable field marks for scanning, verifying, and carrying provenance into a room.</p>
+          <span class="project-card__meta">Print the marks →</span>
+        </a>
+        <a class="project-card" href="training/">
+          <span class="eyebrow">Training</span>
+          <h3>Practice under pressure</h3>
+          <p>Methods and exercises for reading form, tracing meaning, rehearsing action, and building character.</p>
+          <span class="project-card__meta">Study the fourfold →</span>
+        </a>
       </div>
     </section>
 
     <section id="marks" aria-labelledby="marks-title">
       <div class="shell section-inner divided">
-        <span class="eyebrow">03 / Verification</span>
+        <span class="eyebrow">05 / Verification</span>
         <h2 id="marks-title">Public marks</h2>
         <p class="work__intro">Scan to open the site or inspect its release record. The linear barcode encodes the edition. <a class="inline-link" href="hardware/#field-marks">Print the field marks</a>.</p>
         <div class="mark-grid">
@@ -200,6 +292,7 @@
         <a class="source-link" href="#participation">Participation</a>
         <a class="source-link" href="charter/">Charter</a>
         <a class="source-link" href="provenance/">Provenance</a>
+        <a class="source-link" href="contact/">Contact</a>
         <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
       </div>
     </div>

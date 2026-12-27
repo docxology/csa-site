@@ -1,6 +1,6 @@
 # Getting started
 
-The public site introduces CSA and its work across past, present, and future. GitHub Pages serves seven indexed pages and a shared 404 page at cognitivesecurity.agency.
+The public site introduces CSA through the fourfold view of cognitive security—Syntax/Say, Semantics/Mean, Pragmatics/Do, and Spirit/Be. GitHub Pages serves thirteen indexed pages and a shared 404 page at cognitivesecurity.agency.
 
 ## Run the local checks
 

@@ -8,16 +8,18 @@ From the repository root, run:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:8000/`. Check the Overview, Method, Charter, Software,
-Hardware, Provenance, and Contact from this server, plus the 404 page. The
-Overview loads `assets/signal-orbit.webp` and public marks. Method and Software
-load `assets/guide.js`. Hardware and Provenance load `assets/marks-ui.js`. The
-indexed pages should find the shared stylesheet, the favicon, the touch icon,
-and their assets from either preview base. To exercise the legacy project
-prefix locally, serve a directory containing a clean checkout named `csa-site`
-and open `http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel
-for the page and asset responses. The local server also exposes other files in
-its serving directory, so use a directory dedicated to this preview.
+Open `http://127.0.0.1:8000/`. Check the Overview, Cognitive, Security, Agency,
+Projects, Software, Hardware, Training, Method, About, Charter, Provenance, and
+Contact from this server, plus the 404 page. The Overview loads
+`assets/signal-orbit.webp` and public marks. Method and Software load
+`assets/guide.js`. Hardware and Provenance load `assets/marks-ui.js`. The
+Projects dropdown is native `<details>` markup and needs no script. The indexed
+pages should find the shared stylesheet, the favicon, the touch icon, and their
+assets from either preview base. To exercise the legacy project prefix locally,
+serve a directory containing a clean checkout named `csa-site` and open
+`http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel for the
+page and asset responses. The local server also exposes other files in its
+serving directory, so use a directory dedicated to this preview.
 
 To preview exactly what GitHub Pages will deploy, stage and serve `_site`:
 
@@ -33,10 +35,10 @@ These links point to the live host during local preview.
 ## Review navigation and layout
 
 - Start a keyboard-only pass at the top of the page. Tab to **Skip to content**, activate it, and confirm that the focus moves to the main landmark. Tab onward and check that the focused control is visible.
-- Follow the six header links: **Overview**, **Method**, **Software**, **Hardware**, **Provenance**, and **Contact**. Each link opens its page directly. Every indexed page marks exactly one current link with `aria-current="page"`; on Charter the marker is in the footer. The 404 page sets none.
-- Check the footer links to Participation, Charter, Provenance, and the GitHub repository. On Overview, **Scan and verify** opens Provenance, and the `#work` fragment identifies the **Across time** section. The Software page links to its four repository groups. Method links to the Charter and Provenance. Provenance's sections are Release record, Founding invitation, Verify a public file, What a digest proves, and Encoded marks.
+- Follow the header navigation: **Cognitive**, **Security**, **Agency**, **Projects**, **Method**, **About**, and **Provenance**. Open **Projects** and follow **All projects**, **Software**, **Hardware**, and **Training**; the dropdown works with keyboard and closes when the summary is toggled. Every indexed page marks exactly one current link with `aria-current="page"`; on Overview the marker is the identity link, while Charter and Contact mark their footer links. The 404 page sets none.
+- Check the footer links to Participation, Charter, Provenance, Contact, and the GitHub repository. On Overview, **Scan and verify** opens Provenance, `#fourfold` holds **Say, Mean, Do, Be**, and `#work` holds **One warning, four ways**. The Software page links to its four repository groups, now read through Say/Mean/Do/Be. Method links to the Charter and Provenance. Provenance's sections are Release record, Founding invitation, Verify a public file, What a digest proves, and Encoded marks.
 - Test a narrow viewport and a desktop viewport. Check that the heading, navigation, content cards and links stay readable and that the page has no horizontal overflow.
-- Keep one main heading per page and preserve the section headings. The decorative orbital artwork on Overview has an empty `alt` attribute. Its static glitch bands reuse the same asset in [styles.css](../styles.css). Update the image and the bands together if the artwork changes.
+- Keep one main heading per page and preserve the section headings. The decorative orbital artwork on Overview has an empty `alt` attribute. Its static glitch bands reuse the same asset in [styles.css](../styles.css). Update the image and the bands together if the artwork changes. Keep the fourfold vocabulary consistent: Syntax/Say, Semantics/Mean, Pragmatics/Do, Spirit/Be, with provenance as a thread through all four.
 - Confirm every page carries the `strict-origin-when-cross-origin` referrer meta and the Content-Security-Policy meta before scripts and styles; the browser console should show no CSP violations while checking the Method checklist, Software search, Hardware print/invert, and Provenance file/release verification.
 - On Method, mark a check and reset the checklist. On Software, try a repository name, an empty result and clearing the search. All four categories should return.
 - On Provenance, compare an unrelated test file against the invitation. Expect a mismatch. To exercise a match without a private document, substitute the test file digest for the final PDF digest in a local browser test fixture only. Check that choosing a file makes no network request.
@@ -117,7 +119,7 @@ checked by the gate.
 
 After a deployment, check the following.
 
-- All seven indexed pages serve over HTTPS with apex canonical links, sharing
+- All thirteen indexed pages serve over HTTPS with apex canonical links, sharing
   URLs, and JSON-LD site URLs. Check the shared assets and the visible
   Canonical site URL on Provenance; inspect response headers (GitHub Pages
   controls them; meta CSP/referrer are in the HTML).
@@ -126,7 +128,7 @@ After a deployment, check the following.
   timestamp; the release seal matches `assets/release.json`.
 - A nested missing URL returns HTTP 404, and the 404 page’s site links and
   assets resolve on the apex.
-- The [sitemap](https://cognitivesecurity.agency/sitemap.xml) lists the seven
+- The [sitemap](https://cognitivesecurity.agency/sitemap.xml) lists the thirteen
   apex URLs. [Robots.txt](https://cognitivesecurity.agency/robots.txt) allows
   crawling and points to that sitemap. The
   [security contact record](https://cognitivesecurity.agency/.well-known/security.txt)

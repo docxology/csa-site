@@ -4,7 +4,7 @@
 must agree in `pyproject.toml`, the package `__version__` when present,
 `CITATION.cff`, and the newest released `CHANGELOG.md` heading.
 
-Current version: `1.2.0`.
+Current version: `1.3.0`.
 
 Before release: regenerate derived docs, run tests, add release notes under
 `docs/releases/`, and tag only with maintainer authorization. Never move or
