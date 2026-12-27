@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CSA software for encoding, modeling, analysis, and reproducible methods.">
+  <meta name="description" content="Projects: CSA software for forming, interpreting, acting, and practicing—containers, models, analysis, and methods.">
   <meta name="theme-color" content="#000000">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fUFTVPqo8lNAW7PDB0NoIUYfb2/lLCL8weyMjqhOdIE='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ru2FreMNrLZH0a5ItwKbEH0v2reMU6nXZBXAqzHZx/g='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Cognitive Security Agency">
   <meta property="og:title" content="Software | Cognitive Security Agency">
-  <meta property="og:description" content="CSA software for encoding, modeling, analysis, and reproducible methods.">
+  <meta property="og:description" content="Projects: CSA software for forming, interpreting, acting, and practicing—containers, models, analysis, and methods.">
   <meta property="og:url" content="https://cognitivesecurity.agency/software/">
   <meta property="og:image" content="https://cognitivesecurity.agency/assets/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Cognitive Security Agency card: a silver orbital ring with a red signal bar on black.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Software | Cognitive Security Agency">
-  <meta name="twitter:description" content="CSA software for encoding, modeling, analysis, and reproducible methods.">
+  <meta name="twitter:description" content="Projects: CSA software for forming, interpreting, acting, and practicing—containers, models, analysis, and methods.">
   <meta name="twitter:image" content="https://cognitivesecurity.agency/assets/social-card.png">
   <title>Software | Cognitive Security Agency</title>
   <link rel="canonical" href="https://cognitivesecurity.agency/software/">
@@ -33,7 +33,7 @@
       "@type": "WebPage",
       "name": "Software",
       "url": "https://cognitivesecurity.agency/software/",
-      "description": "CSA software for encoding, modeling, analysis, and reproducible methods.",
+      "description": "Projects: CSA software for forming, interpreting, acting, and practicing—containers, models, analysis, and methods.",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -50,12 +50,21 @@
     <div class="shell site-header__inner">
       <a class="site-identity" href="../">Cognitive Security Agency</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="../">Overview</a>
+        <a href="../cognitive/">Cognitive</a>
+        <a href="../security/">Security</a>
+        <a href="../agency/">Agency</a>
+        <details class="nav-projects">
+          <summary>Projects</summary>
+          <div class="site-nav__menu" aria-label="Projects">
+            <a href="../projects/">All projects</a>
+            <a href="../software/" aria-current="page">Software</a>
+            <a href="../hardware/">Hardware</a>
+            <a href="../training/">Training</a>
+          </div>
+        </details>
         <a href="../method/">Method</a>
-        <a href="../software/" aria-current="page">Software</a>
-        <a href="../hardware/">Hardware</a>
+        <a href="../about/">About</a>
         <a href="../provenance/">Provenance</a>
-        <a href="../contact/">Contact</a>
       </nav>
     </div>
   </header>
@@ -64,12 +73,13 @@
     <section class="shell page-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Software</h1>
-        <p>Explore the repositories CSA studies, from document formats to research methods.</p>
+        <p>Tools for making messages inspectable, meanings comparable, and actions accountable.</p>
+        <p class="work__intro">Explore the repositories CSA studies through the fourfold view. Each group is an entry point, not a box; many tools serve more than one register.</p>
         <nav class="actions" aria-label="Repository categories">
-          <a class="inline-link" href="#syntactic">Syntactic</a>
-          <a class="inline-link" href="#semantic">Semantic</a>
-          <a class="inline-link" href="#analytical">Analytical</a>
-          <a class="inline-link" href="#methodological">Methodological</a>
+          <a class="inline-link" href="#syntactic">Say / Syntax</a>
+          <a class="inline-link" href="#semantic">Mean / Semantics</a>
+          <a class="inline-link" href="#analytical">Do / Pragmatics</a>
+          <a class="inline-link" href="#methodological">Be / Practice</a>
         </nav>
         <search id="repository-search" hidden>
           <label for="query">Search repositories</label>
@@ -84,7 +94,9 @@
           </figure>
     </section>
     <section class="shell section-inner divided" id="syntactic" aria-labelledby="syntactic-title">
-      <h2 id="syntactic-title">Syntactic</h2>
+      <span class="eyebrow">01 / Syntax · Say</span>
+      <h2 id="syntactic-title">Form and carriers</h2>
+      <p class="work__intro">Containers, marks, and formats: what can be structured, carried, and checked.</p>
       <ul class="resource-list">
         <li>
           <h3><a href="https://github.com/docxology/docxplus">docxplus</a></h3>
@@ -109,7 +121,9 @@
       </ul>
     </section>
     <section class="shell section-inner divided" id="semantic" aria-labelledby="semantic-title">
-      <h2 id="semantic-title">Semantic</h2>
+      <span class="eyebrow">02 / Semantics · Mean</span>
+      <h2 id="semantic-title">Meaning and models</h2>
+      <p class="work__intro">Ontologies, evidence workspaces, and interpretations: how meaning can be compared and reviewed.</p>
       <ul class="resource-list">
         <li>
           <h3><a href="https://github.com/docxology/p3if">P3IF</a></h3>
@@ -134,7 +148,9 @@
       </ul>
     </section>
     <section class="shell section-inner divided" id="analytical" aria-labelledby="analytical-title">
-      <h2 id="analytical-title">Analytical</h2>
+      <span class="eyebrow">03 / Pragmatics · Do</span>
+      <h2 id="analytical-title">Observation and action</h2>
+      <p class="work__intro">Perception, stimuli, and decision tools: how messages shape attention, judgment, and action.</p>
       <ul class="resource-list">
         <li>
           <h3><a href="https://github.com/docxology/itrace">iTrace</a></h3>
@@ -159,7 +175,9 @@
       </ul>
     </section>
     <section class="shell section-inner divided" id="methodological" aria-labelledby="methodological-title">
-      <h2 id="methodological-title">Methodological</h2>
+      <span class="eyebrow">04 / Spirit · Be</span>
+      <h2 id="methodological-title">Method and practice</h2>
+      <p class="work__intro">Methods, skills, and stewardship: how practitioners and systems keep judgment independent and accountable.</p>
       <ul class="resource-list">
         <li>
           <h3><a href="https://github.com/docxology/codomyrmex">Codomyrmex</a></h3>
@@ -192,6 +210,7 @@
         <a class="source-link" href="../#participation">Participation</a>
         <a class="source-link" href="../charter/">Charter</a>
         <a class="source-link" href="../provenance/">Provenance</a>
+        <a class="source-link" href="../contact/">Contact</a>
         <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
       </div>
     </div>

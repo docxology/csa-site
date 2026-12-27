@@ -4,6 +4,18 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-27
+
+- Reorganize the public site around the fourfold view of cognitive security:
+  Syntax (Say), Semantics (Mean), Pragmatics (Do), and Spirit (Be).
+- Add Cognitive, Security, Agency, Projects, Training, and About pages.
+- Replace the header with Cognitive, Security, Agency, Projects (native
+  `<details>` dropdown for All projects, Software, Hardware, Training), Method,
+  About, and Provenance; add Contact to the footer.
+- Update Method, Charter, Software, Hardware, Overview, and release/gate
+  documentation for the fourfold architecture; preserve existing Software,
+  Hardware, Contact, and Provenance routes and QR payloads.
+
 ## [1.2.0] - 2026-12-26
 
 - Mirror founding invitation edition `CSA-INV-2026-08` in Provenance and

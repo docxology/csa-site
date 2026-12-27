@@ -10,6 +10,7 @@ covers current hosting and legacy redirect checks. The security model is in
 
 | Surface | Behavior and source |
 | --- | --- |
+| Projects dropdown | Native `<details>` / `<summary>` markup in the shared header of every page; no script. Links: All projects, Software, Hardware, Training. |
 | Method checklist and Software search | [guide.js](../../assets/guide.js) updates checklist progress and reset controls on Method, and filters the repository groups on Software. |
 | Hardware field marks | [marks-ui.js](../../assets/marks-ui.js) changes the display polarity and opens the browser print dialog. |
 | Provenance public-file verifier | The browser reads the [marks manifest](../../assets/marks/manifest.json), fetches the selected published artifact, and compares its SHA-256 digest with the manifest. |

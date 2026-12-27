@@ -50,12 +50,21 @@
     <div class="shell site-header__inner">
       <a class="site-identity" href="../">Cognitive Security Agency</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="../">Overview</a>
+        <a href="../cognitive/">Cognitive</a>
+        <a href="../security/">Security</a>
+        <a href="../agency/">Agency</a>
+        <details class="nav-projects">
+          <summary>Projects</summary>
+          <div class="site-nav__menu" aria-label="Projects">
+            <a href="../projects/">All projects</a>
+            <a href="../software/">Software</a>
+            <a href="../hardware/" aria-current="page">Hardware</a>
+            <a href="../training/">Training</a>
+          </div>
+        </details>
         <a href="../method/">Method</a>
-        <a href="../software/">Software</a>
-        <a href="../hardware/" aria-current="page">Hardware</a>
+        <a href="../about/">About</a>
         <a href="../provenance/">Provenance</a>
-        <a href="../contact/">Contact</a>
       </nav>
     </div>
   </header>
@@ -64,8 +73,8 @@
     <section class="shell page-intro" aria-labelledby="page-title">
       <div>
         <h1 id="page-title">Hardware</h1>
-        <p>A printable set of field marks for testing phone cameras and barcode readers.</p>
-        <p class="work__intro">If your scanner struggles with white marks, switch to black on white. The printed sheet always uses black marks.</p>
+        <p>Printable field marks and physical carriers for taking verification off the screen.</p>
+        <p class="work__intro">A printable set of field marks for testing phone cameras and barcode readers. If your scanner struggles with white marks, switch to black on white; the printed sheet always uses black marks.</p>
       </div>
           <figure class="mark">
             <img class="mark__screen" src="../assets/marks/hardware-inverse.png" alt="" loading="lazy">
@@ -73,6 +82,22 @@
             <figcaption><a href="../hardware/">Hardware</a><span>QR · hardware tab</span></figcaption>
           </figure>
     </section>
+    <section class="shell section-inner divided screen-only" id="material" aria-labelledby="material-title">
+      <span class="eyebrow">Material layer</span>
+      <h2 id="material-title">A mark is a claim you can hold</h2>
+      <div class="split">
+        <div class="prose">
+          <p>Hardware is where trust becomes tangible: paper, ink, a screen, a camera, a device in a room. A field mark can carry a URL, an edition, or a digest into a place where the network is not available.</p>
+          <p>The fourfold does not stop at the screen. A printed mark is <strong>said</strong> in a room, <strong>means</strong> something when scanned, <strong>does</strong> something when a reader acts on it, and becomes <strong>trusted only if</strong> the carrier can be checked. Test the marks, inspect their polarity, and compare what a reader sees with the published <a class="inline-link" href="../provenance/">Provenance record</a>.</p>
+        </div>
+        <aside class="side-note" aria-label="Field note">
+          <h3>Field note</h3>
+          <p>Marks are public records, not proof of authorship. A scan opens a page or shows a digest; it does not make the page true.</p>
+          <p>Existing printed marks keep their legacy payloads and redirect to the apex site; see <a class="inline-link" href="../provenance/#payloads">Encoded marks</a>.</p>
+        </aside>
+      </div>
+    </section>
+
     <section class="shell section-inner divided" id="field-marks" aria-labelledby="field-marks-title">
       <h2 id="field-marks-title">Field marks</h2>
       <p class="work__intro screen-only">Scan the first QR code to open the site. The second encodes the artwork’s SHA-256 digest. The barcode identifies the edition.</p>
@@ -111,6 +136,7 @@
         <a class="source-link" href="../#participation">Participation</a>
         <a class="source-link" href="../charter/">Charter</a>
         <a class="source-link" href="../provenance/">Provenance</a>
+        <a class="source-link" href="../contact/">Contact</a>
         <a class="source-link" href="https://github.com/docxology/csa-site" aria-label="Website source on GitHub">GitHub</a>
       </div>
     </div>

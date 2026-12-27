@@ -77,29 +77,65 @@ a { color: inherit; }
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2.4rem);
+  align-items: center;
+  gap: clamp(0.85rem, 2.1vw, 1.8rem);
   font: 400 0.94rem/1.55 var(--mono);
 }
 
-.site-nav a, .source-link {
+.site-nav a, .site-nav summary, .source-link {
   padding-block: 0.2rem;
   color: var(--muted);
   text-decoration: none;
 }
 
-.site-nav a:hover, .source-link:hover, .site-footer .site-identity:hover {
+.site-nav a:hover, .site-nav summary:hover, .source-link:hover, .site-footer .site-identity:hover {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
-:is(.site-nav a, .source-link)[aria-current="page"] {
+:is(.site-nav a, .source-link)[aria-current="page"],
+.nav-projects:has(a[aria-current="page"]) summary {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--red);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.4em;
 }
+
+.nav-projects { position: relative; }
+.site-nav summary {
+  list-style: none;
+  padding-block: 0.2rem;
+  cursor: pointer;
+}
+.site-nav summary::-webkit-details-marker { display: none; }
+.site-nav summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.72em;
+  vertical-align: 0.1em;
+}
+.nav-projects[open] summary { color: var(--ink); }
+.site-nav__menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.7rem);
+  left: 50%;
+  display: grid;
+  min-width: 12.5rem;
+  padding: 0.45rem;
+  border: 1px solid var(--rule);
+  background: #090909;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.55);
+  transform: translateX(-50%);
+}
+.site-nav__menu a {
+  padding: 0.5rem 0.7rem;
+  white-space: nowrap;
+}
+.site-nav__menu a:hover, .site-nav__menu a[aria-current="page"] { background: #141414; }
 
 .hero__inner {
   display: grid;
@@ -685,4 +721,201 @@ h2 {
   .site-header .site-identity { gap: 0.5rem; font-size: 1rem; }
   .site-header .site-identity::before { width: 2rem; height: 2rem; }
   h2 { font-size: 1.8rem; }
+}
+
+/* Fourfold pages and project views */
+.fourfold {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.fourfold__item {
+  min-width: 0;
+  padding: 1.25rem clamp(0.85rem, 1.8vw, 1.5rem) 0 0;
+}
+
+.fourfold__item + .fourfold__item {
+  border-left: 1px solid var(--rule);
+  padding-left: clamp(0.85rem, 1.8vw, 1.5rem);
+}
+
+.fourfold__ordinal {
+  color: var(--red);
+  font: 500 0.8rem/1.5 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.fourfold__title {
+  margin: 0.45rem 0 0.2rem;
+  font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.fourfold__title a { text-decoration: none; }
+.fourfold__title a:hover { color: var(--red); }
+
+.fourfold__pair {
+  color: var(--ink);
+  font: 500 0.84rem/1.5 var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.fourfold__question {
+  margin: 0.8rem 0 0.3rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.fourfold__body {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.fourfold__body + .fourfold__body { margin-top: 0.55rem; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.project-card:hover, .project-card:focus-visible { border-color: var(--red); }
+
+.project-card h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.project-card__meta {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  color: var(--red);
+  font: 500 0.82rem/1.5 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.side-note {
+  border-left: 2px solid var(--red);
+  padding-left: 1.15rem;
+  color: var(--muted);
+}
+
+.side-note h3 {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.side-note p { margin: 0 0 0.8rem; }
+.side-note p:last-child { margin-bottom: 0; }
+
+.prose p {
+  max-width: 68ch;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.prose p:last-child { margin-bottom: 0; }
+
+.callout {
+  max-width: 72ch;
+  margin-top: 1.6rem;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--red);
+  background: #0d0d0d;
+  color: var(--muted);
+}
+
+.callout strong { color: var(--ink); }
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font: 500 0.78rem/1.4 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 60rem) {
+  .site-nav { justify-content: flex-start; }
+  .site-nav__menu {
+    position: static;
+    min-width: 0;
+    margin-top: 0.35rem;
+    box-shadow: none;
+    transform: none;
+  }
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 52rem) {
+  .fourfold { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fourfold__item:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .fourfold__item:nth-child(n + 3) {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 42rem) {
+  .nav-projects { grid-column: 1 / -1; }
+  .site-nav__menu { width: min(100%, 18rem); }
+}
+
+@media (max-width: 32rem) {
+  .fourfold { grid-template-columns: minmax(0, 1fr); }
+  .fourfold__item + .fourfold__item {
+    margin-top: 1rem;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+  }
 }

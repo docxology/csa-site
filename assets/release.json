@@ -5,7 +5,9 @@
   "seal_recipe": "SHA-256 of UTF-8 text: for each path sorted ascending, \"<path> <sha256>\\n\"",
   "files": {
     ".well-known/security.txt": "9932571d6385c6639397d25dfd22dffe63a098c81080a1a60933af2c0dbc44a5",
-    "404.html": "2b111462263a5c8a6ffdd272f036d17f0d383477ba7c3c561fb40e2be83faf20",
+    "404.html": "b66744ccab5bf18eb60a58205a095481d5ba0052992e3c156be6c0a547ebd3ec",
+    "about/index.html": "4106bcdf4527f3c72276728f43d676c9288f18102791382b21dcc5206fea5e5f",
+    "agency/index.html": "c61e2b55e15e25efd62bf144df097512c92cad4b4f720fc36a889bc3c88c735e",
     "apple-touch-icon.png": "87aebe6c9a3b636115206bfcfc870c6532bee229bd706c2c56751c688afa26da",
     "assets/archive/README.md": "cd1919d5930d2be0c474730a987934daf40fc7eebcb52611b239ecbe8ceb0a8d",
     "assets/archive/orbit-identity-csa-site-01.png": "3c655e0a3009fc026c3292d019665c246d7ba3fc1fafffa7fb4d0e1b35ebcdb5",
@@ -31,17 +33,21 @@
     "assets/marks/software.png": "125f96c88e5bcfff88998dcdc394dcf5d67857c338ccc655c602b0d432f43206",
     "assets/signal-orbit.webp": "43b35924984fb255dd9871a54213de8eadc09809dda860bddb3d713e01217343",
     "assets/social-card.png": "769e001271593ba67cc08011af82fcbadddb9c4251ec023cb1dff4a4a6175537",
-    "charter/index.html": "eaef92c3b9df0758533c2ef19c8232d24d52cf2cb6bcf1742b9264183620ab87",
-    "contact/index.html": "45a211d914db6a423dc216e88d325ee0ee75f5f9570f91404ad3285e6b91d873",
+    "charter/index.html": "6f647c39eaf5abcec73afc27ad59b27d74a0a44223f836897bdced987bba16d2",
+    "cognitive/index.html": "df7f8e461c443d7905c7e805f0581e889d60e278c9a4eb1c63fb31c4d9e655ad",
+    "contact/index.html": "cdba17c5ea0f69a32c995169fed76172eb34533ab1ea1a54efd5c5617d5c585e",
     "favicon.svg": "958bddbfb68211abfae7b7683a1b758b57f342948d67e4a26a0ea32ee8dc9e12",
-    "hardware/index.html": "429d8510c479ad82acc4c0ad039681bc19005b852b9a0b4f6bb4a20f2a33b19c",
-    "index.html": "2a823bc59b04a6c43e9625ff8957e1bb1debde8700ecb5ab9f11ea7ba59c9758",
-    "method/index.html": "4f1f7cf4bae97977d73a04ed9045fb63bb539ed04d0e6b2aa567cf9a14483aea",
-    "provenance/index.html": "8b2e78a85b8f508a1e73dbe02bc542e61b7688a9c3043a3d184eca36e300d286",
+    "hardware/index.html": "e34599c518d4f402ddfa3e93a6c1af039a9e9d55ca635396db9848fb19fd98e9",
+    "index.html": "e9b2d2d602ac6c038f12141b97b55406b6eba783cee1a3093503b28259b5fd2b",
+    "method/index.html": "f0c7abff1a464114cadf3e3d31ffa3fc8c9d5490a3eabed84b12c616db47e144",
+    "projects/index.html": "ca9edef3012f61cdc0bb6fcc4ced9c37dee174da81e546d5d990856943f3c829",
+    "provenance/index.html": "0249b78f6922424082fabd2e97a1c3a04246c19c2b631c2d4b704530be741a66",
     "robots.txt": "8119023036668390e6926973f6d831a61b2b96084c258d243f94a7c755b2dccc",
-    "sitemap.xml": "be8edc5cbd8d8868c33745f32a54d260e79d599669f463ccc9a2821597647fc3",
-    "software/index.html": "92b8559beb3cf230347e648e4f8ccebd3820161fa2397fe6f5e4fb7ba0d48deb",
-    "styles.css": "ad92474957b45273f4d63019679694b0723c59e99b742ed2f581e733fd5af046"
+    "security/index.html": "703eec208497fba8ae3ec89d1e20ff015877bbbc4462976f43067e77124dbfcc",
+    "sitemap.xml": "2ed5ece81f1f47bbd90cb255ee605c2837b78e5959834e32e2e666b4a647e9dd",
+    "software/index.html": "9dd41dd47bd9fd6be864c074561e0ccbd5fe27c4d4da5c8e8393aa46b1f65d30",
+    "styles.css": "f214a322763a464a414d69be533f7c3efa4d8ad015daa30d01f5ee2442a7be77",
+    "training/index.html": "aab466eede7911f3cddc0d9526ba19dc6f1bacad3219e022492f58d9640086e1"
   },
-  "seal": "346be049d10721b1a2aa2767b949d7ebd93e599f57bf888fe124be821f9b1341"
+  "seal": "f2bc1b727a97137a389225ad9c73f6ad9e6b510c289ebffa3bedd5743d0509b4"
 }
