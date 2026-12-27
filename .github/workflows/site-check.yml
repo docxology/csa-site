@@ -66,6 +66,7 @@ jobs:
           test ! -e _site/docs
           test ! -e _site/tools
           test ! -e _site/tests
+          test ! -e _site/.github
 
   deploy:
     needs: site-check

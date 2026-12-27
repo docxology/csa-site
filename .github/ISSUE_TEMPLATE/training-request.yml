@@ -1,0 +1,43 @@
+name: Training request
+description: Request a public-preparation study guide, peer reading, workshop, or field practice session.
+title: "[Training request] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include secrets, private member information, unpublished work, or anything you would not want public. A request is not a commitment to attend and does not enroll you in CSA.
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      description: What kind of practice would be useful?
+      options:
+        - Self-guided study guide
+        - Peer reading session
+        - Workshop or tabletop exercise
+        - Field practice
+        - Not sure yet
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic or artifact
+      description: What would you like to practice on? Keep it public-safe.
+      placeholder: A public notice, feed item, document, or AI recommendation
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Group size, timeframe, access needs, or other constraints—without personal or private details.
+      placeholder: What would make this session useful?
+  - type: checkboxes
+    id: public_safety
+    attributes:
+      label: Public-safety check
+      options:
+        - label: I confirm this request contains no secrets, private member information, unpublished work, or personal details that should not be public.
+          required: true

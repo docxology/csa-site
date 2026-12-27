@@ -1,13 +1,14 @@
 # Cognitive Security Agency public site
 
-The public site introduces CSA through a fourfold view of cognitive security—**Syntax, Semantics, Pragmatics, and Spirit**: **Say, Mean, Do, and Be**. GitHub Pages serves thirteen indexed pages and a shared 404 page at [cognitivesecurity.agency](https://cognitivesecurity.agency/).
+The public site introduces CSA through a fourfold view of cognitive security—**Syntax, Semantics, Pragmatics, and Spirit**: **Say, Mean, Do, and Be**. The tagline is **The tetrahedron keeps an open seat.** The four registers form a tetrahedron held by provenance, integrity, and coherence; Spirit is the open seat. GitHub Pages serves thirteen indexed pages and a shared 404 page at [cognitivesecurity.agency](https://cognitivesecurity.agency/).
 
 - [Overview](index.html) is the entry point: the fourfold view, three lenses, a bridge example, projects, public marks, and participation.
 - [Cognitive](cognitive/index.html) shows how attention, memory, inference, and judgment work under pressure.
 - [Security](security/index.html) maps threats and defenses across the four registers and says what security is not.
 - [Agency](agency/index.html) explains the capacity to speak, understand, act, refuse, and leave.
 - [Projects](projects/index.html) is the hub for [Software](software/index.html), [Hardware](hardware/index.html), and [Training](training/index.html).
-- [Method](method/index.html) presents the fourfold method, the five checks, and a worked warning.
+- [Training](training/index.html) is in public preparation, with a public request path for study guides, peer reading sessions, workshops, and field practice.
+- [Method](method/index.html) presents the fourfold method, the five checks, the cross-cutting threads, and a worked warning.
 - [About](about/index.html) covers the network, founder, participation, and public record.
 - [Charter](charter/index.html) summarizes the working draft of the founding charter, including the fourfold research scope.
 - [Provenance](provenance/index.html) publishes the release record, the founding invitation record, and file verification.
@@ -15,9 +16,9 @@ The public site introduces CSA through a fourfold view of cognitive security—*
 
 [404.html](404.html) handles unknown addresses. It links with absolute URLs so it resolves at any depth on the host.
 
-Every page header uses the same seven-item navigation: **Cognitive**, **Security**, **Agency**, **Projects** (a native `<details>` dropdown with All projects, Software, Hardware, and Training), **Method**, **About**, and **Provenance**. The footer links to Participation, Charter, Provenance, Contact, and the GitHub repository. Each indexed page marks exactly one current link with `aria-current="page"`; the home page marks its identity link, while Charter and Contact mark their footer links.
+Every page header uses the same seven-item navigation: **Cognitive**, **Security**, **Agency**, **Projects** (a direct link to `/projects/` beside a native `<details>` toggle with All projects, Software, Hardware, and Training), **Method**, **About**, and **Provenance**. The footer links to Participation, Charter, Provenance, Contact, and the GitHub repository. Each indexed page marks exactly one current link with `aria-current="page"`; the home page marks its identity link, while Charter and Contact mark their footer links.
 
-The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The Projects dropdown uses native HTML `<details>` and needs no script. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Each page also carries a Content-Security-Policy meta tag (self-only resources plus hashes for the page's JSON-LD block) and a `strict-origin-when-cross-origin` referrer policy, both verified by the site gate. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
+The site uses static HTML and CSS. Optional browser scripts add the five-question checklist, repository search, field mark display and printing controls, and SHA-256 verification. The Projects link opens `/projects/`; its adjacent native HTML `<details>` toggle opens the project menu and needs no script. Training requests open a public GitHub issue form defined in `.github/ISSUE_TEMPLATE/training-request.yml`; `.github/` is repository metadata and is never served. The invitation checker compares a local file (up to 100 MiB) with the three published invitation digests in the browser. It never uploads the file. A match confirms the bytes, but cannot authenticate the sender. Each page also carries a Content-Security-Policy meta tag (self-only resources plus hashes for the page's JSON-LD block) and a `strict-origin-when-cross-origin` referrer policy, both verified by the site gate. Serve this directory with any static HTTP server for local development. For example, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open `http://127.0.0.1:8000/`.
 
 ## Hosting and the custom domain
 

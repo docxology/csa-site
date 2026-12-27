@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 600" role="img" aria-labelledby="tetra-title tetra-desc">
+  <title id="tetra-title">The fourfold tetrahedron</title>
+  <desc id="tetra-desc">A tetrahedron with Say, Mean, and Do at three vertices and Be at the fourth vertex, drawn as an open red ring. Provenance, integrity, and coherence label the outer threads that hold the figure together.</desc>
+  <rect width="680" height="600" fill="#000"/>
+  <g fill="none" stroke="#f6f6f6" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+    <path d="M340 100 L105 465 L575 465 Z"/>
+  </g>
+  <g fill="none" stroke="#c2c2c2" stroke-width="1.1" stroke-dasharray="5 8" stroke-linecap="round" opacity="0.58">
+    <path d="M340 330 L340 100"/>
+    <path d="M340 330 L105 465"/>
+    <path d="M340 330 L575 465"/>
+  </g>
+  <g fill="#000">
+    <rect x="165" y="270" width="120" height="24"/>
+    <rect x="396" y="270" width="120" height="24"/>
+    <rect x="270" y="453" width="140" height="24"/>
+  </g>
+  <g fill="#c2c2c2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" letter-spacing="2.2" text-anchor="middle">
+    <text x="225" y="286">PROVENANCE</text>
+    <text x="456" y="286">COHERENCE</text>
+    <text x="340" y="469">INTEGRITY</text>
+  </g>
+  <g fill="#f6f6f6">
+    <circle cx="340" cy="100" r="5"/>
+    <circle cx="105" cy="465" r="5"/>
+    <circle cx="575" cy="465" r="5"/>
+  </g>
+  <circle cx="340" cy="330" r="17" fill="none" stroke="#ee5151" stroke-width="2.2"/>
+  <circle cx="340" cy="330" r="27" fill="none" stroke="#ee5151" stroke-width="0.8" opacity="0.38"/>
+  <g text-anchor="middle">
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" letter-spacing="2.1" fill="#ee5151">
+      <text x="340" y="42">01 / SYNTAX</text>
+      <text x="105" y="510">02 / SEMANTICS</text>
+      <text x="575" y="510">03 / PRAGMATICS</text>
+    </g>
+    <g font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="-1.2" fill="#f6f6f6">
+      <text x="340" y="78">Say</text>
+      <text x="105" y="548">Mean</text>
+      <text x="575" y="548">Do</text>
+    </g>
+  </g>
+  <g text-anchor="start">
+    <text x="374" y="308" fill="#ee5151" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" letter-spacing="2.1">04 / SPIRIT</text>
+    <text x="374" y="342" fill="#f6f6f6" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" letter-spacing="-1.2">Be</text>
+    <text x="374" y="366" fill="#c2c2c2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12.5" letter-spacing="1.6">THE OPEN SEAT</text>
+  </g>
+  <g fill="#c2c2c2" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" letter-spacing="1.6" text-anchor="middle">
+    <text x="340" y="585">FOUR REGISTERS · THREE THREADS · ONE OPEN SEAT</text>
+  </g>
+</svg>

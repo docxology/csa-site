@@ -62,6 +62,7 @@ class SiteReleaseToolTests(unittest.TestCase):
             (root / "assets").mkdir()
             (root / "docs").mkdir()
             (root / "tools").mkdir()
+            (root / ".github" / "ISSUE_TEMPLATE").mkdir(parents=True)
             (root / "index.html").write_text("index", encoding="utf-8")
             (root / "styles.css").write_text("body{}", encoding="utf-8")
             (root / "assets" / "release.json").write_text("{}", encoding="utf-8")
@@ -71,6 +72,7 @@ class SiteReleaseToolTests(unittest.TestCase):
             (root / "docs" / "guide.md").write_text("x", encoding="utf-8")
             (root / "tools" / "tool.py").write_text("x", encoding="utf-8")
             (root / "AGENTS.md").write_text("x", encoding="utf-8")
+            (root / ".github" / "ISSUE_TEMPLATE" / "training-request.yml").write_text("name: Training request\n", encoding="utf-8")
             self.assertEqual(
                 deploy_files(root),
                 [

@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://cognitivesecurity.agency/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cognitive Security Agency card: a silver orbital ring with a red signal bar on black.">
+  <meta property="og:image:alt" content="Cognitive Security Agency card: The tetrahedron keeps an open seat, beside a silver orbital ring with a red signal bar on black.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact | Cognitive Security Agency">
   <meta name="twitter:description" content="Public feedback for the Cognitive Security Agency website.">
@@ -52,15 +52,18 @@
         <a href="../cognitive/">Cognitive</a>
         <a href="../security/">Security</a>
         <a href="../agency/">Agency</a>
-        <details class="nav-projects">
-          <summary>Projects</summary>
-          <div class="site-nav__menu" aria-label="Projects">
-            <a href="../projects/">All projects</a>
-            <a href="../software/">Software</a>
-            <a href="../hardware/">Hardware</a>
-            <a href="../training/">Training</a>
-          </div>
-        </details>
+        <div class="nav-projects">
+          <a href="../projects/">Projects</a>
+          <details class="nav-projects__toggle">
+            <summary aria-label="Projects menu"><span aria-hidden="true">▾</span></summary>
+            <div class="site-nav__menu" aria-label="Projects">
+              <a href="../projects/">All projects</a>
+              <a href="../software/">Software</a>
+              <a href="../hardware/">Hardware</a>
+              <a href="../training/">Training</a>
+            </div>
+          </details>
+        </div>
         <a href="../method/">Method</a>
         <a href="../about/">About</a>
         <a href="../provenance/">Provenance</a>
@@ -86,6 +89,11 @@
     <section class="shell section-inner divided" aria-labelledby="invitations-title">
       <h2 id="invitations-title">Invitations</h2>
       <p class="work__intro">Participation is by invitation. If you received an invitation, reply directly to the person who sent it.</p>
+    </section>
+    <section class="shell section-inner divided" aria-labelledby="training-title">
+      <h2 id="training-title">Training requests</h2>
+      <p class="work__intro">Requests for study guides, peer sessions, or workshops go through the public training request path.</p>
+      <p><a class="inline-link" href="../training/#request">How training requests work</a></p>
     </section>
     <section class="shell section-inner divided" aria-labelledby="security-title">
       <h2 id="security-title">Security reports</h2>

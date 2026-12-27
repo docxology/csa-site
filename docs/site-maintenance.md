@@ -11,11 +11,12 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Open `http://127.0.0.1:8000/`. Check the Overview, Cognitive, Security, Agency,
 Projects, Software, Hardware, Training, Method, About, Charter, Provenance, and
 Contact from this server, plus the 404 page. The Overview loads
-`assets/signal-orbit.webp` and public marks. Method and Software load
-`assets/guide.js`. Hardware and Provenance load `assets/marks-ui.js`. The
-Projects dropdown is native `<details>` markup and needs no script. The indexed
-pages should find the shared stylesheet, the favicon, the touch icon, and their
-assets from either preview base. To exercise the legacy project prefix locally,
+`assets/signal-orbit.webp`, `assets/tetrahedron.svg`, and public marks. Method
+and Software load `assets/guide.js`. Hardware and Provenance load
+`assets/marks-ui.js`. Projects is a direct link beside a native `<details>`
+toggle and needs no script. The indexed pages should find the shared
+stylesheet, the favicon, the touch icon, and their assets from either preview
+base. To exercise the legacy project prefix locally,
 serve a directory containing a clean checkout named `csa-site` and open
 `http://127.0.0.1:8000/csa-site/`. Inspect the browser's Network panel for the
 page and asset responses. The local server also exposes other files in its
@@ -35,10 +36,11 @@ These links point to the live host during local preview.
 ## Review navigation and layout
 
 - Start a keyboard-only pass at the top of the page. Tab to **Skip to content**, activate it, and confirm that the focus moves to the main landmark. Tab onward and check that the focused control is visible.
-- Follow the header navigation: **Cognitive**, **Security**, **Agency**, **Projects**, **Method**, **About**, and **Provenance**. Open **Projects** and follow **All projects**, **Software**, **Hardware**, and **Training**; the dropdown works with keyboard and closes when the summary is toggled. Every indexed page marks exactly one current link with `aria-current="page"`; on Overview the marker is the identity link, while Charter and Contact mark their footer links. The 404 page sets none.
-- Check the footer links to Participation, Charter, Provenance, Contact, and the GitHub repository. On Overview, **Scan and verify** opens Provenance, `#fourfold` holds **Say, Mean, Do, Be**, and `#work` holds **One warning, four ways**. The Software page links to its four repository groups, now read through Say/Mean/Do/Be. Method links to the Charter and Provenance. Provenance's sections are Release record, Founding invitation, Verify a public file, What a digest proves, and Encoded marks.
+- Follow the header navigation: **Cognitive**, **Security**, **Agency**, **Projects**, **Method**, **About**, and **Provenance**. **Projects** opens `/projects/`; its adjacent caret toggles **All projects**, **Software**, **Hardware**, and **Training**; the toggle works with keyboard and closes when activated again. Every indexed page marks exactly one current link with `aria-current="page"`; on Overview the marker is the identity link, while Charter and Contact mark their footer links. The 404 page sets none.
+- Check the footer links to Participation, Charter, Provenance, Contact, and the GitHub repository. On Overview, **Scan and verify** opens Provenance, `#fourfold` holds **Say, Mean, Do, Be** plus the tetrahedron diagram and open-seat explanation, and `#work` holds **One warning, four ways**. The Software page links to its four repository groups, now read through Say/Mean/Do/Be. Method links to the Charter and Provenance and includes the cross-cutting threads section. Provenance's sections are Release record, Founding invitation, Verify a public file, What a digest proves, and Encoded marks.
+- On Training, confirm the public-preparation status and request path: `#request` links to the public GitHub training request form and warns against posting private information. Confirm the issue template exists in `.github/ISSUE_TEMPLATE/training-request.yml` and is absent from the staged `_site` directory.
 - Test a narrow viewport and a desktop viewport. Check that the heading, navigation, content cards and links stay readable and that the page has no horizontal overflow.
-- Keep one main heading per page and preserve the section headings. The decorative orbital artwork on Overview has an empty `alt` attribute. Its static glitch bands reuse the same asset in [styles.css](../styles.css). Update the image and the bands together if the artwork changes. Keep the fourfold vocabulary consistent: Syntax/Say, Semantics/Mean, Pragmatics/Do, Spirit/Be, with provenance as a thread through all four.
+- Keep one main heading per page and preserve the section headings. The decorative orbital artwork on Overview has an empty `alt` attribute. Its static glitch bands reuse the same asset in [styles.css](../styles.css). Update the image and the bands together if the artwork changes. The tetrahedron diagram is a described image with meaningful `alt` text; the social card carries the **The tetrahedron keeps an open seat.** tagline. Keep the fourfold vocabulary consistent: Syntax/Say, Semantics/Mean, Pragmatics/Do, Spirit/Be; provenance, integrity, and coherence are the cross-cutting threads that hold the tetrahedron in place, and Spirit is the open seat.
 - Confirm every page carries the `strict-origin-when-cross-origin` referrer meta and the Content-Security-Policy meta before scripts and styles; the browser console should show no CSP violations while checking the Method checklist, Software search, Hardware print/invert, and Provenance file/release verification.
 - On Method, mark a check and reset the checklist. On Software, try a repository name, an empty result and clearing the search. All four categories should return.
 - On Provenance, compare an unrelated test file against the invitation. Expect a mismatch. To exercise a match without a private document, substitute the test file digest for the final PDF digest in a local browser test fixture only. Check that choosing a file makes no network request.
