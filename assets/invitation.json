@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "edition": "CSA-INV-2026-08",
+  "edition": "CSA-INV-2026-09",
   "source_file": "Invitation-base.pdf",
   "secure_pdf": "CSA-Invitation.pdf",
   "scan_sheet": "CSA-Invitation-scan-sheet.pdf",
-  "document_id": "3e5c3386578761901005ce628e6d7e34",
-  "source_sha256": "57a061651236379a856a3bc064528a62f81c24ec9d1add402f0e2cc29e714b8f",
-  "final_pdf_sha256": "ea90dcc71b2451246e74cfe0256d0a7a31569319f531f329d0daacda9f5c3d61",
-  "scan_sheet_sha256": "a08e93b8bd75bb7a3f33720ea43813d8a222f7866c01528d78ee555d706c28a3",
-  "timestamp": "2026-12-26T19:31:09-08:00",
-  "timestamp_utc": "2026-12-27 03:31:09 UTC",
-  "source_commit": "003664a113ba588b2fde5789b22af0bedb4ef1dc"
+  "document_id": "ff53f90d21bd20fbdbe1bda81e2dbe5e",
+  "source_sha256": "a7ee30ceca0e85c7ce1956b117fef43a42c0e09414c6ca1901295ab3e5881749",
+  "final_pdf_sha256": "aaba5561face9d98162de250a6af2401605173089ec545150032fec8341e112c",
+  "scan_sheet_sha256": "52067d1cea88d903dc54dd8a82d4634b18789c115f634424230480c4e7831c55",
+  "timestamp": "2026-12-27T10:44:47-08:00",
+  "timestamp_utc": "2026-12-27 18:44:47 UTC",
+  "source_commit": "f2067d36e67809240ef63ffe4349849cf77b514f"
 }

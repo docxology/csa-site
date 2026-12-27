@@ -4,6 +4,18 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
+- Adopt the tagline **Keep the open seat.** across the site metadata and
+  regenerated social card, keeping the fourfold tetrahedron framing and Spirit
+  as the open seat.
+- Update Training and Contact copy plus the issue template: public,
+  non-sensitive training requests go through the repository issue form; private
+  or sensitive requests go through another agreed channel such as Signal.
+- Mirror founding invitation edition `CSA-INV-2026-09` in Provenance and
+  `assets/invitation.json`; update current documentation and version metadata
+  to 1.5.0.
+
 ## [1.4.0] - 2026-12-27
 
 - Adopt the tagline **The tetrahedron keeps an open seat.** and present the fourfold as a

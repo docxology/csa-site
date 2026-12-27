@@ -12,7 +12,7 @@ Last reviewed 2026-12-27.
 | Browser verification | Local file → browser memory | Web Crypto SHA-256; no network upload; 100 MiB limit |
 | Domain/DNS | Registrar/DNS → GitHub Pages | Apex A records, `www` CNAME, ownership TXT, HTTPS enforced |
 | `security.txt` | Reader → reporting channel | Apex canonical URL, policy link, expiry validated by gate |
-| Training request issue form | Reader → GitHub Issues (external) | Public-safety warning in `.github/ISSUE_TEMPLATE/training-request.yml` and on Training/Contact; no site form or field collection |
+| Training requests | Reader → public GitHub Issues or private agreed channel | Public requests through `.github/ISSUE_TEMPLATE/training-request.yml`; private or sensitive requests through another agreed channel such as Signal; public-safety warning in template and on Training/Contact; no site form or field collection |
 
 ## Threat model (site-specific)
 
@@ -29,7 +29,7 @@ Last reviewed 2026-12-27.
 | Clickjacking | Documented limitation: GitHub Pages does not allow custom headers; no sensitive actions on site | Low impact; no auth/payment/forms |
 | Third-party requests/leaks | No external scripts/fonts/analytics; `referrer` policy `strict-origin-when-cross-origin`; no `target=_blank` links | Outbound links to GitHub reveal origin only |
 | Client-side file check reading data | File processed locally only; bounded size; no upload/fetch of chosen file | Browser memory only; Web Crypto required for control |
-| Sensitive data posted in a public training request | Issue template and Training/Contact pages warn that the issue is public; request path is external GitHub Issues; no site field collection | Reader may still post private data publicly; CSA must not accept sensitive details in public issues |
+| Sensitive data posted in a public training request | Issue template and Training/Contact pages direct public, non-sensitive requests to the repository and private or sensitive requests to another agreed channel such as Signal; no site field collection | Reader may still post private data publicly; CSA must not accept sensitive details in public issues |
 
 ## Content Security Policy
 
@@ -71,7 +71,9 @@ The 404 page uses absolute apex URLs so it resolves at any depth and sets no
 
 No analytics, cookies, local storage, or server logs beyond GitHub Pages
 standard request handling. Browser verification never uploads the chosen file.
-The static site has no forms; training requests use an external public GitHub
-issue form whose template warns against private details. Outbound links go to
+The static site has no forms; public, non-sensitive training requests use an
+external public GitHub issue form whose template warns against private details,
+while private or sensitive requests are directed to another agreed channel such
+as Signal. Outbound links go to
 the public GitHub repository; the referrer policy sends only the origin to
 external sites.

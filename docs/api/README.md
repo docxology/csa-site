@@ -11,7 +11,7 @@ covers current hosting and legacy redirect checks. The security model is in
 | Surface | Behavior and source |
 | --- | --- |
 | Projects navigation | The shared header links **Projects** directly to `/projects/` beside a native `<details>` toggle; no script. The menu links All projects, Software, Hardware, and Training. |
-| Public training request | The Training page links to a public GitHub issue form defined by [`.github/ISSUE_TEMPLATE/training-request.yml`](../../.github/ISSUE_TEMPLATE/training-request.yml). GitHub hosts the form; the static site collects no field data. The form and page warn against posting private information. |
+| Public training request | The Training page links to a public GitHub issue form defined by [`.github/ISSUE_TEMPLATE/training-request.yml`](../../.github/ISSUE_TEMPLATE/training-request.yml) for public, non-sensitive requests; private or sensitive requests go through another agreed channel such as Signal. GitHub hosts the form; the static site collects no field data. The form and page warn against posting private information. |
 | Method checklist and Software search | [guide.js](../../assets/guide.js) updates checklist progress and reset controls on Method, and filters the repository groups on Software. |
 | Hardware field marks | [marks-ui.js](../../assets/marks-ui.js) changes the display polarity and opens the browser print dialog. |
 | Provenance public-file verifier | The browser reads the [marks manifest](../../assets/marks/manifest.json), fetches the selected published artifact, and compares its SHA-256 digest with the manifest. |
