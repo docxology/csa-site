@@ -4,6 +4,16 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-27
+
+- Mirror founding invitation edition `CSA-INV-2026-11` in Provenance and
+  `assets/invitation.json`; the edition gates full member inboxes on
+  confirmation, discloses that alias mail is visible in the CSA mailbox, names
+  DAF as administrator of the main Signal channel, and states that no one is
+  added to a group automatically.
+- Update invitation record documentation, release seal, and version metadata
+  to 1.8.0.
+
 ## [1.7.0] - 2026-12-27
 
 - Mirror founding invitation edition `CSA-INV-2026-10` in Provenance and
