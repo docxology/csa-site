@@ -9,7 +9,7 @@ The public site introduces CSA through a fourfold view of cognitive security—*
 - [Projects](projects/index.html) is the hub for [Software](software/index.html), [Hardware](hardware/index.html), and [Training](training/index.html).
 - [Training](training/index.html) is in public preparation; public requests for study guides, peer reading sessions, workshops, and field practice go through the repository issue form, and private or sensitive requests through another agreed channel such as Signal.
 - [Method](method/index.html) presents the fourfold method, the five checks, the cross-cutting threads, and a worked warning.
-- [About](about/index.html) covers the network, founder, participation, and public record.
+- [About](about/index.html) covers the network, origins, participation, and public record.
 - [Charter](charter/index.html) summarizes the working draft of the founding charter, including the fourfold research scope.
 - [Provenance](provenance/index.html) publishes the release record, the founding invitation record, and file verification.
 - [Contact](contact/index.html) lists the four CSA role email addresses, points to the public issue tracker, and explains how to respond to an invitation.
@@ -72,16 +72,16 @@ The generator verifies the template commit and the release archive before it run
 
 ## Founding invitation record
 
-Provenance publishes the `CSA-INV-2026-11` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
+Provenance publishes the `CSA-INV-2026-12` record (machine-readable copy in [`assets/invitation.json`](assets/invitation.json)) so a recipient of the privately shared invitation can compare a copy against the site. The published values are:
 
-- Edition: `CSA-INV-2026-11`
-- Document ID: `e9addf11279581722f3e6a1a5adf0fe5`
-- Source SHA-256: `bfb093613866e045573f38a49cc3f9351336a7114c9a2e55a1ce76ab2f5b596c`
-- Final PDF SHA-256: `32e325029939fd60807c06d1729c6bba0b8285273380f7f8fdd8bd7be99f5747`
-- Scan sheet SHA-256: `deb9196c3574026479809d53f52ba2f669061f4c5407ceb81738a0c46d783427`
-- Timestamp: `2026-12-28 00:54:16 UTC`
+- Edition: `CSA-INV-2026-12`
+- Document ID: `964f7d1eb154c5c9af53f678ab7c1841`
+- Source SHA-256: `f84e1be5cc130c75f9fd7f5bbe7c26af44fa1d172e6361a0b82fdbe23a1f00dd`
+- Final PDF SHA-256: `d0f0f26d5cd08b6d45f2478411f41f1a89a5cda832c6d0a31dbbbf7856b2bf3d`
+- Scan sheet SHA-256: `e25c7e0a51b1ccaf98b8723348fc47440652ec06426ca3f175543b2c2dbdf41c`
+- Timestamp: `2026-12-28 01:27:59 UTC`
 
-Edition 11 supersedes edition 10 and gates full member inboxes on confirmation, discloses that alias mail is visible in the CSA mailbox, names DAF as administrator of the main Signal channel, and states that no one is added to a group automatically. It retains the **Keep the open seat.** tagline, fourfold framing, apex-domain links, and marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
+Edition 12 supersedes edition 11 and speaks in the agency’s voice without a personal founder signature or personal-work framing. It retains the **Keep the open seat.** tagline, fourfold framing, address and Signal terms, apex-domain links, and marks. When a new invitation edition is issued, update `assets/invitation.json`, the Provenance page, docs, and the release seal; the gate enforces agreement. A digest confirms bytes. It is not a signature and does not establish truth or authorship.
 
 ## License and citation
 

@@ -3,14 +3,13 @@
   "@type": "SoftwareSourceCode",
   "name": "csa-site",
   "description": "The public site introduces CSA through a fourfold view of cognitive security—Syntax/Say, Semantics/Mean, Pragmatics/Do, and Spirit/Be. GitHub Pages serves thirteen indexed pages and a shared 404 page at cognitivesecurity.agency.",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
   "codeRepository": "https://github.com/docxology/csa-site",
   "author": [
     {
-      "@type": "Person",
-      "givenName": "Daniel Ari",
-      "familyName": "Friedman"
+      "@type": "Organization",
+      "name": "Cognitive Security Agency"
     }
   ],
   "dateCreated": "2026-12-26",

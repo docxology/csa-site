@@ -4,6 +4,18 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-27
+
+- Remove personal founder attribution and personal-work framing from the
+  Overview structured data, About page, and Charter; describe CSA’s first work
+  as open methods and worked examples that others can inspect, use, and
+  improve.
+- Mirror founding invitation edition `CSA-INV-2026-12` in Provenance and
+  `assets/invitation.json`; the edition speaks in the agency’s voice without a
+  personal founder signature.
+- Update publication metadata, invitation record docs, release seal, and
+  version metadata to 1.9.0.
+
 ## [1.8.0] - 2026-12-27
 
 - Mirror founding invitation edition `CSA-INV-2026-11` in Provenance and
