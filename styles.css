@@ -482,11 +482,12 @@ h2 {
 @media (max-width: 72rem) {
   .mark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mark-grid .mark--linear { grid-column: 1 / -1; }
+  .site-header__inner { flex-direction: column; align-items: flex-start; }
+  .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
 }
 
 @media (max-width: 60rem) {
-  .site-header__inner, .site-footer__inner { flex-direction: column; align-items: flex-start; }
-  .site-nav { width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .site-footer__inner { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 52rem) {
@@ -574,6 +575,59 @@ h2 {
 
 .numbered li { padding-block: 0.55rem; }
 .numbered li strong { color: var(--ink); }
+
+.charter-list {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: charter;
+  border-top: 1px solid var(--rule);
+}
+
+.charter-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(2.5rem, 5vw, 4.5rem) minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 2vw, 1.75rem);
+  padding-block: clamp(1.15rem, 2.2vw, 1.7rem);
+  border-bottom: 1px solid var(--rule);
+  counter-increment: charter;
+}
+
+.charter-list li::before {
+  grid-row: 1 / span 2;
+  color: var(--red);
+  font: 500 0.9rem/1.55 var(--mono);
+  letter-spacing: 0.06em;
+  padding-top: 0.28rem;
+  content: counter(charter, decimal-leading-zero);
+}
+
+.charter-list h3 {
+  grid-column: 2;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.charter-list p {
+  grid-column: 2;
+  max-width: 68ch;
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.charter-list a, .prose a {
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.22em;
+}
+
+.charter-list a:hover, .prose a:hover { text-decoration-color: var(--red); }
+
+@media (max-width: 32rem) {
+  .charter-list li { grid-template-columns: 2rem minmax(0, 1fr); column-gap: 0.7rem; }
+  .charter-list h3 { font-size: 1.18rem; }
+}
 
 /* Overview */
 .hero { overflow: clip; }

@@ -4,6 +4,17 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-28
+
+- Add **Charter** to the shared header navigation on every page, with the
+  current-page marker on `/charter/`.
+- Rewrite the Charter page as seven minimal numbered statements linking to the
+  agency’s public work—Cognitive, Security, Agency, Projects, Software,
+  Hardware, Training, Method, About, Provenance, and Contact—and state that
+  this initial charter will be refined with members over the years.
+- Update About, Method, sitemap, maintainer docs, and release metadata to
+  1.10.0.
+
 ## [1.9.0] - 2026-12-27
 
 - Remove personal founder attribution and personal-work framing from the
