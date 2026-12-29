@@ -4,6 +4,12 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Adopt calendar versions for development and preserve earlier release identifiers.
+
 ## [1.10.0] - 2026-12-28
 
 - Add **Charter** to the shared header navigation on every page, with the
