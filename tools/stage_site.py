@@ -15,11 +15,14 @@ from site_release import deploy_files
 
 def stage(root: Path, output: Path) -> int:
     root = Path(root).resolve()
-    output = Path(output).resolve()
+    output = Path(output)
+    if output.is_symlink():
+        raise SystemExit(f"refusing to stage into a symlink: {output}")
+    output = output.resolve()
     if output == root or output in root.parents:
         raise SystemExit(f"refusing to stage into {output}: must be a separate directory")
-    if output.exists():
-        shutil.rmtree(output)
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise SystemExit(f"refusing to stage into {output}: use a new or empty directory")
     files = deploy_files(root)
     for relative in files:
         source = root / relative
@@ -32,7 +35,7 @@ def stage(root: Path, output: Path) -> int:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="new or empty staging directory")
     args = parser.parse_args(argv)
     count = stage(args.root, args.output)
     print(f"Staged {count} reader-facing files in {args.output}")

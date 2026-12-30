@@ -39,7 +39,7 @@ configurable; see [static-site-model.md](../security/static-site-model.md).
 | [`tools/check_site.py`](../../tools/check_site.py) | Checks the tracked site tree, metadata, local links, CSP/referrer, manifest and release hashes, security.txt contacts and Policy, and invitation record. Exits zero when all checks pass, or one and prints findings. |
 | [`tools/seal_site.py`](../../tools/seal_site.py) | Reads the public file set in the checkout, writes `assets/release.json`, and prints the file count and seal. |
 | [`tools/site_release.py`](../../tools/site_release.py) | Provides file enumeration, deploy file set, SHA-256, seal calculation, and release record builder used by the local tools. |
-| [`tools/stage_site.py`](../../tools/stage_site.py) | Copies only the reader-facing deploy file set (release files plus `CNAME`, `.nojekyll`, and `assets/release.json`) into an output directory for Pages. |
+| [`tools/stage_site.py`](../../tools/stage_site.py) | Copies only the reader-facing deploy file set (release files plus `CNAME`, `.nojekyll`, and `assets/release.json`) into a new or empty directory for Pages. Refuses symlink destinations and preserves existing files. |
 | [`tools/generate_marks.py`](../../tools/generate_marks.py) | Maintains the public mark assets and their manifest. |
 
 See the [release workflow](../site-maintenance.md#release-seal-and-local-gate)

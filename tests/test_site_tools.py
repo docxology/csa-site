@@ -103,6 +103,44 @@ class SiteReleaseToolTests(unittest.TestCase):
             self.assertFalse((output / "docs").exists())
             self.assertFalse((output / "docs" / "secret.md").exists())
 
+    def test_staging_refuses_populated_directories_and_preserves_files(self) -> None:
+        with tempfile.TemporaryDirectory() as name:
+            base = Path(name)
+            root = base / "site"
+            root.mkdir()
+            (root / "index.html").write_text("new", encoding="utf-8")
+            for filename in (".keep", "index.html", "other-project/source.txt"):
+                with self.subTest(filename=filename):
+                    output = base / ("staged-" + Path(filename).name)
+                    original = output / filename
+                    original.parent.mkdir(parents=True)
+                    original.write_text("original", encoding="utf-8")
+                    with self.assertRaisesRegex(SystemExit, "new or empty"):
+                        stage(root, output)
+                    self.assertEqual(original.read_text(encoding="utf-8"), "original")
+                    self.assertEqual([p for p in output.rglob("*") if p.is_file()], [original])
+
+    def test_staging_accepts_empty_directories_and_refuses_unsafe_targets(self) -> None:
+        with tempfile.TemporaryDirectory() as name:
+            base = Path(name)
+            root = base / "site"
+            root.mkdir()
+            source = root / "index.html"
+            source.write_text("index", encoding="utf-8")
+            output = root / "_site"
+            output.mkdir()
+            alias = base / "alias"
+            alias.symlink_to(output, target_is_directory=True)
+            for target in (alias, root, base, source):
+                with self.subTest(target=target), self.assertRaises(SystemExit):
+                    stage(root, target)
+            self.assertEqual(list(output.iterdir()), [])
+            self.assertEqual(stage(root, output), 1)
+            self.assertEqual(list(output.iterdir()), [output / "index.html"])
+            with self.assertRaises(SystemExit):
+                stage(root, output)
+            self.assertEqual((output / "index.html").read_text(encoding="utf-8"), "index")
+
     def test_contact_page_publishes_role_email_routes(self) -> None:
         contact = (ROOT / "contact" / "index.html").read_text(encoding="utf-8")
         for local in ("hello", "admin", "security", "training"):

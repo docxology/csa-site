@@ -22,11 +22,15 @@ serve a directory containing a clean checkout named `csa-site` and open
 page and asset responses. The local server also exposes other files in its
 serving directory, so use a directory dedicated to this preview.
 
-To preview exactly what GitHub Pages will deploy, stage and serve `_site`:
+To preview the GitHub Pages deploy set, stage it in a fresh directory.
+Staging accepts a new or empty destination and refuses symlinks and
+nonempty directories, including previous previews. Use a fresh directory
+each time and remove your temporary preview after you stop the server.
 
 ```sh
-python3 tools/stage_site.py --output /tmp/csa-site-stage
-python3 -m http.server 8000 --directory /tmp/csa-site-stage --bind 127.0.0.1
+stage=$(mktemp -d) &&
+  python3 tools/stage_site.py --output "$stage" &&
+  python3 -m http.server 8000 --directory "$stage" --bind 127.0.0.1
 ```
 
 The 404 page uses absolute `https://cognitivesecurity.agency/` links for site
