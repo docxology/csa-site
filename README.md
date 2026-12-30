@@ -89,4 +89,9 @@ Code and site content are Apache-2.0 ([LICENSE](LICENSE)). Cite the site with [C
 
 ## Tests
 
-The site tools have a unittest suite: run `python3 -m unittest discover -s tests -v`, then `python3 tools/seal_site.py` and `python3 tools/check_site.py` for the local site gate. To validate the deploy artifact locally, run `python3 tools/stage_site.py --output /tmp/csa-site-stage`. CI in `.github/workflows/site-check.yml` runs the same checks and stages `_site` before deployment.
+Install the [test prerequisites](docs/guides/testing.md) and run
+`python3 -m unittest discover -s tests -v`, then `python3 tools/seal_site.py`
+and `python3 tools/check_site.py` for the local site gate. To validate the
+deploy artifact locally, run `python3 tools/stage_site.py --output "$(mktemp -d)"`.
+The [site workflow](.github/workflows/site-check.yml) defines the same checks
+and stages `_site` before deployment.

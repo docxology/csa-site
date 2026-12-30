@@ -4,6 +4,8 @@ The public site introduces CSA through the fourfold view of cognitive securityâ€
 
 ## Run the local checks
 
+Install the [test prerequisites](testing.md) first.
+
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/seal_site.py
@@ -14,4 +16,4 @@ Inspect [../verification.md](../verification.md) for what each check proves,
 [../security/README.md](../security/README.md) for the security model, and
 [../repository-standard.md](../repository-standard.md) for the repository
 contract. Preview the staged deploy set with
-`python3 tools/stage_site.py --output /tmp/csa-site-stage`.
+`python3 tools/stage_site.py --output "$(mktemp -d)"`.

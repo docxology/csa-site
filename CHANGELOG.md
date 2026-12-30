@@ -4,6 +4,12 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Site staging requires a new or empty destination and preserves existing files.
+- Manuscript verification checks the bibliography and configuration digests.
+- The release check compares the CodeMeta version with the project version.
+
 ## [2026.12.29] (planned)
 
 ### Changed
