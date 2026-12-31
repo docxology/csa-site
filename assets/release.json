@@ -14,7 +14,7 @@
     "assets/archive/orbit-source.webp": "f52d4524d71bfb3f33fcfb50895d961c62ecc6af1cdf1d07a9f0f12bce9e2819",
     "assets/guide.js": "fedbe1d986c01b93ecd932676bf767686a7185ee2b16d4592d6eab5d9667ab48",
     "assets/invitation.json": "d2a0a7e7e844d762888ad625367274662ede11e276c8d18517e2f84c5b75d0ba",
-    "assets/marks-ui.js": "26df77bc01d21ae5af3ccb2041230c31a3cff1947ac3266a63d461185e2cbd2c",
+    "assets/marks-ui.js": "0def5455ea6d23434c1c8ec64004c30db09a42b6ca4b9703b449b664c2501288",
     "assets/marks/contact-inverse.png": "2a05239169a13e0c15d9dbd4b7248b0a66b66b124ae85d1a9b236d8743b90d46",
     "assets/marks/contact.png": "2c66932f1cba3ca673f303a19742debac636ae1db308f177277c85a38bb03c72",
     "assets/marks/edition-inverse.svg": "f4af97ae080be52b5e841d938e6f9f6f918e198be775012c9f62b5f558d5950f",
@@ -50,5 +50,5 @@
     "styles.css": "378fd55c2a55f0883f17df3bc223455e89e5facda948fd80e48fa16b842f1a69",
     "training/index.html": "710f5dba59000e9eb7f1ceb30e9f524cfc771318819785840a9e2f6df7d80469"
   },
-  "seal": "473ddf920421a1aa9a5cf1d181323e50a55be85e23b53c2270abbde696161988"
+  "seal": "cd1df30e8c9901bd3e964005609e22aef203f394b4f0e126068557879c3ec0c8"
 }

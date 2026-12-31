@@ -20,7 +20,7 @@ const toHex = (buffer) => Array.from(
 const digest = async (bytes) => toHex(await subtle.digest('SHA-256', bytes));
 
 const fetchBytes = async (url) => {
-  const response = await fetch(url, { cache: 'no-store' });
+  const response = await fetch(url, { cache: 'no-store', redirect: 'error' });
   if (!response.ok) throw new Error(`The file is unavailable (HTTP ${response.status}).`);
   return response.arrayBuffer();
 };
@@ -36,11 +36,8 @@ const sealFor = async (files) => {
 };
 
 const safeReleasePath = (path) => typeof path === 'string'
-  && path.length > 0
-  && !path.startsWith('/')
-  && !path.startsWith('//')
-  && !/^[a-z][a-z0-9+.-]*:/i.test(path)
-  && !path.split('/').includes('..');
+  && path.split('/').every((part) => /^[a-zA-Z0-9._-]+$/.test(part)
+    && part !== '.' && part !== '..');
 
 if (form && subtle) {
   const result = document.querySelector('#verify-result');
@@ -102,7 +99,7 @@ if (subtle && releaseSeal && releaseCount && verifyRelease && releaseOutput) {
 
     const release = await response.json();
     const files = release?.files;
-    if (!files || typeof files !== 'object' || Array.isArray(files)) {
+    if (!files || typeof files !== 'object' || Array.isArray(files) || !Object.keys(files).length) {
       throw new Error('The release record has no file list.');
     }
     if (typeof release.seal !== 'string' || !/^[a-f0-9]{64}$/.test(release.seal)) {
