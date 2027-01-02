@@ -19,13 +19,16 @@ const toHex = (buffer) => Array.from(
 
 const digest = async (bytes) => toHex(await subtle.digest('SHA-256', bytes));
 
-const fetchBytes = async (url) => {
+const fetchFile = async (url) => {
   const response = await fetch(url, { cache: 'no-store', redirect: 'error' });
   if (!response.ok) throw new Error(`The file is unavailable (HTTP ${response.status}).`);
-  return response.arrayBuffer();
+  return response;
 };
 
-const fetchDigest = async (url) => digest(await fetchBytes(url));
+const fetchDigest = async (url) => {
+  const response = await fetchFile(url);
+  return digest(await response.arrayBuffer());
+};
 
 const sealFor = async (files) => {
   const text = Object.keys(files)
@@ -56,17 +59,12 @@ if (form && subtle) {
     result.textContent = `Checking ${path}…`;
 
     try {
-      const manifestResponse = await fetch(
-        new URL('assets/marks/manifest.json', root),
-        { cache: 'no-store' },
-      );
-      if (!manifestResponse.ok) throw new Error('The manifest is unavailable.');
-
+      const manifestResponse = await fetchFile(new URL('assets/marks/manifest.json', root));
       const manifest = await manifestResponse.json();
       const marks = manifest.marks.flatMap((mark) => mark.inverse ? [mark, mark.inverse] : [mark]);
       const entries = [manifest.artwork.source, manifest.artwork.identity_copy, ...marks];
       const entry = entries.find((item) => item.path === path);
-      const artifact = entry && new URL(entry.path, root);
+      const artifact = entry && safeReleasePath(entry.path) && new URL(entry.path, root);
       if (!artifact || !artifact.href.startsWith(new URL('assets/', root).href)
         || !/^[a-f0-9]{64}$/.test(entry.sha256)) {
         throw new Error('The selected file has no valid manifest entry.');
@@ -91,13 +89,11 @@ const releaseOutput = document.querySelector('#release-result');
 
 if (subtle && releaseSeal && releaseCount && verifyRelease && releaseOutput) {
   const readRelease = async () => {
-    const response = await fetch(
-      new URL('assets/release.json', root),
-      { cache: 'no-store' },
-    );
-    if (!response.ok) throw new Error('The release record is unavailable.');
-
+    const response = await fetchFile(new URL('assets/release.json', root));
     const release = await response.json();
+    if (release?.schema_version !== 1 || release.algorithm !== 'sha256') {
+      throw new Error('Unsupported release format or digest algorithm.');
+    }
     const files = release?.files;
     if (!files || typeof files !== 'object' || Array.isArray(files) || !Object.keys(files).length) {
       throw new Error('The release record has no file list.');
@@ -146,6 +142,9 @@ if (subtle && releaseSeal && releaseCount && verifyRelease && releaseOutput) {
       const { release, seal } = await readRelease();
       if (seal !== release.seal) {
         throw new Error('The release seal does not match the file list.');
+      }
+      if (seal !== releaseSeal.textContent) {
+        throw new Error('The release changed. Reload this page to check the new release.');
       }
 
       const entries = Object.entries(release.files);
@@ -206,6 +205,7 @@ if (localCheck && subtle) {
   input.addEventListener('change', async () => {
     const [file] = input.files;
     output.textContent = '';
+    delete output.dataset.match;
     if (!file) return;
     if (file.size > 100 * 1024 * 1024) {
       output.textContent = 'For files over 100 MiB, use the manual SHA-256 instructions below.';
@@ -216,8 +216,9 @@ if (localCheck && subtle) {
     try {
       const hash = await digest(await file.arrayBuffer());
       const match = records.find((record) => record.hash === hash);
+      output.dataset.match = String(Boolean(match));
       const message = match ? `Matches the published digest (${match.name}).`
-        : 'No match among the three published invitation digests.';
+        : 'No match for this edition. Check that you chose the original file. If you’re unsure, ask the sender for a fresh copy.';
       output.textContent = `${message}\nSHA-256 ${hash}`;
     } catch {
       output.textContent = 'Unable to read this file. Choose another copy or check it manually.';

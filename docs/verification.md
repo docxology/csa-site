@@ -23,7 +23,7 @@ uv run --no-project --with pyyaml==6.0.3 python scripts/render_manuscript.py --c
 | Release seal freshness | `tools/seal_site.py` then `git diff --exit-code assets/release.json` |
 | Site gate | `tools/check_site.py` (pages, links, metadata, canonical/sharing/JSON-LD, CSP JSON-LD hashes, referrer policy, CNAME, `.nojekyll`, 404 links, manifest hashes, seal, sitemap, robots, security.txt contacts and Policy, invitation record) |
 | Deploy staging | `tools/stage_site.py --output _site` requires a new or empty directory and copies only reader-facing files plus `CNAME`, `.nojekyll`, and `assets/release.json` |
-| Browser scripts | `node --check assets/guide.js assets/marks-ui.js` |
+| Browser scripts | Syntax checks above and the offline release verifier in `tests/release_verifier.cjs`, run by the Python suite with Node.js 18+ |
 | Manuscript | `--check` verifies the section, bibliography, configuration and output digests against the render manifest |
 | Versioning | `2026.12.29` across `pyproject.toml`, `CITATION.cff`, `CHANGELOG.md`, and `codemeta.json` when present |
 | CI/deploy | `.github/workflows/site-check.yml` pins actions to SHAs, runs these checks, stages `_site`, and deploys only after success |

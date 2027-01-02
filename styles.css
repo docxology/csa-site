@@ -748,6 +748,19 @@ h2 {
 #repository-search output, #check-controls output { font: 0.94rem/1.5 var(--mono); color: var(--muted); }
 #local-check { padding: 1.25rem; border: 1px solid var(--rule); }
 #local-check p { color: var(--muted); }
+#local-file::file-selector-button {
+  background: var(--ink);
+  color: var(--black);
+  border: 0;
+  padding: 0.5rem 0.75rem;
+  margin-right: 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+#local-check output[data-match="true"] { border-color: var(--ink); color: var(--ink); }
+.invitation-help { margin-block: 1.5rem; overflow-wrap: anywhere; }
+.invitation-help summary { width: fit-content; cursor: pointer; }
+.invitation-help p { color: var(--muted); }
 .checklist label { display: block; padding-right: 2.25rem; cursor: pointer; }
 .checklist input {
   position: absolute;

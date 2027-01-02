@@ -4,8 +4,13 @@ All notable changes to the public CSA site are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Recipients can check the private invitation from Participation or Contact and find instructions for replying or comparing a file offline.
+
 ### Fixed
 
+- Reject empty release lists, ambiguous file paths, unsupported formats and redirects. Ask readers to reload if the release changes during verification.
 - Site staging requires a new or empty destination and preserves existing files.
 - Manuscript verification checks the bibliography and configuration digests.
 - The release check compares the CodeMeta version with the project version.

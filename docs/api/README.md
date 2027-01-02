@@ -20,6 +20,12 @@ covers current hosting and legacy redirect checks. The security model is in
 | Provenance invitation comparison | The browser reads the chosen file locally without uploading it and compares its SHA-256 digest with the [published invitation record](../../provenance/index.html#invitation). The control accepts files up to 100 MiB. |
 | Invitation record JSON | [`assets/invitation.json`](../../assets/invitation.json) mirrors the private sidecar for the current edition (schema 1: edition, document ID, source/final/scan SHA-256, timestamps, source commit, file names). The gate requires its values on the Provenance page. |
 
+The release and public-file checks reject redirects for both records and
+files. The release checker accepts a nonempty schema 1 SHA-256 file list.
+Paths use letters, digits, dots, underscores and hyphens in nonempty segments
+other than `.` and `..`. If the seal changes after the page loads, reload
+before comparing the files.
+
 The digest controls require the browser's Web Crypto API. The
 [Provenance page](../../provenance/index.html) also provides manual digest
 checks and explains what a match establishes.

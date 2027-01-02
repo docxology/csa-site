@@ -11,6 +11,13 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
 
 class VerificationTests(unittest.TestCase):
+    def test_browser_release_verifier(self) -> None:
+        result = subprocess.run(
+            ["node", str(Path(__file__).with_name("release_verifier.cjs"))],
+            cwd=self.root, capture_output=True, text=True, timeout=15,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def setUp(self) -> None:
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
